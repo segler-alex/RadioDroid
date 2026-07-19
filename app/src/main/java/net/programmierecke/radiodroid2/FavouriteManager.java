@@ -1,17 +1,16 @@
 package net.programmierecke.radiodroid2;
 
-import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.content.pm.ShortcutManager;
 import android.os.Build;
 
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
+import java.io.Reader;
 import java.util.ArrayList;
+import java.util.List;
 
 import static java.lang.Math.min;
 
@@ -45,48 +44,38 @@ public class FavouriteManager extends StationSaveManager {
             super.restore(station, pos);
         }
     }
+    
+    public void LoadM3USimpleWithFileName(final Reader reader, final String fileName) {
+        LoadM3USimpleWithFileName(reader, "", fileName);
+    }
+    
+    public List<DataRadioStation> LoadM3UReader(final Reader reader) {
+        return super.LoadM3UReader(reader);
+    }
 
     @Override
     void Load() {
         super.Load();
-        updateShortcuts();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
+            updateShortcuts();
+        }
     }
 
-    @Override
-    void Save() {
-        super.Save();
-        updateShortcuts();
-    }
-
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.N_MR1)
     public void updateShortcuts() {
-        if (Build.VERSION.SDK_INT >= 25 && !BuildConfig.IS_TESTING.get()) {
-            int number = min(listStations.size(), ActivityMain.MAX_DYNAMIC_LAUNCHER_SHORTCUTS);
-            SetDynamicAppLauncherShortcuts setDynamicAppLauncherShortcuts = new SetDynamicAppLauncherShortcuts(number);
-            for (int i = 0; i < number; i++) {
-                listStations.get(i).prepareShortcut(context, setDynamicAppLauncherShortcuts);
+        android.content.pm.ShortcutManager shortcutManager = (android.content.pm.ShortcutManager) context.getSystemService(Context.SHORTCUT_SERVICE);
+
+        if (shortcutManager != null) {
+            List<android.content.pm.ShortcutInfo> shortcuts = new ArrayList<>();
+
+            int shortcutCount = Math.min(4, getList().size());
+            for (int i = 0; i < shortcutCount; i++) {
+                DataRadioStation station = getList().get(i);
+                android.content.pm.ShortcutInfo s = Utils.createShortcutForStation(context, station, i);
+                if (s != null) shortcuts.add(s);
             }
-        }
-    }
 
-    @TargetApi(25)
-    class SetDynamicAppLauncherShortcuts implements DataRadioStation.ShortcutReadyListener {
-        ArrayList<ShortcutInfo> shortcuts;
-        int expectedNumber;
-
-        SetDynamicAppLauncherShortcuts(int expectedNumber) {
-            this.expectedNumber = expectedNumber;
-            shortcuts = new ArrayList<ShortcutInfo>(expectedNumber);
-        }
-
-        @Override
-        public void onShortcutReadyListener(ShortcutInfo shortcut) {
-            shortcuts.add(shortcut);
-            if (shortcuts.size() >= expectedNumber) {
-                ShortcutManager shortcutManager = context.getApplicationContext().getSystemService(ShortcutManager.class);
-                shortcutManager.removeAllDynamicShortcuts();
-                shortcutManager.setDynamicShortcuts(shortcuts);
-            }
+            shortcutManager.setDynamicShortcuts(shortcuts);
         }
     }
 }
-

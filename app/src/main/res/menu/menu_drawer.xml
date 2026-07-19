@@ -2,9 +2,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:checkableBehavior="single">
         <item
+            android:id="@+id/nav_item_home"
+            android:icon="@drawable/ic_home_black_24dp"
+            android:title="@string/nav_item_home" />
+    <item
             android:id="@+id/nav_item_stations"
             android:icon="@drawable/ic_list_24dp"
             android:title="@string/nav_item_stations" />
+
+        <item
+            android:id="@+id/nav_item_multi_search"
+            android:icon="@drawable/ic_search_24dp"
+            android:title="@string/nav_item_multi_search" />
 
         <item
             android:id="@+id/nav_item_starred"

@@ -12,6 +12,8 @@ import android.os.Build;
 
 import androidx.core.net.ConnectivityManagerCompat;
 
+import androidx.core.content.ContextCompat;
+
 public class ConnectivityChecker {
 
     public enum ConnectionType {
@@ -66,7 +68,7 @@ public class ConnectivityChecker {
                     onConnectivityChanged(connected, ConnectivityManagerCompat.isActiveNetworkMetered(connectivityManager) ? ConnectionType.METERED : ConnectionType.NOT_METERED);
                 }
             };
-            context.registerReceiver(networkBroadcastReceiver, new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION));
+            ContextCompat.registerReceiver(context, networkBroadcastReceiver, new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION), ContextCompat.RECEIVER_NOT_EXPORTED);
         }
     }
 

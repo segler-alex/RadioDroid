@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <resources>
     <string name="detail_name">Nazwa</string>
     <string name="detail_tags">Tagi</string>
@@ -7,22 +6,35 @@
     <string name="detail_create_shortcut">Dodaj do ekranu głównego</string>
     <string name="detail_language">Język</string>
     <string name="detail_weblink">Link do strony internetowej</string>
+    <string name="detail_visit_website">@string/action_station_visit_website</string>
     <string name="detail_play">Odtwarzaj</string>
     <string name="detail_pause">Zatrzymaj</string>
     <string name="detail_stop">Zakończ</string>
     <string name="detail_share">Udostępnij</string>
+    <string name="detail_play_in_radiodroid">Odtwórz w RadioDroid</string>
+
+    <string name="action_links">Linki</string>
+    <string name="action_homepage">Strona główna</string>
+    <string name="action_favorite">Ulubione</string>
+    <string name="action_alarm">Alarm</string>
+
+    <string name="action_station_visit_website">Odwiedź stronę internetową</string>
+    <string name="action_station_copy_stream_url">Skopiuj adres URL strumienia</string>
+    <string name="action_station_share">Udostępnij</string>
 
     <string name="action_local">Lokalne</string>
     <string name="action_skip_to_next">Następna</string>
     <string name="action_pause">Zatrzymaj</string>
-    <string name="action_skip_to_previous">Poprzedni</string>
+    <string name="action_skip_to_previous">Poprzednia</string>
     <string name="action_resume">Wznów</string>
     <string name="action_stop">Zakończ</string>
-    <string name="action_search">Szukane</string>
+    <string name="action_search">Szukaj</string>
     <string name="action_delete">Usuń</string>
     <string name="action_delete_history">Usuń historię</string>
     <string name="action_delete_favorites">Usuń ulubione</string>
+    <string name="action_delete_stream_history">Wyczyść historię utworów</string>
     <string name="action_ok">OK</string>
+    <string name="action_back">Wstecz</string>
     <string name="action_cancel">Anuluj</string>
     <string name="action_top_click">Najwięcej kliknięć</string>
     <string name="action_toggle_view">Przełącz widok</string>
@@ -30,25 +42,79 @@
     <string name="action_changed_lately">Niedawno zmienione</string>
     <string name="action_currently_playing">Teraz odtwarzane</string>
     <string name="action_tags">Tagi</string>
-    <string name="action_countries">Kraje</string>
+    <string name="action_countries">Kraje/Regiony</string>
     <string name="action_languages">Języki</string>
+    <string name="action_edit">Edytuj</string>
+    <string name="action_lyrics">Tekst utworu</string>
+    <string name="action_copy_info">Skopiuj informacje</string>
     <string name="error_station_load">Nie można połączyć się ze stacją</string>
-    <string name="error_list_update">Nie można połączyć się z serwerem przeglądarki radiowej</string>
+    <string name="error_list_update">Nie można połączyć się z serwerem wykazu stacji</string>
 
-    <string name="share_action">Udostępnij łącze do stacji za pomocą..</string>
+    <string name="share_action">Udostępnij link do stacji za pomocą…</string>
 
     <string name="nav_item_stations">Stacje</string>
+    <string name="nav_item_home"></string>
+    <string name="dashboard_history">Ostatnio odtwarzane</string>
+    <string name="dashboard_favorites">Twoje Ulubione</string>
+    <string name="dashboard_top_clicked">Lokalne</string>
+    <string name="welcome_greeting_morning">Dzień dobry</string>
+    <string name="welcome_greeting_day">Cześć!</string>
+    <string name="welcome_greeting_evening">Dobry wieczór</string>
+    <string name="welcome_subtitle">Oto muzyka dla Ciebie</string>
     <string name="nav_item_starred">Ulubione</string>
     <string name="nav_item_history">Historia</string>
     <string name="nav_item_settings">Ustawienia</string>
+    <string name="nav_item_multi_search">Wyszukiwanie zaawansowane</string>
     <string name="nav_item_alarm">Alarm</string>
-    <string name="tab_player_recordings">Nagrania</string>
 
-    <string name="about_text">Ta aplikacja korzysta z bezpłatnego katalogu stacji radiowych umieszczonych pod adresem \nhttps://www.radio-browser.info\nKażdy może dodawać do niego stacje lub edytować istniejące stacje. Działa jak wiki dla internetowych (streaming) stacji radiowych.\n\nKontakt:\nsegler_alex@web.de\n\nBugtracker - Zgłoś błąd:\nhttps://github.com/segler-alex/RadioDroid/issues\n\nJeśli podoba Ci się oprogramowanie i chcesz pomóc, wyślij mi e-mail. Potrzebuję kogoś z doświadczeniem graficznym, aby uczynić aplikację przyjemniejszą dla oka :) Może ktoś, kto potrafi rysować ikony, obrazy... ale także programistów, którzy naprawiają błędy lub wdrażają nowe (funkcje nie zawierające błędów;)\nRównież pomysły na nowe funkcje są zawsze mile widziane!\n\nTa aplikacja jest wolnym oprogramowaniem na licencji GPLv3.\nhttps://www.gnu.org/licenses/gpl-3.0.html</string>
+    <string name="about_header_app">O aplikacji</string>
+    <string name="about_app_name_fork">RadioDroid Daniellos525</string>
+    <string name="about_app_description">Odtwarzacz radia internetowego oparty na katalogu Radio Browser.</string>
+    <string name="about_fork_notice">Ta aplikacja jest niezależnym forkiem projektu RadioDroid.</string>
+    <string name="about_maintenance_header">Modyfikacje, rozwój i utrzymanie tej wersji:</string>
+    <string name="about_maintenance_author">Daniellos525</string>
+    <string name="about_support_button">☕ Wesprzyj rozwój aplikacji</string>
+    <string name="about_support_url">https://buycoffee.to/daniellos525</string>
+    <string name="about_project_header">Projekt i pomoc</string>
+    <string name="about_source_code">Kod źródłowy tej wersji</string>
+    <string name="about_source_url">https://github.com/daniellos525/RadioDroid/</string>
+    <string name="about_issues_label">Zgłoś błąd lub zaproponuj funkcję</string>
+    <string name="about_issues_url">https://github.com/daniellos525/RadioDroid/issues</string>
+    <string name="about_releases_label">Wydania i aktualizacje</string>
+    <string name="about_releases_url">https://github.com/daniellos525/RadioDroid/releases</string>
+    <string name="about_origin_header">Pochodzenie projektu</string>
+    <string name="about_original_project">Projekt oryginalny:</string>
+    <string name="about_original_author">RadioDroid — segler-alex</string>
+    <string name="about_original_url">https://github.com/segler-alex/RadioDroid</string>
+    <string name="about_base_fork">Fork bazowy:</string>
+    <string name="about_base_fork_name">xueshi86/RadioDroid</string>
+    <string name="about_base_fork_url">https://github.com/xueshi86/RadioDroid</string>
+    <string name="about_services_header">Usługi i źródła danych</string>
+    <string name="about_service_radio_browser">Radio Browser — katalog stacji radiowych</string>
+    <string name="about_service_radio_browser_url">https://www.radio-browser.info/</string>
+    <string name="about_service_lastfm">Last.fm — informacje o utworach i okładki albumów</string>
+    <string name="about_service_lastfm_url">https://www.last.fm/api</string>
+    <string name="about_service_musicbrainz">MusicBrainz — dane muzyczne</string>
+    <string name="about_service_musicbrainz_url">https://musicbrainz.org/</string>
+    <string name="about_service_coverart">Cover Art Archive — okładki albumów</string>
+    <string name="about_service_coverart_url">https://coverartarchive.org/</string>
+    <string name="about_license_header">Licencja</string>
+    <string name="about_license_notice">Ta aplikacja jest rozpowszechniana na warunkach</string>
+    <string name="about_license_name">GNU General Public License, wersja 3.0 (GPL-3.0).</string>
+    <string name="about_license_full_text">Pełny tekst licencji:</string>
+    <string name="about_license_url">https://www.gnu.org/licenses/gpl-3.0.html</string>
+    <string name="about_oss_licenses">Licencje bibliotek open source</string>
+    <string name="about_copyright_original">© Autorzy RadioDroid i współtwórcy.</string>
+    <string name="about_copyright_modifications">Modyfikacje © 2026 Daniellos525.</string>
+
+    <string name="about_text">Ta aplikacja korzysta z bezpłatnego katalogu stacji radiowych umieszczonych pod adresem\nhttps://www.radio-browser.info\nKażdy może dodawać do niego stacje lub edytować istniejące stacje. Działa jak wiki dla internetowych (streaming) stacji radiowych.\n\nKontakt:\nsegler_alex@web.de\n\nBugtracker - Zgłoś błąd:\nhttps://github.com/segler-alex/RadioDroid/issues\n\nJeśli podoba Ci się oprogramowanie i chcesz pomóc, wyślij mi e-mail. Potrzebuję kogoś z doświadczeniem graficznym, aby uczynić aplikację przyjemniejszą dla oka :) Może ktoś, kto potrafi rysować ikony, obrazy… ale także programistów, którzy naprawiają błędy lub wdrażają nowe funkcje (funkcje nie zawierające błędów;)\nRównież pomysły na nowe funkcje są zawsze mile widziane!\n\nTa aplikacja jest wolnym oprogramowaniem na licencji GPLv3.\nhttps://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Wersja: %1$s</string>
+    <string name="about_fork_description">Fork RadioDroid - Daniellos525</string>
+    <string name="about_github">GitHub: https://github.com/daniellos525/</string>
     <string name="detail_star">Dodaj do ulubionych</string>
     <string name="detail_unstar">Usuń z ulubionych</string>
-    <string name="progress_loading">Ładowanie...</string>
+    <string name="detail_play_in_external_player">@string/action_play_in_external</string>
+    <string name="progress_loading">Ładowanie…</string>
 
     <string name="sleep_timer" formatted="true">Wyłącznik czasowy: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Zatrzymaj odtwarzanie po wybranej liczbie minut</string>
@@ -56,38 +122,57 @@
     <string name="sleep_timer_clear">Wyczyść</string>
     <string name="nav_item_add_sleep">Wyłącznik czasowy</string>
 
-    <string name="nav_item_save_playlist">Dopisz do listy odtwarzania </string>
-    <string name="nav_item_load_playlist">Wczytaj z listy odtwarzania</string>
+    <string name="nav_item_save_playlist">Eksportuj ulubione jako listę odtwarzania</string>
+    <string name="nav_item_load_playlist">Importuj ulubione z listy odtwarzania</string>
+    <string name="nav_item_save_history_playlist">Eksportuj historię jako listę odtwarzania</string>
     <string name="confirm_overwrite_file">Zastąpić plik?</string>
-    <string name="dialog_hint_file_name">Wpisz nazwę pliku</string> 
+    <string name="dialog_hint_file_name">Wpisz nazwę pliku</string>
     <string name="error_empty_field">To pole jest wymagane</string>
     <string name="error_invalid_file_name">Nieprawidłowa nazwa pliku</string>
     <string name="label_button_cancel">Anuluj</string>
     <string name="label_button_overwrite">Zastąp</string>
+    <string name="notify_load_playlist_nok">Nie można zaimportować z %1$s&#47;%2$s</string>
+    <string name="notify_load_playlist_now">Importowanie z %1$s&#47;%2$s, proszę czekać.</string>
+    <string name="notify_load_playlist_ok">Zaimportowano %1$d stacji z %2$s&#47;%3$s</string>
+    <string name="notify_save_playlist_nok">Nie można wyeksportować do %1$s&#47;%2$s</string>
+    <string name="notify_save_playlist_now">Eksportowanie do %1$s&#47;%2$s, proszę czekać.</string>
+    <string name="notify_save_playlist_ok">Pomyślnie wyeksportowano do %1$s&#47;%2$s</string>
+    <string name="notify_sync_list_deleted_entries">%1$d z %2$d lokalnych stacji na liście zostało oznaczonych jako nieistniejące na serwerze</string>
 
     <string name="searchpreference_clear_history">Wyczyść historię</string>
     <string name="searchpreference_no_results">Brak wyników</string>
     <string name="searchpreference_search">Szukaj…</string>
-    <string name="settings_appearance">Prezentacja</string>
-    <string name="settings_theme_selection_title">Wygląd</string>
+    <string name="settings_appearance">Wygląd</string>
+    <string name="settings_local_database_update">Aktualizacja lokalnej bazy danych</string>
+    <string name="settings_update_local_database">Aktualizuj lokalną bazę danych</string>
+    <string name="settings_update_local_database_desc">Pobierz wszystkie stacje radiowe z sieci i zapisz je lokalnie</string>
+    <string name="settings_check_network_connection">Sprawdź połączenie sieciowe</string>
+    <string name="settings_check_network_connection_desc">Testuj połączenie z serwerem wykazu stacji</string>
+    <string name="settings_local_database_status">Status lokalnej bazy danych</string>
+    <string name="settings_local_database_status_default">Jeszcze nie zaktualizowano</string>
+    <string name="settings_local_database_status_success">Ostatnia aktualizacja: %1$s\nLiczba stacji: %2$d</string>
+    <string name="settings_local_database_status_failed">Aktualizacja nie powiodła się: %s</string>
+    <string name="settings_theme_selection_title">Motyw</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
+    <string name="theme_auto">Automatyczny</string>
     <string name="settings_circular_icons">Użyj okrągłych ikon</string>
     <string name="settings_compact_style">Tryb kompaktowy</string>
-    <string name="settings_compact_style_desc_off">Duża ikona przejęta ze szczegółami stacji</string> 
-    <string name="settings_compact_style_desc_on">Mała ikona przejęta bez szczegółów stacji</string>
+    <string name="settings_compact_style_desc_off">Duża ikona wyświetlana wraz ze szczegółami stacji</string>
+    <string name="settings_compact_style_desc_on">Mała ikona wyświetlana bez szczegółów stacji</string>
     <string name="settings_bottom_navigation">Dolny pasek nawigacji</string>
 
     <string name="settings_interaction">Interakcje</string>
     <string name="settings_single_use_tags">Pokaż rzadko używane tagi</string>
-    <string name="settings_single_use_tags_desc_off">Tagi rzadko używane nie będą wyświetlane</string>
-    <string name="settings_single_use_tags_desc_on">Tagi rzadko używane zostaną wyświetlone</string>
+    <string name="settings_single_use_tags_desc_off">Rzadko używane tagi nie będą wyświetlane</string>
+    <string name="settings_single_use_tags_desc_on">Rzadko używane tagi zostaną wyświetlone</string>
 
     <string name="settings_show_broken">Uszkodzone stacje</string>
     <string name="settings_show_broken_on">Pokaż uszkodzone stacje na listach</string>
     <string name="settings_show_broken_off">Nie pokazuj uszkodzonych stacji na listach</string>
 
-    <string name="startup_action_title">Uruchom akcję</string>
+    <string name="settings_startup_behaviour">Zachowanie przy uruchomieniu</string>
+    <string name="startup_action_title">Akcja startowa</string>
     <string name="startup_action_title_desc">%s</string>
     <string name="startup_show_all_stations">Pokaż wszystkie stacje</string>
     <string name="startup_show_favorites">Pokaż ulubione</string>
@@ -102,8 +187,8 @@
     <string name="settings_auto_favorite_on">Dodaj stacje automatycznie do ulubionych podczas odtwarzania</string>
     <string name="settings_auto_favorite_off">Nie dodawaj stacji automatycznie do ulubionych podczas odtwarzania</string>
 
-    <string name="settings_icon_click_toggles_favorite">Kliknięcie ikony w Ulubione</string>
-    <string name="settings_icon_click_toggles_favorite_on">Kliknij ikonę stacji, aby dodać lub usunąć ulubioną stację</string>
+    <string name="settings_icon_click_toggles_favorite">Kliknięcie ikony przełącza ulubione</string>
+    <string name="settings_icon_click_toggles_favorite_on">Kliknij ikonę stacji, aby dodać lub usunąć ją z ulubionych</string>
     <string name="settings_icon_click_toggles_favorite_off">Kliknij ikonę stacji, aby rozpocząć odtwarzanie</string>
 
     <string name="settings_click_trend_icon_visible">Kliknij ikonę trendu</string>
@@ -112,59 +197,107 @@
 
     <string name="settings_alarm">Alarm</string>
     <string name="settings_alarm_external">Włącz zewnętrzną aplikację</string>
-    <string name="settings_alarm_external_desc_on">Otwórz alarm z domyślną aplikacją zewnętrzną</string>
-    <string name="settings_alarm_external_desc_off">Otwórz alarm z RadioDroid</string> 
-    <string name="settings_alarm_audio_player">Odtwarzacz muzyki</string>
+    <string name="settings_alarm_external_desc_on">Otwórz alarm za pomocą domyślnej aplikacji zewnętrznej</string>
+    <string name="settings_alarm_external_desc_off">Otwórz alarm w RadioDroid</string>
+    <string name="settings_alarm_audio_player">Odtwarzacz audio</string>
     <string name="settings_alarm_sleep_timer">Wyłącznik czasowy</string>
     <string name="settings_alarm_sleep_timer_desc">Przestań odtwarzać po %1$s minutach</string>
+    <string name="settings_alarm_sleep_timer_desc_not_set">Dotknij, aby ustawić wyłącznik czasowy</string>
     <string name="settings_play">Odtwarzacz</string>
     <string name="settings_auto_play_on_startup">Autoodtwarzanie</string>
     <string name="settings_auto_play_on_startup_on">Odtwórz ostatnią stację podczas uruchamiania</string>
     <string name="settings_auto_play_on_startup_off">Nie odtwarzaj ostatniej stacji podczas uruchamiania</string>
+    <string name="settings_auto_off_on_startup">Automatyczne zatrzymanie</string>
+    <string name="settings_auto_off_on_startup_on">Używaj timera automatycznego zatrzymania wraz z autoodtwarzaniem</string>
+    <string name="settings_auto_off_on_startup_off">Nie używaj timera automatycznego zatrzymania wraz z autoodtwarzaniem</string>
+    <string name="settings_auto_off_sleep_timer">Timer automatycznego zatrzymania</string>
+    <string name="settings_auto_off_sleep_timer_desc">Przestań odtwarzać po %1$s minutach</string>
     <string name="settings_play_external">Włącz zewnętrzny odtwarzacz</string>
     <string name="settings_play_external_desc_on">Odtwarzaj stacje za pomocą zewnętrznego odtwarzacza</string>
-    <string name="settings_play_external_desc_off">Odtwarzaj stacje z RadioDroid</string> 
-    <string name="settings_equalizer">Korektor graficzny</string>
+    <string name="settings_play_external_desc_off">Odtwarzaj stacje w RadioDroid</string>
+    <string name="settings_equalizer">Korektor graficzny (Equalizer)</string>
+    <string name="settings_enable_volume_mapping">Wzmocnienie mapowania głośności</string>
+    <string name="settings_enable_volume_mapping_summary_on">Włączone: automatycznie optymalizuje niską i wysoką głośność na podstawie głośności systemowej</string>
+    <string name="settings_enable_volume_mapping_summary_off">Wyłączone: używa standardowej, liniowej kontroli głośności</string>
 
     <string name="settings_connectivity">Połączenie</string>
-    <string name="settings_connect_timeout">Limit czasu podczas próby połączenia</string>
-    <string name="settings_read_timeout"> Limit czasu odczytu</string>
-    <string name="settings_resume_timeout">Ponów po upływie</string>
-    <string name="settings_retry_timeout">Limit czasu na wznowienie</string>
+    <string name="settings_connect_timeout">Limit czasu połączenia</string>
+    <string name="settings_read_timeout">Limit czasu odczytu</string>
+    <string name="settings_resume_timeout">Limit czasu wznowienia</string>
+    <string name="settings_retry_timeout">Limit czasu ponownej próby</string>
     <string name="settings_retry_delay">Opóźnienie ponownego łączenia</string>
     <string name="settings_proxy">Proxy</string>
-    <string name="settings_proxy_login">Nazwa użytkownika </string>
+    <string name="settings_proxy_login">Nazwa użytkownika</string>
     <string name="settings_proxy_password">Hasło</string>
     <string name="settings_proxy_action_test">Test</string>
     <string name="settings_proxy_working">Pomyślnie nawiązano połączenie z %s</string>
     <string name="settings_proxy_not_working">Nie udało się połączyć z %1$s\n%2$s</string>
+    <string name="settings_proxy_invalid">Wprowadzone wartości serwera proxy są nieprawidłowe</string>
+    <string name="ignore_proxy_settings_invalid">Zignorowano nieprawidłowe ustawienia proxy</string>
     <string name="settings_seconds_format">%d sekund</string>
     <string name="settings_milliseconds_format">%d milisekund</string>
 
-    <string name="settings_warn_no_wifi">Ostrzeżenie o wyłączonym Wi-Fi</string>
-    <string name="settings_warn_no_wifi_on">Ostrzegaj, gdy odtwarzanie odbywa się bez połączenia z Wi-Fi</string>
-    <string name="settings_warn_no_wifi_off">Nie ostrzegaj, gdy odtwarzanie odbywa się bez połączenia z Wi-Fi</string>
+    <string name="settings_pause_when_noisy">Wstrzymaj po odłączeniu słuchawek przewodowych</string>
+    <string name="settings_auto_resume_do_not_resume">Nie wznawiaj</string>
+    <string name="settings_auto_resume_on_wired_headset_connected">Wznów po podłączeniu słuchawek przewodowych</string>
+    <string name="settings_auto_resume_on_wired_headset_connected_on">Wznów odtwarzanie po podłączeniu wtyku słuchawek przewodowych</string>
+    <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Wznów po połączeniu Bluetooth</string>
+    <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Wznów odtwarzanie po połączeniu z urządzeniem Bluetooth</string>
+    <string name="settings_pause_on_wired_headset_zero_volume">Wstrzymaj przy zerowej głośności słuchawek przewodowych</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_on">Włączone: automatycznie wstrzymuje odtwarzanie, gdy głośność słuchawek przewodowych osiągnie 0</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_off">Wyłączone: nie wstrzymuje automatycznie odtwarzania, gdy głośność osiągnie 0</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume">Wstrzymaj przy zerowej głośności słuchawek Bluetooth</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_on">Włączone: automatycznie wstrzymuje odtwarzanie, gdy głośność słuchawek Bluetooth osiągnie 0</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_off">Wyłączone: nie wstrzymuje automatycznie odtwarzania, gdy głośność osiągnie 0</string>
+
+    <string name="settings_warn_no_wifi">Ostrzeżenie o braku Wi-Fi</string>
+    <string name="settings_warn_no_wifi_on">Ostrzegaj, gdy odtwarzanie odbywa się bez połączenia Wi-Fi</string>
+    <string name="settings_warn_no_wifi_off">Brak ostrzeżenia, gdy odtwarzanie odbywa się bez połączenia Wi-Fi</string>
 
     <string name="settings_recordings">Nagrania</string>
     <string name="settings_record_name_formatting">Format nazwy</string>
 
-    <string name="settings_record_name_formatting_default_display">stacja_artysta_utwór_\u200bdate_\u200btime</string>
-    <string name="settings_record_name_formatting_1_display">stacja_artysta_\u200btrack</string>
-    <string name="settings_record_name_formatting_2_display">stacja_data_\u200btime</string>
-    <string name="settings_record_name_formatting_3_display">index_stacja_\u200bdate</string>
-	
+    <string name="settings_record_name_formatting_default" translatable="false">${station} - ${artist} - ${track} - ${date} ${time}</string>
+    <string name="settings_record_name_formatting_1" translatable="false">${station} - ${artist} - ${track}</string>
+    <string name="settings_record_name_formatting_2" translatable="false">${station} - ${date} ${time}</string>
+    <string name="settings_record_name_formatting_3" translatable="false">${index} - ${station} - ${date}</string>
+    <string name="settings_record_name_formatting_music" translatable="false">${artist} - ${track}</string>
+
+    <string name="settings_record_name_formatting_default_display">stacja - artysta - utwór - data czas</string>
+    <string name="settings_record_name_formatting_1_display">stacja - artysta - utwór</string>
+    <string name="settings_record_name_formatting_2_display">stacja - data czas</string>
+    <string name="settings_record_name_formatting_3_display">indeks - stacja - data</string>
+    <string name="settings_record_name_formatting_music_display">artysta - utwór</string>
+
+    <string name="settings_recording_split_by_track">Dziel nagrania na utwory</string>
+    <string name="settings_recording_split_by_track_desc">Automatycznie rozpoczynaj nowe nagranie przy zmianie piosenki (RDS)</string>
+    <string name="settings_recording_separate_folders">Osobne foldery dla stacji</string>
+    <string name="settings_recording_separate_folders_desc">Zapisuj nagrania w podfolderach o nazwach stacji radiowych</string>
+
+    <string name="settings_recording_name_components_title">Elementy nazwy pliku nagrania</string>
+    <string name="settings_recording_name_station">Nazwa stacji</string>
+    <string name="settings_recording_name_artist">Wykonawca (Artysta)</string>
+    <string name="settings_recording_name_track">Tytuł utworu</string>
+    <string name="settings_recording_name_date">Data nagrania</string>
+    <string name="settings_recording_name_time">Godzina nagrania</string>
+    <string name="recording_fallback_name">Nagranie RadioDroid</string>
+
     <string name="notify_pre_play">Łączenie</string>
     <string name="notify_play">Odtwarzanie</string>
-    <string name="notify_paused">Zatrzymaj</string>
+    <string name="notify_paused">Zatrzymano</string>
+    <string name="notify_metered_connection">Połączenie taryfowe</string>
     <string name="notify_starred">Stacja została dodana do ulubionych</string>
     <string name="notify_autostarred">Stacja została automatycznie dodana do ulubionych</string>
     <string name="notify_unstarred">Stacja została usunięta z ulubionych</string>
     <string name="notify_deleted_favorites">Ulubione zostały usunięte</string>
     <string name="notify_deleted_history">Historia została usunięta</string>
 
+    <string name="notify_open_link_failure">Nie znaleziono aplikacji do otwarcia tego linku</string>
+
     <string name="notify_station_removed_from_list">Usunięto 1</string>
     <string name="action_station_removed_from_list_undo">COFNIJ</string>
 
+    <string name="alert_install_lyrics_app">Aplikacja QuickLyric nie jest zainstalowana na Twoim urządzeniu. Czy chcesz pobrać ją ze sklepu Google Play?</string>
     <string name="alert_delete_history">Czy na pewno chcesz usunąć historię?</string>
     <string name="alert_delete_favorites">Czy na pewno chcesz usunąć wszystkie ulubione?</string>
     <string name="yes">Tak</string>
@@ -172,6 +305,7 @@
 
     <string name="alert_select_mpd_server">Wybierz serwer</string>
     <string name="alert_select_mpd_server_name">Nazwa serwera</string>
+    <string name="alert_select_mpd_server_password">Hasło serwera</string>
     <string name="hostname">Nazwa hosta</string>
     <string name="port">Port</string>
 
@@ -182,19 +316,56 @@
     <string name="alert_alarm_working">Czas alarmu teraz</string>
     <string name="alert_alarm_not_working">Brak wystarczających informacji o alarmie</string>
     <string name="alert_select_external_alarm_app">Wybierz odtwarzacz audio</string>
-		
-    <string name="alert_press_back_to_exit">Naciśnij wstecz, aby wyjść</string>
+
+    <string name="alert_press_back_to_exit">Naciśnij wstecz jeszcze raz, aby wyjść</string>
 
     <string name="error_stream_url">Problem z adresem URL strumienia</string>
     <string name="error_caching_stream">Problem z buforowaniem strumienia</string>
     <string name="error_play_stream">Nie można odtwarzać strumienia</string>
     <string name="error_stream_reconnect_timeout">Nie można ponownie połączyć się ze strumieniem: przekroczenie czasu oczekiwania</string>
+    <string name="warning_no_network_trying_resume">Brak połączenia sieciowego. Próba wznowienia po odzyskaniu połączenia.</string>
     <string name="giving_up_resume">Próba wznowienia odtwarzania została zaniechana</string>
 
-    <string name="error_record_needs_write">Potrzebujesz uprawnień do zapisu dla nagrywania</string>
-    <string name="error_grant_audiofocus">Żądanie dla audio focus nie zostało przyznane przez system</string>
+    <string name="error_record_needs_write">Wymagane uprawnienia do zapisu w celu nagrywania</string>
+    <string name="error_grant_audiofocus">Żądanie fokusu audio nie zostało przyznane przez system</string>
 
-    <string name="error_no_equalizer_found">Nie znaleziono aplikacji korektora graficznego</string>
+    <string name="error_no_equalizer_found">Nie znaleziono aplikacji korektora</string>
+    <string name="equalizer_enabled">Włącz korektor</string>
+    <string name="equalizer_bass_boost">Wzmocnienie basów</string>
+    <string name="equalizer_bass_boost_strength">Poziom</string>
+    <string name="equalizer_preset">Preset</string>
+    <string name="equalizer_custom">Własny</string>
+    <string name="equalizer_preset_voice">Głos</string>
+    <string name="equalizer_preset_music">Muzyka</string>
+    <string name="eq_preset_normal">Normalny</string>
+    <string name="eq_preset_classical">Klasyczna</string>
+    <string name="eq_preset_dance">Dance</string>
+    <string name="eq_preset_flat">Płaski</string>
+    <string name="eq_preset_folk">Folk</string>
+    <string name="eq_preset_heavy_metal">Heavy Metal</string>
+    <string name="eq_preset_hip_hop">Hip Hop</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_pop">Pop</string>
+    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_unknown">Preset %d</string>
+    <string name="eq_preset_latin">Latynoska</string>
+    <string name="eq_preset_blues">Blues</string>
+    <string name="eq_preset_electronic">Elektroniczna</string>
+    <string name="eq_preset_rnb">R&amp;B</string>
+    <string name="eq_preset_country">Country</string>
+    <string name="equalizer_bands">Pasma częstotliwości</string>
+    <string name="equalizer_not_playing">Uruchom najpierw stację, aby móc używać korektora</string>
+    <string name="equalizer_settings_saved_hint">Ustawienia zostaną zastosowane po rozpoczęciu odtwarzania</string>
+    <string name="equalizer_init_failed">Nie udało się zainicjować korektora. Twoje urządzenie może nie obsługiwać tej funkcji.</string>
+    <string name="equalizer_open_external">Otwórz systemowy korektor</string>
+    <string name="equalizer_open_external_summary">Otwórz wbudowany panel efektów audio urządzenia (jeśli jest dostępny)</string>
+    <string name="equalizer_use_builtin">Użyj wbudowanego korektora</string>
+    <string name="equalizer_no_external">Nie znaleziono systemowego korektora. Używanie wbudowanego korektora.</string>
+
+    <string name="sort_by_name">Sortuj według nazwy</string>
+    <string name="sort_by_click_count">Sortuj według popularności</string>
+    <string name="sort_by_votes">Sortuj według ocen</string>
+    <string name="sort_by_recent">Sortuj według ostatnio używanych</string>
 
     <string name="player_info_status">Stan:&#160;</string>
     <string name="player_info_status_stopped">zatrzymane</string>
@@ -205,8 +376,20 @@
     <string name="player_info_recording_to">Nagrywanie do:\n%1$s</string>
     <string name="player_info_recorded_to">Ostatnie nagranie:\n%1$s</string>
 
+    <string name="tab_player_art">Okładka albumu</string>
+    <string name="tab_player_info">Informacje</string>
+    <string name="player_status_playing">ODTWARZANIE</string>
+    <string name="player_status_recording">NAGRYWANIE</string>
+    <string name="settings_display_time_mode">Tryb wyświetlania czasu</string>
+    <string name="settings_display_time_mode_station">Czas słuchania stacji</string>
+    <string name="settings_display_time_mode_track">Czas trwania utworu</string>
+    <string name="tab_player_history">HISTORIA UTWORÓW</string>
+    <string name="tab_player_recordings">NAGRANIA</string>
+    <string name="context_menu_station_actions">Działania stacji</string>
+
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">USZKODZONE</string>
+    <string name="station_detail_deleted_on_server">USUNIĘTE</string>
 
     <string name="image_button_disable">Wyłącz</string>
     <string name="image_button_record">Nagraj</string>
@@ -232,28 +415,146 @@
     <string name="action_mpd_ok">MPD podłączony</string>
     <string name="action_mpd_connected">Połączono z serwerem: %1$s</string>
 
+    <string name="mpd_no_connection">Brak połączenia</string>
+    <string name="action_enable_mpd">Włącz MPD</string>
+    <string name="action_disable_mpd">Wyłącz MPD</string>
+    <string name="action_add_mpd_server">Dodaj serwer MPD</string>
+
+    <string name="action_play_in_external">Odtwórz w zewnętrznym odtwarzaczu</string>
+    <string name="action_choose_external_player">Wybierz zewnętrzny odtwarzacz</string>
+
+    <string name="settings_lastfm_api_key">Klucz API Last.fm</string>
+    <string name="settings_lastfm_api_key_desc">Wprowadź klucz API, aby włączyć pobieranie okładek albumów w pełnoekranowym odtwarzaczu</string>
+    <string name="settings_disable_battery_optimization">Optymalizacja baterii</string>
+    <string name="settings_ignore_battery_optimization_summary_on">Optymalizacja baterii jest ignorowana. RadioDroid powinien zawsze mieć możliwość odzyskania fokusu audio po jego utracie.</string>
+    <string name="settings_ignore_battery_optimization_summary_off">Optymalizacja baterii jest włączona. RadioDroid nie będzie mógł odzyskać fokusu po jego utracie, jeśli działa w tle.</string>
+    <string name="key_ignore_battery_optimization">ignore_battery_optimization</string>
     <string name="settings_other">Inne</string>
     <string name="settings_statistics">Statystyki</string>
     <string name="settings_about">O RadioDroid</string>
 
+    <string name="description_btn_skip_to_next">Przejdź do następnego</string>
+    <string name="description_btn_skip_to_previous">Przejdź do poprzedniego</string>
+    <string name="description_btn_setup_alarm">Ustaw alarm</string>
+
     <string-array name="weekdays">
-        <item>N</item>
         <item>Pn</item>
         <item>Wt</item>
-        <item>Ś</item>
+        <item>Śr</item>
         <item>Cz</item>
         <item>Pt</item>
-        <item>S</item>
+        <item>So</item>
+        <item>Nd</item>
     </string-array>
 
     <string name="notify_stream_url_copied">Adres URL strumienia skopiowano pomyślnie</string>
+    <string name="notify_track_info_copied">Informacje o utworze skopiowano pomyślnie</string>
 
     <string-array name="actions_station_link">
-        <item>Odwiedź Stronę Internetową</item>
+        <item>Odwiedź stronę internetową</item>
         <item>Skopiuj adres URL strumienia</item>
     </string-array>
 
+    <string name="alert_metered_connection_title">Wykryto połączenie taryfowe</string>
+    <string name="alert_metered_connection_message">Połączenie taryfowe może wiązać się z dodatkowymi opłatami, naciśnij „OK”, aby kontynuować.</string>
     <string name="nav_item_statistics">Statystyki</string>
-    <string name="nav_item_about">O</string>
+    <string name="nav_item_about">O aplikacji</string>
     <string name="refresh">Odśwież</string>
+
+    <string name="alarm_backup">Alternatywny alarm</string>
+    <string name="alarm_fallback_info">Zastosowano alarm systemowy, ponieważ wybrana stacja radiowa nie załadowała się</string>
+    <string name="alarm_back_desc">Alternatywny alarm systemowy uruchamiany, gdy stacja radiowa nie może się załadować</string>
+
+    <string name="context_menu_share">@string/detail_share</string>
+    <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
+    <string name="context_menu_play_in_radiodroid">@string/detail_play_in_radiodroid</string>
+    <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
+    <string name="context_menu_add_alarm">@string/action_alarm</string>
+    <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
+    <string name="context_menu_delete">@string/action_delete</string>
+
+    <string name="empty_database_message">Lokalna baza danych jest pusta, zaktualizuj ją najpierw w ustawieniach</string>
+    <string name="empty_database_title">Lokalna baza danych jest pusta</string>
+    <string name="empty_database_button">Aktualizuj lokalną bazę danych</string>
+    <string name="empty_database_icon_desc">Ikona pustej bazy danych</string>
+    <string name="no_results_message">Nie znaleziono kategorii %s, aktualizacja bazy danych może być niekompletna, spróbuj zaktualizować lokalną bazę danych w ustawieniach</string>
+
+    <string name="settings_language">Język interfejsu</string>
+    <string name="settings_language_desc">Wybierz język interfejsu aplikacji</string>
+    <string name="settings_local_country_override">Ręczne ustawienie kraju lokalnego</string>
+    <string name="settings_local_country_override_desc">Ustaw ręcznie kraj dla zakładki Lokalne. Wybierz Automatycznie, aby użyć lokalizacji systemu.</string>
+    <string name="settings_local_country_automatic">Automatycznie</string>
+    <string name="loading_stations_for_language_and_country">Załadowano %1$d stacji dla języka (%2$s) i kraju (%3$s)</string>
+    <string name="no_stations_found_for_language">Nie znaleziono stacji dla języka (%1$s), ładowanie wszystkich stacji…</string>
+    <string name="no_stations_found_for_country">Nie znaleziono stacji dla kraju (%1$s), ładowanie wszystkich stacji…</string>
+    <string name="no_valid_stations_in_db">Nie znaleziono prawidłowych danych stacji w lokalnej bazie danych, spróbuj zaktualizować bazę</string>
+    <string name="no_stations_in_db">Nie znaleziono stacji w lokalnej bazie danych, spróbuj zaktualizować bazę</string>
+    <string name="error_checking_local_db">Błąd podczas sprawdzania lokalnej bazy danych: %1$s</string>
+    <string name="error_no_valid_stations_found">Nie znaleziono prawidłowych stacji</string>
+    <string name="error_no_matching_stations">Nie znaleziono pasujących stacji</string>
+    <string name="unknown_localized">Nieznany</string>
+    <string name="language_system">Domyślny systemu</string>
+    <string name="language_english">Angielski</string>
+    <string name="language_chinese">Chiński</string>
+    <string name="language_spanish">Hiszpański</string>
+    <string name="language_polish">Polski</string>
+    <string name="language_russian">Rosyjski</string>
+    <string name="language_french">Francuski</string>
+    <string name="language_italian">Włoski</string>
+    <string name="language_brazilian_portuguese">Português (Brasil)</string>
+
+    <string name="multi_search_title">Wyszukiwanie zaawansowane</string>
+    <string name="multi_search_country">Kraj</string>
+    <string name="multi_search_language">Język</string>
+    <string name="multi_search_tag">Tag</string>
+    <string name="multi_search_keyword">Słowo kluczowe</string>
+    <string name="multi_search_hint">Wpisz słowo kluczowe do wyszukania</string>
+    <string name="multi_search_all">Wszystko</string>
+    <string name="multi_search_reset">Resetuj filtry</string>
+    <string name="multi_search_no_results">Nie znaleziono stacji spełniających kryteria</string>
+    <string name="multi_search_expand_filters">Rozwiń filtry</string>
+    <string name="multi_search_collapse_filters">Zwiń filtry</string>
+
+    <string name="error_checking_database">Błąd podczas sprawdzania lokalnej bazy danych: %1$s</string>
+    <string name="error_no_valid_stations_in_db">Nie znaleziono prawidłowych danych stacji w lokalnej bazie danych, spróbuj zaktualizować bazę</string>
+    <string name="error_no_valid_stations_data">Brak prawidłowych danych stacji w lokalnej bazie danych</string>
+    <string name="error_no_stations_data">Brak danych stacji w lokalnej bazie danych</string>
+    <string name="error_repository_not_initialized">Repozytorium danych nie zostało zainicjowane, zrestartuj aplikację</string>
+    <string name="no_recently_updated_stations">Nie znaleziono niedawno zaktualizowanych stacji</string>
+    <string name="db_update_incomplete_hint">Aktualizacja bazy danych może być niekompletna, spróbuj zaktualizować lokalną bazę danych w ustawieniach</string>
+    <string name="error_context_not_available">Kontekst aplikacji jest niedostępny, zrestartuj aplikację</string>
+    <string name="error_activity_not_available">Aktywność jest niedostępna, zrestartuj aplikację</string>
+    <string name="loading_all_stations_fallback">Nie znaleziono stacji dla języka (%1$s), ładowanie wszystkich stacji…</string>
+    <string name="loading_all_stations_country_fallback">Nie znaleziono stacji dla kraju (%1$s), ładowanie wszystkich stacji…</string>
+    <string name="error_adapter_not_initialized">Adapter nie został zainicjowany, zrestartuj aplikację</string>
+    <string name="error_displaying_data">Błąd podczas wyświetlania danych, spróbuj ponownie</string>
+    <string name="error_search_keyword_required">Wprowadź słowo kluczowe do wyszukania</string>
+    <string name="error_during_search">Błąd podczas wyszukiwania: %1$s</string>
+    <string name="error_processing_search_results">Błąd podczas przetwarzania wyników wyszukiwania: %1$s</string>
+    <string name="error_no_valid_top_click_data">Nie znaleziono prawidłowych danych najczęściej klikanych stacji</string>
+    <string name="error_no_top_click_data">Nie znaleziono danych najczęściej klikanych stacji</string>
+    <string name="error_no_valid_top_vote_data">Nie znaleziono prawidłowych danych najwyżej ocenianych stacji</string>
+    <string name="error_no_top_vote_data">Nie znaleziono danych najwyżej ocenianych stacji</string>
+
+    <string name="content_desc_pause_station">Wstrzymaj odtwarzanie stacji %1$s</string>
+    <string name="content_desc_pause">Wstrzymaj</string>
+    <string name="content_desc_play_station">Odtwórz stację %1$s</string>
+    <string name="content_desc_play">Odtwórz stację</string>
+    <string name="content_desc_station_format">Stacja %1$s</string>
+    <string name="content_desc_no_station_selected">Nie wybrano żadnej stacji</string>
+    <string name="content_desc_listening_station">Słuchasz stacji %1$s</string>
+
+    <string name="db_status_summary">Ostatnia aktualizacja: %1$s, Liczba stacji: %2$d</string>
+    <string name="db_status_never_updated">Baza danych nie była jeszcze aktualizowana</string>
+    <string name="db_status_error">Nie udało się pobrać statusu: %1$s</string>
+    <string name="export_type_file">Plik</string>
+    <string name="label_cover_source">Źródło okładki: %1$s</string>
+    <string name="label_filter_show_all">Pokaż wszystko</string>
+    <string name="label_filter_only_recordings">Tylko nagrania</string>
+    <string name="label_header_radio">Teraz odtwarzane</string>
+    <string name="action_search_track">Szukaj utworu</string>
+    <string name="action_search_spotify">Szukaj w Spotify</string>
+    <string name="action_search_youtube">Szukaj w YouTube</string>
+    <string name="settings_preview_rds">Podgląd informacji o utworze</string>
+    <string name="settings_preview_rds_desc">Automatycznie pobieraj informacje o tym co leci dla nieaktywnych stacji</string>
 </resources>

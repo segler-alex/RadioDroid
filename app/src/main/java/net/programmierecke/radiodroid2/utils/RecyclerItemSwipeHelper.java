@@ -36,9 +36,9 @@ public class RecyclerItemSwipeHelper<ViewHolderType extends SwipeableViewHolder>
         swipeToDeleteIsEnabled = ((swipeDirs & ItemTouchHelper.LEFT) > 0) || ((swipeDirs & ItemTouchHelper.RIGHT) > 0);
         background = new ColorDrawable(Utils.themeAttributeToColor(R.attr.swipeDeleteBackgroundColor, context, Color.RED));
         if (swipeToDeleteIsEnabled) {
-            icon = new IconicsDrawable(context, GoogleMaterial.Icon.gmd_delete_sweep)
-                    .size(IconicsSize.dp(48))
-                    .color(IconicsColor.colorInt(Utils.themeAttributeToColor(R.attr.swipeDeleteIconColor, context, Color.WHITE)));
+            icon = new IconicsDrawable(context, GoogleMaterial.Icon.gmd_delete_sweep);
+            com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setSize(icon, IconicsSize.dp(48));
+            com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setColor(icon, IconicsColor.colorInt(Utils.themeAttributeToColor(R.attr.swipeDeleteIconColor, context, Color.WHITE)));
         }
     }
 

@@ -1,190 +1,693 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <resources>
-    <string name="detail_play">Играть</string>
+    <string name="detail_name">Название</string>
+    <string name="detail_tags">Теги</string>
+    <string name="detail_country">Страна</string>
+    <string name="detail_create_shortcut">Добавить на домашний экран</string>
+    <string name="detail_language">Язык</string>
+    <string name="detail_weblink">Веб-ссылка</string>
+    <string name="detail_visit_website">@string/action_station_visit_website</string>
+    <string name="detail_play">Воспроизвести</string>
     <string name="detail_pause">Пауза</string>
     <string name="detail_stop">Стоп</string>
+    <string name="detail_share">Поделиться</string>
+    <string name="detail_play_in_radiodroid">Воспроизвести в RadioDroid</string>
 
+    <string name="action_links">Ссылки</string>
+    <string name="action_homepage">Домашняя страница</string>
+    <string name="action_favorite">Избранное</string>
+    <string name="action_alarm">Будильник</string>
+
+    <string name="action_station_visit_website">Посетить сайт</string>
+    <string name="action_station_copy_stream_url">Копировать URL потока</string>
+    <string name="action_station_share">Поделиться</string>
+
+    <string name="action_local">Локальный</string>
+    <string name="action_skip_to_next">Следующий</string>
     <string name="action_pause">Пауза</string>
+    <string name="action_skip_to_previous">Предыдущий</string>
     <string name="action_resume">Продолжить</string>
     <string name="action_stop">Стоп</string>
     <string name="action_search">Поиск</string>
     <string name="action_delete">Удалить</string>
+    <string name="action_retry">Повторить</string>
     <string name="action_delete_history">Удалить историю</string>
-    <string name="action_delete_favorites">Удалить избранные</string>
+    <string name="action_delete_favorites">Удалить избранное</string>
+    <string name="action_delete_stream_history">Очистить историю треков</string>
+    <string name="action_ok">OK</string>
     <string name="action_cancel">Отмена</string>
-    <string name="action_top_click">По прослушиваниям</string>
-    <string name="action_top_vote">По рейтингу</string>
-    <string name="action_changed_lately">Последние изменённые</string>
-    <string name="action_currently_playing">Сейчас играют</string>
+    <string name="action_top_click">Топ кликов</string>
+    <string name="action_toggle_view">Переключить вид</string>
+    <string name="action_top_vote">Топ голосов</string>
+    <string name="action_changed_lately">Недавно измененные</string>
+    <string name="action_currently_playing">В настоящее время воспроизводится</string>
     <string name="action_tags">Теги</string>
-    <string name="action_countries">Страны</string>
+    <string name="action_countries">Страны/Регионы</string>
     <string name="action_languages">Языки</string>
-    <string name="action_station_visit_website">Перейти на вебсайт</string>
-    <string name="action_station_copy_stream_url">Скопировать ссылку на стрим</string>
-    <string name="action_station_share">Поделиться</string>
-    <string name="error_station_load">Ошибка при подключении к станции</string>
-    <string name="error_list_update">Не удалось подключиться к базе станций</string>
+    <string name="action_edit">Редактировать</string>
+    <string name="action_lyrics">Текст песни</string>
+    <string name="action_copy_info">Копировать информацию</string>
+    <string name="error_station_load">Не удалось подключиться к станции</string>
+    <string name="error_list_update">Не удалось подключиться к серверу браузера радиостанций</string>
+    <string name="error_loading_data">Ошибка загрузки данных</string>
 
-    <string name="share_action">Поделиться ссылкой на станцию с…</string>
+    <string name="share_action">Поделиться ссылкой на станцию с..</string>
 
     <string name="nav_item_stations">Станции</string>
     <string name="nav_item_starred">Избранное</string>
     <string name="nav_item_history">История</string>
     <string name="nav_item_settings">Настройки</string>
-    <string name="nav_item_alarm">Будильники</string>
-    <string name="tab_player_recordings">Записи</string>
-    <string name="nav_item_statistics">Статистика</string>
-    <string name="nav_item_about">О приложении</string>>
+    <string name="nav_item_multi_search">Многокритериальный поиск</string>
+    <string name="nav_item_alarm">Будильник</string>
 
-    <string name="about_text">Приложение использует свободную базу станций \nhttps://www.radio-browser.info\nБаза станций работает как вики для онлайн радио, где каждый может добавить или отредактировать информацию о станциях. \n\nКонтакты:\nsegler_alex@web.de\n\nБаг-трекер:\nhttps://github.com/segler-alex/RadioDroid/issues\n\nЕсли вам понравилось приложение и вы хотите помочь - можете написать на мой имейл. Мне очень нужен кто-то с навыками создания графических интерфейсов, чтобы сделать приложение приятным глазу ;) Также приветствуются все идеи по улучшению приложения. Данное приложение является свободным программным обеспечением с лицензией GPLv3. https://www.gnu.org/licenses/gpl-3.0.html</string>
+    <string name="about_text">Это приложение использует бесплатный каталог радиостанций по адресу
+https://www.radio-browser.info
+Каждый может добавить станции в него. Это работает как вики для онлайн (стриминговых) радиостанций.
+
+Контакт:
+segler_alex@web.de
+
+Трекер ошибок:
+https://github.com/segler-alex/RadioDroid/issues
+
+Если вам нравится программное обеспечение и вы хотите помочь, не стесняйтесь отправить мне электронное письмо. Мне действительно нужен кто-то с графическим опытом, чтобы сделать приложение приятнее для глаз :) Может быть, кто-то, кто может рисовать иконки, изображения... но также программисты, которые исправляют ошибки или реализуют новые функции (функции, а не ошибки ;)
+Также идеи для новых функций всегда приветствуются!
+
+Это свободное программное обеспечение, лицензированное под GPLv3.
+https://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Версия: %1$s</string>
     <string name="detail_star">Добавить в избранное</string>
     <string name="detail_unstar">Удалить из избранного</string>
-    <string name="progress_loading">Загрузка…</string>
+    <string name="detail_play_in_external_player">@string/action_play_in_external</string>
+    <string name="progress_loading">Загрузка...</string>
+    
+    <!-- Unknown artist/track/station -->
+    <string name="unknown_artist">Неизвестный исполнитель</string>
+    <string name="unknown_track">Неизвестный трек</string>
+    <string name="unknown_station">Неизвестная станция</string>
+    <string name="unknown">Неизвестно</string>
+    
+    <!-- Now playing accessibility -->
+    <string name="now_playing_accessibility">Сейчас играет: %1$s от %2$s</string>
+    <string name="now_playing_artist_unknown">Сейчас играет: %s, исполнитель неизвестен</string>
+    <string name="now_playing_track_unknown">Сейчас играет песню от %s, название трека неизвестно</string>
+    <string name="now_playing_all_unknown">Сейчас играет музыка, исполнитель и трек неизвестны</string>
+    <string name="now_playing_stream">Сейчас играет: %s</string>
 
-    <string name="sleep_timer">Таймер сна: %1$02d:%2$02d</string>
-    <string name="sleep_timer_title">Сколько минут до остановки?</string>
+    <string name="sleep_timer" formatted="true">Таймер сна: %1$02d:%2$02d</string>
+    <string name="sleep_timer_title">Остановить воспроизведение после выбранного минуты</string>
+    <string name="sleep_timer_set_title">Установить таймер сна (минуты)</string>
+    <string name="sleep_timer_minutes_label">минуты</string>
+    <string name="sleep_timer_hint">Введите минуты от 1 до 99</string>
     <string name="sleep_timer_apply">Применить</string>
     <string name="sleep_timer_clear">Очистить</string>
-    <string name="nav_item_add_sleep">Таймер на отключение</string>
+    <string name="nav_item_add_sleep">Таймер сна</string>
 
+    <string name="nav_item_save_playlist">Экспортировать избранное в плейлист</string>
+    <string name="nav_item_load_playlist">Импортировать избранное из плейлиста</string>
+    <string name="nav_item_save_history_playlist">Экспортировать историю в плейлист</string>
+    <string name="confirm_overwrite_file">Перезаписать файл?</string>
+    <string name="dialog_hint_file_name">Введите имя файла</string>
+    <string name="error_empty_field">Это поле обязательно</string>
+    <string name="error_invalid_file_name">Недопустимое имя файла</string>
+    <string name="label_button_cancel">Отмена</string>
+    <string name="label_button_overwrite">Перезаписать</string>
+    <string name="notify_load_playlist_nok">Не удалось импортировать из %1$s&#47;%2$s</string>
+    <string name="notify_load_playlist_now">Импортируется из %1$s&#47;%2$s, пожалуйста, подождите.</string>
+    <string name="notify_load_playlist_ok">Импортировано %1$d станций из %2$s&#47;%3$s</string>
+    <string name="notify_save_playlist_nok">Не удалось экспортировать в %1$s&#47;%2$s</string>
+    <string name="notify_save_playlist_now">Экспортируется в %1$s&#47;%2$s, пожалуйста, подождите.</string>
+    <string name="notify_save_playlist_ok">Успешно экспортировано в %1$s&#47;%2$s</string>
+    <string name="notify_sync_list_deleted_entries">%1$d из %2$d локальных станций в списке помечены как несуществующие на сервере</string>
+
+    <string name="searchpreference_clear_history">Очистить историю</string>
+    <string name="searchpreference_no_results">Нет результатов</string>
+    <string name="searchpreference_search">Поиск…</string>
+    <string name="settings_appearance">Внешний вид</string>
+    <string name="settings_local_database_update">Обновление локальной базы данных</string>
+    <string name="settings_update_local_database">Обновить локальную базу данных</string>
+    <string name="settings_update_local_database_desc">Загрузить все радиостанции из сети и сохранить их локально</string>
+    <string name="settings_check_network_connection">Проверить подключение к сети</string>
+    <string name="settings_check_network_connection_desc">Протестировать подключение к серверу браузера радиостанций</string>
+    <string name="settings_local_database_status">Статус локальной базы данных</string>
+    <string name="settings_local_database_status_default">Еще не обновлено</string>
+    <string name="settings_local_database_status_success">Последнее обновление: %1$s
+Количество станций: %2$d</string>
+    <string name="settings_local_database_status_failed">Обновление не удалось: %s</string>
+    
+    <string name="settings_language">Язык интерфейса</string>
+    <string name="settings_language_desc">Выберите язык для интерфейса приложения</string>
+    <string name="language_system">Системный по умолчанию</string>
+    <string name="language_english">English</string>
+    <string name="language_chinese">中文</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_french">Français</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_brazilian_portuguese">Português (Brasil)</string>
+    
+    <string name="multi_search_title">Многокритериальный поиск</string>
+    <string name="multi_search_country">Страна</string>
+    <string name="multi_search_language">Язык</string>
+    <string name="multi_search_tag">Тег</string>
+    <string name="multi_search_keyword">Ключевое слово</string>
+    <string name="multi_search_hint">Введите ключевое слово для поиска</string>
+    <string name="multi_search_all">Все</string>
+    <string name="multi_search_reset">Сбросить фильтры</string>
+    <string name="multi_search_no_results">Не найдено станций, соответствующих критериям</string>
+    <string name="multi_search_expand_filters">Развернуть фильтры</string>
+    <string name="multi_search_collapse_filters">Свернуть фильтры</string>
+    
+    <string name="network_check_title">Проверка подключения к сети</string>
+    <string name="network_check_saved_results">Доступны сохраненные результаты теста (%1$s).
+
+Хотите просмотреть сохраненные результаты или выполнить новый тест?</string>
+    <string name="network_check_view_saved">Просмотреть сохраненные результаты</string>
+    <string name="network_check_new_test">Выполнить новый тест</string>
+    <string name="network_check_cancel">Отмена</string>
+    <string name="network_check_testing">Проверка скорости подключения к сети...</string>
+    <string name="network_check_failed">Проверка сети не удалась</string>
+    <string name="network_check_error">Не удалось подключиться к серверу браузера радиостанций: %1$s</string>
+    <string name="network_check_results_title">Результаты теста скорости подключения к сети</string>
+    <string name="network_check_time">Время теста: %1$s</string>
+    <string name="network_check_server_1">Сервер 1: fi1.api.radio-browser.info</string>
+    <string name="network_check_server_2">Сервер 2: de2.api.radio-browser.info</string>
+    <string name="network_check_http">HTTP: %1$s</string>
+    <string name="network_check_https">HTTPS: %1$s</string>
+    <string name="network_check_connection_failed">Подключение не удалось</string>
+    <string name="network_check_fastest">Самое быстрое подключение:</string>
+    <string name="network_check_no_connection">Нет подключения</string>
+    <string name="network_check_no_available">Нет доступного подключения</string>
+    <string name="network_check_ok">OK</string>
+    
+    <string name="export_database_title">Экспорт основной базы данных</string>
+    <string name="export_database_message">Экспортировать основную базу данных в внешнее хранилище? Экспортированный файл будет сохранен в папке Загрузки.</string>
+    <string name="export_database_button">Экспорт</string>
+    <string name="import_database_title">Импорт основной базы данных</string>
+    <string name="import_database_message">Импортировать основную базу данных из внешнего хранилища?
+
+Примечание: Приложение автоматически перезапустится после импорта для загрузки новой базы данных.
+
+Это перезапишет текущую основную базу данных, убедитесь, что вы сделали резервную копию важных данных.</string>
+    <string name="import_database_button">Выбрать файл</string>
+    <string name="export_database_summary">Экспортировать основную базу данных в внешнее хранилище, создать резервную копию данных радиостанций</string>
+    <string name="import_database_summary">Импортировать основную базу данных из внешнего хранилища, быстро восстановить данные радиостанций</string>
+    <string name="database_not_updated">База данных еще не обновлена</string>
+    <string name="last_update">Последнее обновление: %1$s, Количество станций: %2$d</string>
+    <string name="get_status_failed">Не удалось получить статус: %1$s</string>
+    <string name="save_file_failed">Не удалось сохранить файл: %1$s</string>
+    <string name="import_failed_invalid_format">Пожалуйста, выберите файл плейлиста формата M3U</string>
+    <string name="import_failed_parse">Не удалось импортировать: не удалось разобрать файл</string>
+    <string name="progress_importing_database">Импорт основной базы данных, пожалуйста, подождите...</string>
+    <string name="import_success_message">Основная база данных успешно импортирована, содержит %d станций. Приложение автоматически перезапустится для загрузки новой базы данных.</string>
+    <string name="import_failed_title">Ошибка импорта</string>
+    <string name="import_failed_message">Ошибка импорта основной базы данных: %s</string>
+    <string name="import_failed_empty">Импортированный файл базы данных пуст или копирование не удалось</string>
+    <string name="import_failed_invalid">Пожалуйста, выберите допустимый файл базы данных</string>
+    <string name="error_cannot_delete_old_db">Не удается удалить старую базу данных</string>
+    <string name="error_target_file_not_exist">Целевой файл не существует, копирование не удалось</string>
+    <string name="error_database_corrupted">Импортированная база данных не может быть доступна, файл может быть поврежден</string>
+    <string name="database_status_updated">Статус базы данных обновлен: %1$s</string>
+    <string name="database_status_update_failed">Не удалось обновить статус базы данных: %1$s</string>
+    <string name="database_status_from_fields">Статус базы данных обновлен из полей базы данных: %1$s</string>
+    
+    <string name="empty_database_message">Локальная база данных пуста, пожалуйста, сначала обновите локальную базу данных в настройках</string>
+    <string name="empty_database_title">Локальная база данных пуста</string>
+    <string name="empty_database_button">Обновить локальную базу данных</string>
+    <string name="empty_database_icon_desc">Иконка пустой базы данных</string>
+    <string name="no_results_message">Не найдено категорий %s, обновление базы данных может быть неполным, попробуйте обновить локальную базу данных в настройках</string>
     <string name="settings_theme_selection_title">Тема</string>
     <string name="theme_light">Светлая</string>
-    <string name="theme_dark">Тёмная</string>
-    <string name="settings_circular_icons">Круглые иконки</string>
+    <string name="theme_dark">Темная</string>
+    <string name="theme_auto">Авто</string>
+    <string name="settings_circular_icons">Использовать круглые иконки</string>
     <string name="settings_compact_style">Компактный режим</string>
-    <string name="settings_bottom_navigation">Панель навигации внизу</string>
+    <string name="settings_compact_style_desc_off">Большая иконка с деталями станции</string>
+    <string name="settings_compact_style_desc_on">Малая иконка без деталей станции</string>
+    <string name="settings_bottom_navigation">Нижняя навигация</string>
+    <string name="settings_toolbar_buttons_category">Кнопки панели инструментов</string>
+    <string name="settings_toolbar_show_search">Поиск</string>
+    <string name="settings_toolbar_show_sort">Сортировка</string>
+    <string name="settings_toolbar_show_sleep_timer">Таймер сна</string>
+    <string name="settings_toolbar_show_random_play">Случайное воспроизведение</string>
+    <string name="settings_toolbar_show_toggle_view">Переключить вид</string>
+    <string name="settings_toolbar_show_cast">Трансляция</string>
 
-    <string name="settings_single_use_tags">Одиночные теги</string>
-    <string name="settings_single_use_tags_desc_off">Теги, использованные единожды, не будут показаны</string>
-    <string name="settings_single_use_tags_desc_on">Теги, использованные единожды, будут показаны</string>
+    <string name="settings_interaction">Взаимодействие</string>
+    <string name="settings_single_use_tags">Показывать редко используемые теги</string>
+    <string name="settings_single_use_tags_desc_off">Редко используемые теги не будут отображаться</string>
+    <string name="settings_single_use_tags_desc_on">Редко используемые теги будут отображаться</string>
 
-    <string name="settings_show_broken">Сломанные станции</string>
-    <string name="settings_show_broken_on">Показывать сломанные станции</string>
-    <string name="settings_show_broken_off">Прятать сломанные станции</string>
+    <string name="settings_show_broken">Нерабочие станции</string>
+    <string name="settings_show_broken_on">Показывать нерабочие станции в списках</string>
+    <string name="settings_show_broken_off">Не показывать нерабочие станции в списках</string>
 
-    <string name="startup_action_title">Стартовый экран</string>
-    <string name="startup_show_all_stations">Все станции</string>
-    <string name="startup_show_favorites">Избранное</string>
-    <string name="startup_show_history">История</string>
-    <string name="startup_show_last_view">Последний открытый</string>
+    <string name="settings_startup_behaviour">Поведение при запуске</string>
+    <string name="startup_action_title">Действие при запуске</string>
+    <string name="startup_action_title_desc">%s</string>
+    <string name="startup_show_all_stations">Показать все станции</string>
+    <string name="startup_show_favorites">Показать избранное</string>
+    <string name="startup_show_history">Показать историю</string>
+    <string name="startup_show_last_view">Последний просмотр</string>
 
-    <string name="settings_load_icons">Показывать иконки</string>
-    <string name="settings_load_icons_on">Иконки будут скачиваться</string>
-    <string name="settings_load_icons_off">Иконки не будут скачиваться</string>
+    <string name="settings_load_icons">Показывать иконки станций</string>
+    <string name="settings_load_icons_on">Иконки будут загружены</string>
+    <string name="settings_load_icons_off">Иконки не будут загружены</string>
 
-    <string name="settings_auto_favorite">Авто-избранное</string>
-    <string name="settings_auto_favorite_on">Автоматически добавлять станцию в избранное при проигрывании</string>
-    <string name="settings_auto_favorite_off">Не добавлять станцию в избранное при проигрывании</string>
+    <string name="settings_auto_favorite">Автоматическое добавление в избранное</string>
+    <string name="settings_auto_favorite_on">Автоматически добавлять станции в избранное при воспроизведении</string>
+    <string name="settings_auto_favorite_off">Не автоматически добавлять станции в избранное при воспроизведении</string>
 
-    <string name="settings_icon_click_toggles_favorite">В избранное по иконке</string>
-    <string name="settings_icon_click_toggles_favorite_on">Нажатие на иконку станции добавит или удалит её из избранного</string>
-    <string name="settings_icon_click_toggles_favorite_off">Нажатие на иконку начнёт проигрывание</string>
+    <string name="settings_icon_click_toggles_favorite">Клик для добавления в избранное</string>
+    <string name="settings_icon_click_toggles_favorite_on">Клик по иконке станции для добавления или удаления станции из избранного</string>
+    <string name="settings_icon_click_toggles_favorite_off">Клик по иконке станции для начала воспроизведения</string>
 
-    <string name="settings_click_trend_icon_visible">Иконка тренда</string>
-    <string name="settings_click_trend_icon_visible_on">Иконка тренда будет видна на каждой станции</string>
-    <string name="settings_click_trend_icon_visible_off">Иконка тренда будет скрыта</string>
+    <string name="settings_click_trend_icon_visible">Иконка тренда кликов</string>
+    <string name="settings_click_trend_icon_visible_on">Иконка будет видна</string>
+    <string name="settings_click_trend_icon_visible_off">Иконка будет скрыта</string>
 
     <string name="settings_alarm">Будильник</string>
-    <string name="settings_alarm_external">Запускать в приложении</string>
-    <string name="settings_alarm_audio_player">Аудио плеер</string>
+    <string name="settings_alarm_external">Включить внешнее приложение</string>
+    <string name="settings_alarm_external_desc_on">Открыть будильник с помощью внешнего приложения по умолчанию</string>
+    <string name="settings_alarm_external_desc_off">Открыть будильник с помощью RadioDroid</string>
+    <string name="settings_alarm_audio_player">Аудиоплеер</string>
     <string name="settings_alarm_sleep_timer">Таймер сна</string>
-    <string name="settings_alarm_sleep_timer_desc">Прекратить проигрывание через %1$s минут</string>
+    <string name="settings_alarm_sleep_timer_desc">Остановить воспроизведение через %1$s минут</string>
+    <string name="settings_alarm_sleep_timer_desc_not_set">Нажмите, чтобы установить таймер сна</string>
     <string name="settings_play">Плеер</string>
-    <string name="settings_play_external">Запускать в приложении</string>
+    <string name="settings_auto_play_on_startup">Автовоспроизведение</string>
+    <string name="settings_auto_play_on_startup_on">Воспроизводить последнюю станцию при запуске</string>
+    <string name="settings_auto_play_on_startup_off">Не воспроизводить последнюю станцию при запуске</string>
+    <string name="settings_auto_off_on_startup">Автостоп</string>
+    <string name="settings_auto_off_on_startup_on">Использовать таймер автостопа с автовоспроизведением</string>
+    <string name="settings_auto_off_on_startup_off">Не использовать таймер автостопа с автовоспроизведением</string>
+    <string name="settings_auto_off_sleep_timer">Таймер автостопа</string>
+    <string name="settings_auto_off_sleep_timer_desc">Остановить воспроизведение через %1$s минут</string>
+    <string name="settings_play_external">Включить внешний плеер</string>
+    <string name="settings_play_external_desc_on">Воспроизводить станции с помощью внешнего плеера</string>
+    <string name="settings_play_external_desc_off">Воспроизводить станции с помощью RadioDroid</string>
     <string name="settings_equalizer">Эквалайзер</string>
+    <string name="settings_enable_volume_mapping">Усиление громкости</string>
+    <string name="settings_enable_volume_mapping_summary_on">Вкл.: автоматическая оптимизация низкой и высокой громкости</string>
+    <string name="settings_enable_volume_mapping_summary_off">Выкл.: обычное линейное управление громкостью</string>
 
     <string name="settings_connectivity">Соединение</string>
-    <string name="settings_connect_timeout">Таймаут при попытке соединения</string>
-    <string name="settings_read_timeout">Таймаут при загрузке стрима</string>
-    <string name="settings_retry_timeout">Таймаут повтора загрузки стрима</string>
-    <string name="settings_retry_delay">Переподключиться через</string>
+    <string name="settings_connect_timeout">Тайм-аут подключения</string>
+    <string name="settings_read_timeout">Тайм-аут чтения</string>
+    <string name="settings_resume_timeout">Тайм-аут возобновления</string>
+    <string name="settings_retry_timeout">Тайм-аут повторной попытки</string>
+    <string name="settings_retry_delay">Задержка повторного подключения</string>
+    <string name="settings_proxy">Прокси</string>
+    <string name="settings_proxy_login">Имя пользователя</string>
+    <string name="settings_proxy_password">Пароль</string>
+    <string name="settings_proxy_action_test">Тест</string>
+    <string name="settings_proxy_working">Успешно подключено к %s</string>
+    <string name="settings_proxy_not_working">Не удалось подключиться к %1$s
+%2$s</string>
+    <string name="settings_proxy_invalid">Значения, которые вы предоставили для прокси, недопустимы</string>
+    <string name="ignore_proxy_settings_invalid">Игнорируются недопустимые настройки прокси</string>
     <string name="settings_seconds_format">%d секунд</string>
     <string name="settings_milliseconds_format">%d миллисекунд</string>
 
-    <string name="settings_warn_no_wifi">Предупреждать без Wifi</string>
-    <string name="settings_warn_no_wifi_on">Предупреждать при начале проигрывания без Wifi соединения</string>
-    <string name="settings_warn_no_wifi_off">Не предупреждать при проигрывании без Wifi соединения</string>
+    <string name="settings_pause_when_noisy">Пауза при отключении проводной гарнитуры</string>
+
+    <string name="settings_auto_resume_do_not_resume">Не возобновлять</string>
+
+    <string name="settings_auto_resume_on_wired_headset_connected">Возобновить при подключении проводной гарнитуры</string>
+    <string name="settings_auto_resume_on_wired_headset_connected_on">Возобновить воспроизведение при подключении проводной гарнитуры</string>
+
+    <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Возобновить при подключении Bluetooth</string>
+    <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Возобновить воспроизведение при подключении устройства Bluetooth</string>
+    <string name="settings_pause_on_wired_headset_zero_volume">Пауза при нулевой громкости проводной гарнитуры</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_on">Вкл.: автоматическая пауза при нулевой громкости проводной гарнитуры</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_off">Выкл.: не ставить на паузу при нулевой громкости</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume">Пауза при нулевой громкости Bluetooth-гарнитуры</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_on">Вкл.: автоматическая пауза при нулевой громкости Bluetooth-гарнитуры</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_off">Выкл.: не ставить на паузу при нулевой громкости</string>
+
+    <string name="settings_warn_no_wifi">Предупреждение при отсутствии Wi-Fi</string>
+    <string name="settings_warn_no_wifi_on">Предупреждать при воспроизведении без подключения Wi-Fi</string>
+    <string name="settings_warn_no_wifi_off">Не предупреждать при отсутствии подключения Wi-Fi</string>
 
     <string name="settings_recordings">Записи</string>
     <string name="settings_record_name_formatting">Формат имени</string>
 
-    <string name="settings_record_name_formatting_default_display">станция_артист_трек_\u200bдата_\u200bвремя</string>
-    <string name="settings_record_name_formatting_1_display">станция_артист_\u200bтрек</string>
-    <string name="settings_record_name_formatting_2_display">станция_дата_\u200bвремя</string>
-    <string name="settings_record_name_formatting_3_display">номер_станция_\u200bдата</string>
+    <string name="settings_record_name_formatting_default" translatable="false">${station}_${artist}_${track}_${date}_${time}</string>
+    <string name="settings_record_name_formatting_1" translatable="false">${station}_${artist}_${track}</string>
+    <string name="settings_record_name_formatting_2" translatable="false">${station}_${date}_${time}</string>
+    <string name="settings_record_name_formatting_3" translatable="false">${index}_${station}_${date}</string>
+
+    <string name="settings_record_name_formatting_default_display">станция_исполнитель_трек_дата_время</string>
+    <string name="settings_record_name_formatting_1_display">станция_исполнитель_трек</string>
+    <string name="settings_record_name_formatting_2_display">станция_дата_время</string>
+    <string name="settings_record_name_formatting_3_display">индекс_станция_дата</string>
 
     <string name="notify_pre_play">Подключение</string>
-    <string name="notify_play">Играет</string>
-    <string name="notify_paused">Приостановлена</string>
+    <string name="notify_play">Воспроизведение</string>
+    <string name="notify_paused">Приостановлено</string>
+    <string name="notify_metered_connection">Измерительное соединение</string>
+
     <string name="notify_starred">Станция добавлена в избранное</string>
-    <string name="notify_autostarred">Станция была автоматически добавлена в избранное</string>
-    <string name="notify_unstarred">Станция была удалена из избранного</string>
-    <string name="notify_deleted_favorites">Избранное было удалено</string>
-    <string name="notify_deleted_history">История очищена</string>
+    <string name="notify_autostarred">Станция автоматически добавлена в избранное</string>
+    <string name="notify_unstarred">Станция удалена из избранного</string>
+    <string name="notify_deleted_favorites">Избранное удалено</string>
+    <string name="notify_deleted_history">История удалена</string>
 
-    <string name="notify_station_removed_from_list">Удалена 1 станция</string>
-    <string name="action_station_removed_from_list_undo">Отмена</string>
+    <string name="notify_open_link_failure">Не найдено приложение для открытия ссылки</string>
 
-    <string name="alert_delete_history">Вы действительно хотите очистить историю?</string>
-    <string name="alert_delete_favorites">Вы действительно хотите очистить избранное?</string>
+    <string name="notify_station_removed_from_list">1 Удалено</string>
+    <string name="action_station_removed_from_list_undo">ОТМЕНИТЬ</string>
+
+    <string name="alert_install_lyrics_app">QuickLyric не установлен на вашем устройстве. Хотите получить его из Google Play Store?</string>
+
+    <string name="alert_delete_history">Вы действительно хотите удалить историю?</string>
+    <string name="alert_delete_favorites">Вы действительно хотите удалить все избранное?</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
 
-    <string name="alert_select_mpd_server">Выберите сервер</string>
-    <string name="alert_select_mpd_server_name">Имя сервера</string>
+    <string name="alert_select_mpd_server">Пожалуйста, выберите сервер</string>
+    <string name="alert_select_mpd_server_name">Название сервера</string>
+    <string name="alert_select_mpd_server_password">Пароль сервера</string>
     <string name="hostname">Имя хоста</string>
     <string name="port">Порт</string>
 
     <string name="alert_select_mpd_server_add">Добавить</string>
     <string name="alert_select_mpd_server_save">Сохранить</string>
     <string name="alert_select_mpd_server_remove">Удалить</string>
-    <string name="alert_add_or_edit_mpd_server">Введите настройки сервера</string>
+    <string name="alert_add_or_edit_mpd_server">Введите данные о сервере</string>
+    <string name="alert_alarm_working">Время будильника</string>
+    <string name="alert_alarm_not_working">Недостаточно информации для будильника</string>
+    <string name="alert_select_external_alarm_app">Выберите аудиоплеер</string>
 
     <string name="alert_press_back_to_exit">Нажмите назад еще раз, чтобы выйти</string>
 
-    <string name="error_stream_url">Ошибка в адресе станции</string>
-    <string name="error_caching_stream">Ошибка соединения со станцией</string>
-    <string name="error_play_stream">Неизвестная ошибка при проигрывании</string>
-    <string name="error_stream_reconnect_timeout">Ошибка при переподключении к стриму: истекло время.</string>
+    <string name="error_stream_url">Проблема с URL потока</string>
+    <string name="error_caching_stream">Проблема с кэшированием потока</string>
+    <string name="error_play_stream">Не удается воспроизвести поток</string>
+    <string name="error_stream_reconnect_timeout">Не удается повторно подключиться к потоку: тайм-аут</string>
+    <string name="warning_no_network_trying_resume">Нет сетевого подключения. Попытка возобновления при восстановлении соединения.</string>
+    <string name="giving_up_resume">放弃尝试恢复播放</string>
 
-    <string name="error_record_needs_write">Требуется разрешение для записи!</string>
-    <string name="error_grant_audiofocus">Запрос на аудиофокус не был подтверждён системой.</string>
+    <string name="error_record_needs_write">Необходимо разрешение на запись для записи</string>
+    <string name="error_grant_audiofocus">Запрос на аудио фокус не был предоставлен системой</string>
 
-    <string name="error_no_equalizer_found">Приложение эквалайзер не найдено!</string>
+    <string name="error_no_equalizer_found">Не найдено приложение эквалайзера</string>
+    <string name="equalizer_enabled">Включить эквалайзер</string>
+    <string name="equalizer_bass_boost">Усиление басов</string>
+    <string name="equalizer_bass_boost_strength">Сила</string>
+    <string name="equalizer_preset">Пресет</string>
+    <string name="equalizer_custom">Пользовательский</string>
+    <string name="equalizer_preset_voice">Голос</string>
+    <string name="equalizer_preset_music">Музыка</string>
+    <string name="eq_preset_normal">Нормальный</string>
+    <string name="eq_preset_classical">Классика</string>
+    <string name="eq_preset_dance">Танцевальный</string>
+    <string name="eq_preset_flat">Плоский</string>
+    <string name="eq_preset_folk">Фолк</string>
+    <string name="eq_preset_heavy_metal">Хэви-метал</string>
+    <string name="eq_preset_hip_hop">Хип-хоп</string>
+    <string name="eq_preset_jazz">Джаз</string>
+    <string name="eq_preset_pop">Поп</string>
+    <string name="eq_preset_rock">Рок</string>
+    <string name="eq_preset_unknown">Пресет %d</string>
+    <string name="eq_preset_latin">Латин</string>
+    <string name="eq_preset_blues">Блюз</string>
+    <string name="eq_preset_electronic">Электронная</string>
+    <string name="eq_preset_rnb">R&amp;B</string>
+    <string name="eq_preset_country">Кантри</string>
+    <string name="equalizer_bands">Частотные полосы</string>
+    <string name="equalizer_not_playing">Сначала начните воспроизведение станции для использования эквалайзера</string>
+    <string name="equalizer_settings_saved_hint">Настройки вступят в силу при начале воспроизведения</string>
+    <string name="equalizer_init_failed">Не удалось инициализировать эквалайзер. Ваше устройство может не поддерживать эту функцию.</string>
+    <string name="equalizer_open_external">Открыть системный эквалайзер</string>
+    <string name="equalizer_open_external_summary">Открыть встроенную панель аудиоэффектов устройства (если доступна)</string>
+    <string name="equalizer_use_builtin">Использовать встроенный эквалайзер</string>
+    <string name="equalizer_no_external">Системный эквалайзер не найден. Используется встроенный эквалайзер.</string>
 
     <string name="player_info_status">Статус:&#160;</string>
-    <string name="player_info_recording_to">Записывается в:\n%1$s</string>
-    <string name="player_info_recorded_to">Последняя запись:\n%1$s</string>
+    <string name="player_info_status_stopped">остановлено</string>
+    <string name="player_info_status_playing">воспроизводится</string>
+    <string name="player_info_status_recording">запись</string>
+    <string name="player_info_status_playing_and_recording">воспроизводится и записывается</string>
+    <string name="player_info_transferred">Переданные данные: %1$s</string>
+    <string name="player_info_recording_to">Записывается в:
+%1$s</string>
+    <string name="player_info_recorded_to">Последняя запись:
+%1$s</string>
 
-    <string name="station_detail_bitrate">%1$1d kbps</string>
-    <string name="station_detail_broken">СЛОМАНА</string>
+    <string name="tab_player_art">Обложка альбома</string>
+    <string name="tab_player_info">Информация</string>
+    <string name="tab_player_history">История треков</string>
+    <string name="tab_player_recordings">Записи</string>
 
-    <string name="image_button_record">Запись</string>
-    <string name="image_button_delete">Удалить будильник</string>
+    <string name="station_detail_bitrate">%1$1d кбит/с</string>
+    <string name="station_detail_broken">НЕРАБОЧАЯ</string>
+    <string name="station_detail_deleted_on_server">УДАЛЕНА</string>
+
+    <string name="image_button_disable">Отключить</string>
+    <string name="image_button_record">Записать</string>
+    <string name="image_button_record_request_permission">Запросить разрешения для записи</string>
+    <string name="image_button_recordings">Записи</string>
+    <string name="image_button_delete">Удалить</string>
     <string name="image_button_more">Больше</string>
+    <string name="image_button_less">Меньше</string>
+    <string name="image_button_repeat">Повторить</string>
+    <string name="image_button_dont_repeat">Не повторять</string>
+    <string name="icon_click_trend_decreasing">Популярность уменьшается</string>
+    <string name="icon_click_trend_increasing">Популярность увеличивается</string>
+    <string name="icon_click_trend_stable">Популярность стабильна</string>
+
+    <string name="media_route_menu_title">GoogleCast</string>
+    <string name="app_id">5A97BAE4</string>
+    <string name="app_name">RadioDroid</string>
 
     <string name="settings_mpd">Music Player Daemon</string>
-    <string name="settings_view_mpd_servers">Ваши сервера</string>
+    <string name="settings_mpd_port">Порт MPD</string>
+    <string name="settings_view_mpd_servers">Ваши серверы</string>
     <string name="action_mpd_nok">MPD не подключен</string>
     <string name="action_mpd_ok">MPD подключен</string>
-    <string name="action_mpd_connected">Подключен к серверу: %1$s</string>
+    <string name="action_mpd_connected">Подключено к серверу: %1$s</string>
 
+    <string name="mpd_no_connection">Нет подключения</string>
+    <string name="action_enable_mpd">Включить MPD</string>
+    <string name="action_disable_mpd">Отключить MPD</string>
+    <string name="action_add_mpd_server">Добавить сервер MPD</string>
+
+    <string name="action_play_in_external">Воспроизвести во внешнем плеере</string>
+    <string name="action_choose_external_player">Выбрать внешний плеер</string>
+
+    <string name="settings_lastfm_api_key">Ключ API Last.fm</string>
+    <string name="settings_lastfm_api_key_desc">Введите ключ API для включения обложек альбомов в полноэкранном плеере</string>
+    <string name="settings_disable_battery_optimization">Оптимизация батареи</string>
+    <string name="settings_ignore_battery_optimization_summary_on">Оптимизация батареи игнорируется, RadioDroid всегда сможет восстановить фокус после потери фокуса.</string>
+    <string name="settings_ignore_battery_optimization_summary_off">Оптимизация батареи активирована, RadioDroid не сможет восстановить фокус после потери фокуса, если находится в фоновом режиме.</string>
+    <string name="key_ignore_battery_optimization">ignore_battery_optimization</string>
     <string name="settings_other">Другое</string>
     <string name="settings_statistics">Статистика</string>
-    <string name="settings_about">Про RadioDroid</string>
+    <string name="settings_about">О RadioDroid</string>
+
+    <string name="description_btn_skip_to_next">Перейти к следующему</string>
+    <string name="description_btn_skip_to_previous">Перейти к предыдущему</string>
+
+    <string name="description_btn_setup_alarm">Настроить будильник</string>
 
     <string-array name="weekdays">
         <item>В</item>
         <item>П</item>
-        <item>В</item>
-        <item>С</item>
+        <item>Вт</item>
+        <item>Ср</item>
         <item>Ч</item>
-        <item>П</item>
+        <item>Пт</item>
         <item>С</item>
     </string-array>
 
-    <string name="notify_stream_url_copied">Ссылка на стрим была успешно скопирована!</string>
+    <string name="notify_stream_url_copied">URL потока успешно скопирован</string>
+    <string name="notify_track_info_copied">Информация о треке успешно скопирована</string>
 
+    <string-array name="actions_station_link">
+        <item>Посетить сайт</item>
+        <item>Копировать URL потока</item>
+    </string-array>
+
+    <string name="alert_metered_connection_title">Обнаружено измерительное соединение</string>
+    <string name="alert_metered_connection_message">Измерительное соединение может вызвать дополнительные расходы, нажмите "OK" для продолжения.</string>
+    <string name="nav_item_statistics">Статистика</string>
+    <string name="nav_item_about">О программе</string>
     <string name="refresh">Обновить</string>
+
+    <string name="alarm_backup">Альтернативный будильник</string>
+    <string name="alarm_fallback_info">Системный будильник использован, так как выбранная радиостанция не загрузилась</string>
+    <string name="alarm_back_desc">Альтернативный системный будильник, используемый при неудачной загрузке радиостанции</string>
+
+    <string name="context_menu_share">@string/detail_share</string>
+    <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
+    <string name="context_menu_play_in_radiodroid">@string/detail_play_in_radiodroid</string>
+    <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
+    <string name="context_menu_add_alarm">@string/action_alarm</string>
+    <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
+    <string name="context_menu_delete">@string/action_delete</string>
+    
+    <string name="export_success_title">Экспорт успешно завершен</string>
+    <string name="export_success_message">Основная база данных успешно экспортирована в:
+%s</string>
+    <string name="export_failed_title">Ошибка экспорта</string>
+    <string name="export_failed_message">Ошибка экспорта основной базы данных: %s</string>
+    <string name="progress_exporting_database">Экспорт основной базы данных, пожалуйста, подождите...</string>
+    <string name="import_success_title">Импорт успешно завершен</string>
+    
+    <string name="progress_preparing_update">Подготовка обновления...</string>
+    <string name="progress_resuming_update">Возобновление обновления...</string>
+    <string name="progress_downloading_stations">Загрузка данных станций</string>
+    <string name="progress_updating_database">Обновление базы данных</string>
+    <string name="progress_completing_update">Завершение обновления</string>
+    <string name="update_failed">Обновление не удалось</string>
+    <string name="update_failed_toast">Ошибка обновления базы данных. Проверьте подключение и попробуйте снова.</string>
+    <string name="update_failed_message">Обновление не удалось: %s</string>
+    <string name="progress_stalled">Обновление застало, попытка восстановления...</string>
+    <string name="progress_downloading_data">Загрузка данных станций</string>
+    <string name="progress_system_paused"> (может быть приостановлено системой)</string>
+    <string name="update_dialog_title">Обновление радиобазы данных</string>
+    <string name="update_cancelled">Обновление отменено</string>
+    <string name="update_system_paused">Обновление приостановлено системой, ожидание возобновления...</string>
+    <string name="update_interrupted_message">Обновление базы данных было прервано. Пожалуйста, попробуйте снова или проверьте подключение к сети.</string>
+    <string name="update_preparing">Подготовка...</string>
+    <string name="update_confirm_cancel_title">Отмена обновления</string>
+    <string name="update_confirm_cancel_message">Вы уверены, что хотите отменить обновление базы данных?</string>
+    <string name="update_confirm_cancel_positive">Подтвердить</string>
+    <string name="update_notification_channel_name">Обновление базы данных</string>
+    <string name="update_notification_channel_description">Показывает прогресс обновления базы данных</string>
+    
+    <string name="progress_checking_network">Проверка подключения к сети</string>
+    <string name="progress_getting_station_count">Получение количества станций</string>
+    <string name="progress_found_stations">Найдено %d станций в сетевой базе данных</string>
+    <string name="progress_starting_temp_db_update">Начало обновления временной базы данных</string>
+    <string name="progress_resuming_download">Возобновление загрузки</string>
+    <string name="progress_processing_data">Обработка загруженных данных...</string>
+    <string name="progress_reading_temp_db">Чтение временной базы данных...</string>
+    <string name="progress_validating_data">Проверка целостности данных...</string>
+    <string name="progress_writing_main_db">Запись в основную базу данных...</string>
+    <string name="progress_switching_db">Переключение на новую базу данных...</string>
+    <string name="update_completed">Обновление завершено, синхронизировано %d станций, переключено на новые данные</string>
+    <string name="update_confirm_replace_message">Новые данные (%1$d станций) содержат меньше станций, чем существующие данные (%2$d станций), хотите заменить?</string>
+    <string name="update_completed_keep_existing">Обновление завершено, но пользователь выбрал сохранить существующие данные</string>
+    <string name="progress_system_paused_suffix"> (может быть приостановлено системой)</string>
+    
+    <!-- Database update progress messages -->
+    <string name="progress_checking_network_speed">Проверка скорости подключения к сети</string>
+    <string name="warning_low_battery">Низкий уровень батареи (%1$d%%), пожалуйста, подключите зарядное устройство перед обновлением базы данных</string>
+    <string name="error_low_battery">Очень низкий уровень батареи (%1$d%%), пожалуйста, подключите зарядное устройство перед обновлением базы данных</string>
+    <string name="progress_cannot_check_battery">Не удается проверить уровень батареи, продолжаем обновление</string>
+    <string name="error_insufficient_storage">Недостаточно внутреннего хранилища, требуется至少 50MB</string>
+    <string name="warning_low_external_storage">Мало внешнего хранилища, рекомендуется освободить немного места для успешного завершения обновления</string>
+    <string name="progress_cannot_check_storage">Не удается проверить пространство хранилища, продолжаем обновление</string>
+    
+    <!-- Error messages -->
+    <string name="error_network_unavailable">Нет подключения к сети, проверьте настройки сети</string>
+    <string name="error_server_stats_failed">Не удалось получить статистику сервера</string>
+    <string name="error_stats_parse_failed">Не удалось разобрать статистику</string>
+    <string name="error_no_stations_found">Не найдено ни одной радиостанции</string>
+    <string name="error_sync_failed">Синхронизация не удалась</string>
+    <string name="error_network_check_failed">Проверка подключения к сети не удалась</string>
+    <string name="error_no_servers_available">Нет доступных серверов</string>
+    
+    <!-- Network check UI labels -->
+    <string name="network_check_server_label">Сервер %1$d</string>
+    <string name="network_check_fastest_label">Быстрейшее подключение</string>
+    
+    <!-- Notification messages -->
+    <string name="notification_channel_name">Обновление базы данных</string>
+    <string name="notification_channel_description">Показывает прогресс обновления базы данных</string>
+    <string name="notification_title">Обновление радиобазы данных</string>
+    <string name="notification_text">Обновление радиобазы данных в фоновом режиме, вы можете продолжать использовать другие функции</string>
+    
+    <!-- File operations messages -->
+    <string name="error_save_file_failed">Не удалось сохранить файл: %1$s</string>
+    <string name="error_invalid_file_format">Пожалуйста, выберите файл плейлиста формата M3U</string>
+    <string name="error_import_failed_parse">Не удалось импортировать: не удалось разобрать файл</string>
+    <string name="error_import_failed">Не удалось импортировать: %1$s</string>
+    <string name="success_imported_stations">Импортировано %1$d станций из %2$s</string>
+    
+    <string name="error_checking_database">Ошибка проверки локальной базы данных: %1$s</string>
+    <string name="error_no_valid_stations_in_db">В локальной базе данных не найдены корректные данные станций, попробуйте обновить локальную базу данных</string>
+    <string name="error_no_stations_in_db">В локальной базе данных не найдены станции, попробуйте обновить локальную базу данных</string>
+    <string name="error_no_valid_stations_data">Нет корректных данных станций в локальной базе данных</string>
+    <string name="error_no_stations_data">Нет данных станций в локальной базе данных</string>
+    <string name="error_repository_not_initialized">Репозиторий данных не инициализирован, перезапустите приложение</string>
+    <string name="no_recently_updated_stations">Не найдены недавно обновлённые станции</string>
+    <string name="db_update_incomplete_hint">Обновление базы данных может быть неполным, попробуйте обновить локальную базу данных в настройках</string>
+    <string name="error_context_not_available">Контекст приложения недоступен, перезапустите приложение</string>
+    <string name="error_activity_not_available">Activity недоступна, перезапустите приложение</string>
+    <string name="error_no_valid_stations_found">Корректные станции не найдены</string>
+    <string name="error_no_matching_stations">Соответствующие станции не найдены</string>
+    <string name="loading_all_stations_fallback">Станции на языке(%1$s) не найдены, загружаем все станции…</string>
+    <string name="loading_all_stations_country_fallback">Станции для страны(%1$s) не найдены, загружаем все станции…</string>
+    <string name="error_adapter_not_initialized">Адаптер не инициализирован, перезапустите приложение</string>
+    <string name="error_displaying_data">Ошибка отображения данных, попробуйте снова</string>
+    <string name="error_search_keyword_required">Введите ключевое слово для поиска</string>
+    <string name="error_during_search">Ошибка при поиске: %1$s</string>
+    <string name="error_processing_search_results">Ошибка обработки результатов поиска: %1$s</string>
+    <string name="error_no_valid_top_click_data">Корректные данные топ по кликам не найдены</string>
+    <string name="error_no_top_click_data">Данные топ по кликам не найдены</string>
+    <string name="error_no_valid_top_vote_data">Корректные данные топ по голосам не найдены</string>
+    <string name="error_no_top_vote_data">Данные топ по голосам не найдены</string>
+    <string name="content_desc_pause_station">Приостановить воспроизведение станции %1$s</string>
+    <string name="content_desc_pause">Приостановить</string>
+    <string name="content_desc_play_station">Воспроизвести станцию %1$s</string>
+    <string name="content_desc_play">Воспроизвести станцию</string>
+    <string name="content_desc_station_format">Станция %1$s</string>
+    <string name="content_desc_no_station_selected">Станция не выбрана</string>
+    <string name="content_desc_listening_station">Слушаем станцию %1$s</string>
+    <string name="db_status_summary">Последнее обновление: %1$s, Количество станций: %2$d</string>
+    <string name="db_status_never_updated">База данных ещё не обновлялась</string>
+    <string name="db_status_error">Не удалось получить статус: %1$s</string>
+    <string name="export_type_file">Файл</string>
+    <string name="about_fork_description">Форк RadioDroid от Daniellos525</string>
+    <string name="about_github">GitHub: https://github.com/daniellos525/</string>
+    <string name="action_random_play">Случайное воспроизведение</string>
+    <string name="action_sort">Сортировка</string>
+    <string name="error_creating_shortcut">Не удалось создать ярлык</string>
+    <string name="settings_close_on_bluetooth_disconnect">Закрыть при отключении Bluetooth</string>
+    <string name="settings_close_on_bluetooth_disconnect_summary">Автоматически закрывать приложение при отключении аудиоустройства Bluetooth</string>
+    <string name="settings_close_when_noisy">Закрыть при отключении проводной гарнитуры</string>
+    <string name="settings_close_when_noisy_summary">Автоматически закрывать приложение при отключении проводной гарнитуры (требуется пауза при отключении проводной гарнитуры)</string>
+    <string name="settings_pause_on_bluetooth_disconnect">Пауза при отключении Bluetooth</string>
+    <string name="settings_pause_on_bluetooth_disconnect_summary">Автоматически приостанавливать воспроизведение при отключении аудиоустройства Bluetooth</string>
+    <string name="sort_ascending">По возрастанию ↑</string>
+    <string name="sort_by_click_count">По популярности</string>
+    <string name="sort_by_name">По названию</string>
+    <string name="sort_by_recent">По дате</string>
+    <string name="sort_by_votes">По голосам</string>
+    <string name="sort_descending">По убыванию ↓</string>
+    <string name="startup_show_player">Показать историю треков</string>
+    <string name="recording_delete_title">Удалить запись</string>
+    <string name="recording_delete_confirm">Вы уверены, что хотите удалить \"%s\"?</string>
+    <string name="recording_deleted">Запись удалена</string>
+    <string name="recording_delete_failed">Не удалось удалить запись</string>
+    <string name="recording_file_not_found">Файл записи не найден</string>
+    <string name="recording_play_error">Не удалось воспроизвести запись</string>
+    <string name="recording_details">Подробности</string>
+    <string name="recording_detail_name">Имя файла:</string>
+    <string name="recording_detail_path">Путь к файлу:</string>
+    <string name="recording_detail_size">Размер файла:</string>
+    <string name="recording_detail_duration">Длительность (прибл.):</string>
+    <string name="recording_detail_modified">Изменён:</string>
+
+    <!-- Buffer strategy -->
+    <string name="detail_buffer_settings">Стратегия буферизации</string>
+    <string name="buffer_strategy_title">Стратегия буферизации</string>
+    <string name="buffer_strategy_light">Лёгкий буфер</string>
+    <string name="buffer_strategy_light_desc">Воспроизведение через 2.5 с, для стабильных сетей, по умолчанию</string>
+    <string name="buffer_strategy_enhanced">Усиленный буфер</string>
+    <string name="buffer_strategy_enhanced_desc">Воспроизведение через 10 с, для периодически нестабильных сетей</string>
+    <string name="buffer_strategy_extreme">Экстремальный буфер</string>
+    <string name="buffer_strategy_extreme_desc">Воспроизведение через 30 с, для умеренно нестабильных сетей; при прерываниях используйте прокси</string>
+    <string name="buffer_strategy_apply_to_all">Применить ко всем станциям</string>
+
+    <!-- Player full screen labels -->
+    <string name="player_total_play_time">Всего: %1$s</string>
+    <string name="player_current_play_time">Текущее: %1$s</string>
+    <string name="player_network_usage">Трафик: %1$s</string>
+    <string name="player_buffer_time">Буфер: %1$s</string>
+
 </resources>

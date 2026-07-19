@@ -30,21 +30,25 @@
         <item>@string/startup_show_favorites</item>
         <item>@string/startup_show_all_stations</item>
         <item>@string/startup_show_last_view</item>
+        <item>@string/startup_show_player</item>
     </string-array>
     <string-array name="startup_action_entryvalues">
         <item>@string/startup_show_history</item>
         <item>@string/startup_show_favorites</item>
         <item>@string/startup_show_all_stations</item>
         <item>@string/startup_show_last_view</item>
+        <item>@string/startup_show_player</item>
     </string-array>
 
     <string-array name="theme_entries">
         <item>@string/theme_light</item>
         <item>@string/theme_dark</item>
+        <item>@string/theme_auto</item>
     </string-array>
     <string-array name="theme_values">
         <item>@string/theme_light</item>
         <item>@string/theme_dark</item>
+        <item>@string/theme_auto</item>
     </string-array>
 
     <string-array name="settings_record_name_formatting_list">
@@ -52,6 +56,7 @@
         <item>@string/settings_record_name_formatting_1</item>
         <item>@string/settings_record_name_formatting_2</item>
         <item>@string/settings_record_name_formatting_3</item>
+        <item>@string/settings_record_name_formatting_music</item>
     </string-array>
 
     <string-array name="settings_record_name_formatting_list_display">
@@ -59,6 +64,43 @@
         <item>@string/settings_record_name_formatting_1_display</item>
         <item>@string/settings_record_name_formatting_2_display</item>
         <item>@string/settings_record_name_formatting_3_display</item>
+        <item>@string/settings_record_name_formatting_music_display</item>
+    </string-array>
+
+    <string-array name="language_entries">
+        <item>@string/language_system</item>
+        <item>@string/language_chinese</item>
+        <item>@string/language_english</item>
+        <item>@string/language_polish</item>
+        <item>@string/language_russian</item>
+        <item>@string/language_spanish</item>
+    </string-array>
+    <string-array name="language_values">
+        <item>system</item>
+        <item>zh</item>
+        <item>en</item>
+        <item>pl</item>
+        <item>ru</item>
+        <item>es</item>
+    </string-array>
+
+    <string-array name="display_time_mode_entries">
+        <item>@string/settings_display_time_mode_station</item>
+        <item>@string/settings_display_time_mode_track</item>
+    </string-array>
+    <string-array name="display_time_mode_values">
+        <item>station</item>
+        <item>track</item>
+    </string-array>
+    <string-array name="album_art_source_entries">
+        <item>@string/settings_album_art_source_both</item>
+        <item>@string/settings_album_art_source_lastfm</item>
+        <item>@string/settings_album_art_source_musicbrainz</item>
+    </string-array>
+    <string-array name="album_art_source_values">
+        <item>both</item>
+        <item>lastfm</item>
+        <item>musicbrainz</item>
     </string-array>
 
 </resources>

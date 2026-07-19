@@ -1,0 +1,14 @@
+- [/] Infrastructure Fixes
+    - [ ] Update `Utils.java`: Fix `getAlertDialogThemeResId`
+    - [ ] Update `styles.xml`: Add AppCompat compatibility and standardize dialog themes
+- [ ] UI Modernization (Material 3)
+    - [ ] Update `list_item_station.xml`: Use M3 tokens
+    - [ ] Update `layout_player_full.xml`: Use M3 tokens and components
+    - [ ] Update `ItemAdapterStation.java`: Use theme-aware colors
+- [ ] Crash Prevention & Cleanup
+    - [ ] Update `FragmentPlayerFull.java`: Enhance Picasso URL validation
+    - [ ] Update `DatabaseUpdateProgressDialog.java`: Use `MaterialAlertDialogBuilder`
+    - [ ] Update `FragmentSettings.java`: Use `MaterialAlertDialogBuilder` and clean up
+- [ ] Global Dialog Migration
+    - [ ] Migrate `ActivityMain.java` to `MaterialAlertDialogBuilder`
+    - [ ] Migrate other components to `MaterialAlertDialogBuilder`

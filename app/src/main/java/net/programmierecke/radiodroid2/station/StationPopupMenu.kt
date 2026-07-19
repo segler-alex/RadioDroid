@@ -1,91 +1,89 @@
 package net.programmierecke.radiodroid2.station
 
 import android.content.Context
-import android.os.Build
-import android.view.Gravity
 import android.view.View
+import android.widget.ImageView
+import android.widget.PopupMenu
 import androidx.fragment.app.FragmentActivity
 import androidx.preference.PreferenceManager
-import com.github.zawadz88.materialpopupmenu.MaterialPopupMenu
-import com.github.zawadz88.materialpopupmenu.popupMenu
-import com.mikepenz.iconics.IconicsDrawable
-import com.mikepenz.iconics.typeface.library.community.material.CommunityMaterial
-import com.mikepenz.iconics.typeface.library.googlematerial.GoogleMaterial
-import com.mikepenz.iconics.utils.sizeDp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import net.programmierecke.radiodroid2.R
 import net.programmierecke.radiodroid2.RadioDroidApp
 import net.programmierecke.radiodroid2.Utils
 import net.programmierecke.radiodroid2.players.PlayStationTask
 import net.programmierecke.radiodroid2.players.selector.PlayerType
+import net.programmierecke.radiodroid2.service.PlayerServiceUtil
 
 object StationPopupMenu {
-    fun open(view: View, context: Context, activity: FragmentActivity, station: DataRadioStation, itemAdapterStation: ItemAdapterStation): MaterialPopupMenu {
+    fun open(view: View, context: Context, activity: FragmentActivity, station: DataRadioStation): PopupMenu {
         val rootView = view.rootView
         val sharedPref = PreferenceManager.getDefaultSharedPreferences(activity.applicationContext)
-        val play_external = sharedPref.getBoolean("play_external", false)
-        val gravity = if (view.y + view.height > view.rootView.height / 2) Gravity.TOP else Gravity.BOTTOM
-        val popupMenu = popupMenu {
-            dropdownGravity = gravity
-            style = if (Utils.isDarkTheme(context)) R.style.Widget_MPM_Menu_Dark else R.style.Widget_MPM_Menu
-            section {
-                if (play_external) {
-                    item {
-                        labelRes = R.string.context_menu_play_in_radiodroid
-                        icon = R.drawable.ic_play_in_radiodroid_24dp
-                        callback = {
-                            StationActions.playInRadioDroid(context, station)
+        val playExternal = sharedPref.getBoolean("play_external", false)
+        
+        val popupMenu = PopupMenu(context, view)
+        popupMenu.inflate(R.menu.station_popup_menu)
+        
+        // Adjust menu items based on preferences
+        val menu = popupMenu.menu
+        menu.findItem(R.id.menu_play_in_radiodroid).isVisible = playExternal
+        menu.findItem(R.id.menu_play_in_external_player).isVisible = !playExternal
+        
+        // Set up click listeners
+        popupMenu.setOnMenuItemClickListener {
+            when (it.itemId) {
+                R.id.menu_play_in_radiodroid -> {
+                    StationActions.playInRadioDroid(context, station)
+                    true
+                }
+                R.id.menu_play_in_external_player -> {
+                    Utils.playAndWarnIfMetered(
+                        context.applicationContext as RadioDroidApp,
+                        station,
+                        PlayerType.EXTERNAL,
+                    ) {
+                        CoroutineScope(Dispatchers.IO).launch {
+                            @Suppress("DEPRECATION")
+                            PlayStationTask.playExternal(station, context).execute()
                         }
                     }
-                } else {
-                    item {
-                        labelRes = R.string.context_menu_play_in_external_player
-                        iconDrawable = IconicsDrawable(context, CommunityMaterial.Icon2.cmd_play_box_outline).sizeDp(24)
-                        callback = {
-                            Utils.playAndWarnIfMetered(context.applicationContext as RadioDroidApp, station,
-                                    PlayerType.EXTERNAL) { PlayStationTask.playExternal(station, context).execute() }
-                        }
-                    }
+                    true
                 }
-                item {
-                    labelRes = R.string.context_menu_visit_homepage
-                    iconDrawable = IconicsDrawable(context, GoogleMaterial.Icon.gmd_home).sizeDp(24)
-                    callback = {
-                        StationActions.openStationHomeUrl(activity, station)
-                    }
+                R.id.menu_visit_homepage -> {
+                    StationActions.openStationHomeUrl(activity, station)
+                    true
                 }
-                item {
-                    labelRes = R.string.context_menu_share
-                    icon = R.drawable.ic_share_24dp
-                    callback = {
-                        StationActions.share(context, station)
-                    }
+                R.id.menu_share -> {
+                    StationActions.share(context, station)
+                    true
                 }
-                item {
-                    labelRes = R.string.context_menu_add_alarm
-                    icon = R.drawable.ic_add_alarm_black_24dp
-                    callback = {
-                        StationActions.setAsAlarm(activity, station)
-                    }
+                R.id.menu_add_alarm -> {
+                    StationActions.setAsAlarm(activity, station)
+                    true
                 }
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-                    item {
-                        labelRes = R.string.context_menu_create_shortcut
-                        icon = R.drawable.ic_back_arrow_24dp
-                        callback = {
-                            station.prepareShortcut(context, itemAdapterStation.CreatePinShortcutListener())
-                        }
+                R.id.menu_refresh_icon -> {
+                    // Refreshing icon requires an ImageView, looking it up from the view
+                    val imageView: ImageView? = view.findViewById(R.id.imageViewIcon)
+                        ?: view.findViewById(R.id.iconImageViewIcon)
+                    if (imageView != null) {
+                        PlayerServiceUtil.forceRefreshStationIcon(station, imageView)
+                    } else {
+                        // Without ImageView, just clear the cache; it will reload automatically next time
+                        net.programmierecke.radiodroid2.service.StationIconCache
+                            .getInstance(context).removeIcon(station.StationUuid)
                     }
+                    true
                 }
-                item {
-                    labelRes = R.string.context_menu_delete
-                    icon = R.drawable.ic_delete_black_24dp
-                    callback = {
-                        StationActions.removeFromFavourites(context, rootView, station)
-                    }
+                R.id.menu_delete -> {
+                    StationActions.removeFromFavourites(context, rootView, rootView, station)
+                    true
                 }
+                else -> false
             }
         }
-        popupMenu.show(context, view)
+        
+        popupMenu.show()
         return popupMenu
     }
 }

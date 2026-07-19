@@ -45,6 +45,10 @@ public class CountryCodeDictionary {
 
     private Map<String, String> codeToCountry = new HashMap<>();
 
+    public Map<String, String> getCodeToCountry() {
+        return codeToCountry;
+    }
+
     public void load(Context context) {
         Resources resources = context.getResources();
         final InputStream inputStream = resources.openRawResource(R.raw.countries);

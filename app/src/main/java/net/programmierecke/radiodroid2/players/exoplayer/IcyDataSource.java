@@ -2,6 +2,7 @@ package net.programmierecke.radiodroid2.players.exoplayer;
 
 
 import android.net.Uri;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,7 +28,6 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 import static net.programmierecke.radiodroid2.Utils.getMimeType;
-import static okhttp3.internal.Util.closeQuietly;
 
 /**
  * An {@link HttpDataSource} that uses {@link OkHttpClient},
@@ -66,6 +66,8 @@ public class IcyDataSource implements HttpDataSource {
         void onDataSourceStreamLiveInfo(StreamLiveInfo streamLiveInfo);
 
         void onDataSourceBytesRead(byte[] buffer, int offset, int length);
+
+        void onDataSourceContentType(String contentType);
     }
 
     private static final String TAG = "IcyDataSource";
@@ -130,7 +132,7 @@ public class IcyDataSource implements HttpDataSource {
 
         if (!response.isSuccessful()) {
             final Map<String, List<String>> headers = request.headers().toMultimap();
-            throw new InvalidResponseCodeException(responseCode, headers, dataSpec);
+            throw new InvalidResponseCodeException(responseCode, response.message(), null, headers, dataSpec, new byte[0]);
         }
 
         responseBody = response.body();
@@ -141,6 +143,10 @@ public class IcyDataSource implements HttpDataSource {
         final MediaType contentType = responseBody.contentType();
 
         final String type = contentType == null ? getMimeType(dataSpec.uri.toString(), "audio/mpeg") : contentType.toString().toLowerCase();
+
+        if (dataSourceListener != null) {
+            dataSourceListener.onDataSourceContentType(type);
+        }
 
         if (!REJECT_PAYWALL_TYPES.apply(type)) {
             close();
@@ -201,27 +207,137 @@ public class IcyDataSource implements HttpDataSource {
         bytesAvailable -= canSkip;
         remainingUntilMetadata -= canSkip;
         while (bytesAvailable > 0) {
-            if (bytesAvailable > remainingUntilMetadata) { // do we need to handle a metadata frame at all?
-                if (remainingUntilMetadata > 0) { // is there any audio data before the metadata frame?
+            if (bytesAvailable > remainingUntilMetadata) {
+                if (remainingUntilMetadata > 0) {
                     dataSourceListener.onDataSourceBytesRead(buffer, offset, remainingUntilMetadata);
                     offset += remainingUntilMetadata;
                     bytesAvailable -= remainingUntilMetadata;
                 }
-                metadataBytesToSkip = buffer[offset] * 16 + 1;
-                remainingUntilMetadata = shoutcastInfo.metadataOffset + metadataBytesToSkip;
+                
+                int metadataSizeByte = buffer[offset] & 0xFF;
+                metadataBytesToSkip = metadataSizeByte * 16 + 1;
+                
+                if (metadataSizeByte > 0) {
+                    if (bytesAvailable >= metadataBytesToSkip) {
+                        byte[] metadataBytes = new byte[metadataSizeByte * 16];
+                        System.arraycopy(buffer, offset + 1, metadataBytes, 0, metadataSizeByte * 16);
+                        processMetadataBlock(metadataBytes);
+                    } else {
+                        Log.w(TAG, "Incomplete metadata block, need " + metadataBytesToSkip + " bytes, but only " + bytesAvailable + " available");
+                        if (bytesAvailable > 1) {
+                            int availableDataSize = bytesAvailable - 1;
+                            byte[] partialMetadataBytes = new byte[availableDataSize];
+                            System.arraycopy(buffer, offset + 1, partialMetadataBytes, 0, availableDataSize);
+                            processMetadataBlock(partialMetadataBytes);
+                        }
+                    }
+                }
+                
+                remainingUntilMetadata = shoutcastInfo.metadataOffset;
             }
 
             int bytesLeft = Math.min(bytesAvailable, remainingUntilMetadata);
-            if (bytesLeft > metadataBytesToSkip) { // is there audio data left we need to send?
-                dataSourceListener.onDataSourceBytesRead(buffer, offset + metadataBytesToSkip, bytesLeft - metadataBytesToSkip);
-                metadataBytesToSkip = 0;
-            } else {
-                metadataBytesToSkip -= bytesLeft;
+            int metadataInLeft = Math.min(bytesLeft, metadataBytesToSkip);
+            int audioInLeft = bytesLeft - metadataInLeft;
+            if (audioInLeft > 0) {
+                dataSourceListener.onDataSourceBytesRead(buffer, offset + metadataInLeft, audioInLeft);
             }
+            metadataBytesToSkip -= metadataInLeft;
             offset += bytesLeft;
             bytesAvailable -= bytesLeft;
-            remainingUntilMetadata -= bytesLeft;
+            remainingUntilMetadata -= audioInLeft;
         }
+    }
+
+    private void processMetadataBlock(byte[] metadataBytes) {
+        if (metadataBytes == null || metadataBytes.length == 0) {
+            return;
+        }
+
+        int actualLength = metadataBytes.length;
+        while (actualLength > 0 && metadataBytes[actualLength - 1] == 0) {
+            actualLength--;
+        }
+
+        if (actualLength == 0) {
+            return;
+        }
+
+        boolean isMetadataValid = false;
+        for (int i = 0; i < actualLength - 10; i++) {
+            if (metadataBytes[i] == 'S' && metadataBytes[i+1] == 't' && metadataBytes[i+2] == 'r' &&
+                metadataBytes[i+3] == 'e' && metadataBytes[i+4] == 'a' && metadataBytes[i+5] == 'm' &&
+                metadataBytes[i+6] == 'T' && metadataBytes[i+7] == 'i' && metadataBytes[i+8] == 't' &&
+                metadataBytes[i+9] == 'l' && metadataBytes[i+10] == 'e') {
+                isMetadataValid = true;
+                break;
+            }
+        }
+
+        if (!isMetadataValid) {
+            return;
+        }
+
+        String metadataString = null;
+        String[] encodings = {"ISO-8859-1", "UTF-8", "GBK", "GB2312", "Big5"};
+
+        for (String encoding : encodings) {
+            try {
+                metadataString = new String(metadataBytes, 0, actualLength, encoding);
+                if (metadataString.contains("StreamTitle") && metadataString.length() > 10) {
+                    break;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+
+        if (metadataString == null) {
+            return;
+        }
+
+        Map<String, String> metadataMap = parseMetadataString(metadataString);
+
+        if (metadataMap.containsKey("StreamTitle")) {
+            String streamTitle = metadataMap.get("StreamTitle");
+            if (streamTitle != null && !streamTitle.trim().isEmpty()) {
+                StreamLiveInfo streamLiveInfo = new StreamLiveInfo(metadataMap);
+                dataSourceListener.onDataSourceStreamLiveInfo(streamLiveInfo);
+            }
+        }
+    }
+    
+    private Map<String, String> parseMetadataString(String metadataString) {
+        Map<String, String> metadataMap = new java.util.HashMap<>();
+
+        if (metadataString == null || metadataString.isEmpty()) {
+            return metadataMap;
+        }
+
+        String[] pairs = metadataString.split(";");
+
+        for (String pair : pairs) {
+            if (pair.isEmpty()) {
+                continue;
+            }
+
+            int equalsIndex = pair.indexOf('=');
+            if (equalsIndex == -1) {
+                continue;
+            }
+
+            String key = pair.substring(0, equalsIndex).trim();
+            String value = pair.substring(equalsIndex + 1).trim();
+
+            if (value.length() >= 2 &&
+                ((value.charAt(0) == '\'' && value.charAt(value.length() - 1) == '\'') ||
+                 (value.charAt(0) == '"' && value.charAt(value.length() - 1) == '"'))) {
+                value = value.substring(1, value.length() - 1);
+            }
+
+            metadataMap.put(key, value);
+        }
+
+        return metadataMap;
     }
 
     private int readInternal(byte[] buffer, int offset, int readLength) throws HttpDataSourceException {
@@ -276,5 +392,16 @@ public class IcyDataSource implements HttpDataSource {
     @Override
     public void addTransferListener(TransferListener transferListener) {
 
+    }
+
+    private void closeQuietly(java.io.Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (RuntimeException rethrown) {
+                throw rethrown;
+            } catch (Exception ignored) {
+            }
+        }
     }
 }

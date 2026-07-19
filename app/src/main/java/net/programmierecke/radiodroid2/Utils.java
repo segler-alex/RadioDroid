@@ -1,15 +1,23 @@
 package net.programmierecke.radiodroid2;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.pm.ShortcutInfo;
+import android.graphics.drawable.Icon;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.app.UiModeManager;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
+import android.net.Network;
+import androidx.annotation.RequiresApi;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.text.TextUtils;
@@ -30,11 +38,14 @@ import com.mikepenz.iconics.IconicsColor;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.mikepenz.iconics.IconicsSize;
 import com.mikepenz.iconics.typeface.IIcon;
+import com.squareup.picasso.Picasso;
+import com.squareup.picasso.Target;
 
 import net.programmierecke.radiodroid2.players.PlayStationTask;
 import net.programmierecke.radiodroid2.players.selector.PlayerSelectorDialog;
 import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.service.ConnectivityChecker;
+import net.programmierecke.radiodroid2.service.MediaSessionCallback;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
@@ -51,6 +62,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
+import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.Date;
@@ -90,28 +102,23 @@ public class Utils {
     }
 
     public static String getCacheFile(Context ctx, String theURI) {
-        StringBuilder chaine = new StringBuilder("");
+        StringBuilder chaine = new StringBuilder();
         try {
-            String aFileName = theURI.toLowerCase().replace("http://", "");
-            aFileName = aFileName.toLowerCase().replace("https://", "");
+            String aFileName = theURI.toLowerCase().replace("http://", "").replace("https://", "");
             aFileName = sanitizeName(aFileName);
 
-            File file = new File(ctx.getCacheDir().getAbsolutePath() + "/" + aFileName);
-            Date lastModDate = new Date(file.lastModified());
-
-            Date now = new Date();
-            long millis = now.getTime() - file.lastModified();
-            long secs = millis / 1000;
-            long mins = secs / 60;
-            long hours = mins / 60;
-
+            File file = new File(ctx.getCacheDir(), aFileName);
             if (BuildConfig.DEBUG) {
-                Log.d("UTIL", "File last modified : " + lastModDate.toString() + " secs=" + secs + "  mins=" + mins + " hours=" + hours);
+                Date lastModDate = new Date(file.lastModified());
+                Log.d("UTIL", "File last modified : " + lastModDate + " path=" + file.getAbsolutePath());
             }
+
+            long millis = System.currentTimeMillis() - file.lastModified();
+            long hours = millis / (1000 * 60 * 60);
 
             if (hours < 1) {
                 FileInputStream aStream = new FileInputStream(file);
-                BufferedReader rd = new BufferedReader(new InputStreamReader(aStream));
+                BufferedReader rd = new BufferedReader(new InputStreamReader(aStream, StandardCharsets.UTF_8));
                 String line;
                 while ((line = rd.readLine()) != null) {
                     chaine.append(line);
@@ -134,13 +141,12 @@ public class Utils {
 
     public static void writeFileCache(Context ctx, String theURI, String content) {
         try {
-            String aFileName = theURI.toLowerCase().replace("http://", "");
-            aFileName = aFileName.toLowerCase().replace("https://", "");
+            String aFileName = theURI.toLowerCase().replace("http://", "").replace("https://", "");
             aFileName = sanitizeName(aFileName);
 
-            File f = new File(ctx.getCacheDir() + "/" + aFileName);
+            File f = new File(ctx.getCacheDir(), aFileName);
             FileOutputStream aStream = new FileOutputStream(f);
-            aStream.write(content.getBytes("utf-8"));
+            aStream.write(content.getBytes(StandardCharsets.UTF_8));
             aStream.close();
         } catch (Exception e) {
             Log.e("UTIL", "writeFileCache() could not write to cache file for:" + theURI);
@@ -159,6 +165,7 @@ public class Utils {
 
         try {
             HttpUrl url = HttpUrl.parse(theURI);
+            if (url == null) return null;
             Request.Builder requestBuilder = new Request.Builder().url(url);
 
             if (dictParams != null) {
@@ -167,7 +174,7 @@ public class Utils {
                 Gson gson = new Gson();
                 String json = gson.toJson(dictParams);
 
-                okhttp3.RequestBody requestBody = RequestBody.create(jsonMediaType, json);
+                RequestBody requestBody = RequestBody.create(jsonMediaType, json);
 
                 requestBuilder.post(requestBody);
             } else {
@@ -175,22 +182,31 @@ public class Utils {
             }
 
             Request request = requestBuilder.build();
-            okhttp3.Response response = httpClient.newCall(request).execute();
+            try (Response response = httpClient.newCall(request).execute()) {
+                if (response.body() == null) return null;
+                String responseStr = response.body().string();
 
-            String responseStr = response.body().string();
+                if (!response.isSuccessful()) {
+                    Log.e("UTIL", "HTTP请求失败: URL=" + theURI + ", 状态码=" + response.code() + ", 消息=" + response.message() + ", 响应=" + responseStr);
+                    return null;
+                }
 
-            if (!response.isSuccessful()) {
-                Log.e("UTIL", "Unsuccessful response: " + response.message() + "\n" + responseStr);
-                return null;
+                writeFileCache(ctx, theURI, responseStr);
+                if (BuildConfig.DEBUG) {
+                    Log.d("UTIL", "wrote cache file for:" + theURI);
+                }
+                return responseStr;
             }
-
-            writeFileCache(ctx, theURI, responseStr);
-            if (BuildConfig.DEBUG) {
-                Log.d("UTIL", "wrote cache file for:" + theURI);
-            }
-            return responseStr;
+        } catch (java.net.SocketTimeoutException e) {
+            Log.e("UTIL", "网络请求超时: URL=" + theURI + ", 错误=" + e.getMessage());
+        } catch (java.net.UnknownHostException e) {
+            Log.e("UTIL", "DNS解析失败: URL=" + theURI + ", 错误=" + e.getMessage());
+        } catch (java.net.ConnectException e) {
+            Log.e("UTIL", "连接失败: URL=" + theURI + ", 错误=" + e.getMessage());
+        } catch (java.io.IOException e) {
+            Log.e("UTIL", "IO错误: URL=" + theURI + ", 错误=" + e.getMessage());
         } catch (Exception e) {
-            Log.e("UTIL", "downloadFeed() " + e);
+            Log.e("UTIL", "downloadFeed() 未知错误: URL=" + theURI + ", 错误类型=" + e.getClass().getSimpleName() + ", 错误=" + e.getMessage());
         }
 
         return null;
@@ -214,7 +230,7 @@ public class Utils {
 
         // try all other servers for download
         for (String newServer : serverList) {
-            if (newServer.equals(currentServer)) {
+            if (java.util.Objects.equals(newServer, currentServer)) {
                 continue;
             }
 
@@ -228,6 +244,14 @@ public class Utils {
         }
 
         return null;
+    }
+    
+    /**
+     * Download from a specific server with specified protocol
+     */
+    public static String downloadFeedFromServer(OkHttpClient httpClient, Context ctx, String server, String theRelativeUri, boolean useHttps, boolean forceUpdate, Map<String, String> dictParams) {
+        String endpoint = RadioBrowserServerManager.constructEndpoint(server, theRelativeUri, useHttps);
+        return downloadFeed(httpClient, ctx, endpoint, forceUpdate, dictParams);
     }
 
     public static String getRealStationLink(OkHttpClient httpClient, Context ctx, String stationId) {
@@ -288,7 +312,7 @@ public class Utils {
     public static List<DataRadioStation> getStationsByUuid(OkHttpClient httpClient, Context ctx, Iterable<String> listUUids) {
         String uuids = TextUtils.join(",", listUUids);
         Log.d("UTIL", "Search by uuid for items");
-        HashMap<String, String> p = new HashMap<String, String>();
+        HashMap<String, String> p = new HashMap<>();
         p.put("uuids", uuids);
         String result = Utils.downloadFeedRelative(httpClient, ctx, "json/stations/byuuid", true, p);
         if (result != null) {
@@ -319,6 +343,7 @@ public class Utils {
     }
 
     public static void showMpdServersDialog(final RadioDroidApp radioDroidApp, final FragmentManager fragmentManager, @Nullable final DataRadioStation station) {
+        if (fragmentManager == null) return;
         Fragment oldFragment = fragmentManager.findFragmentByTag(PlayerSelectorDialog.FRAGMENT_TAG);
         if (oldFragment != null && oldFragment.isVisible()) {
             return;
@@ -329,20 +354,8 @@ public class Utils {
     }
 
     public static void showPlaySelection(final RadioDroidApp radioDroidApp, final DataRadioStation station, final FragmentManager fragmentManager) {
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(radioDroidApp);
-        final boolean externalAvailable = sharedPref.getBoolean("play_external", false);
-
-        CastHandler castHandler = radioDroidApp.getCastHandler();
-        final boolean castAvailable = castHandler.isCastSessionAvailable();
-
-        final boolean mpdAvailable = radioDroidApp.getMpdClient().isMpdEnabled();
-
-        if (castAvailable && !externalAvailable && !mpdAvailable) {
-            new PlayStationTask(station, radioDroidApp.getApplicationContext(),
-                    url -> castHandler.playRemote(station.Name, url, station.IconUrl),
-                    null)
-                    .execute();
-        } else if (externalAvailable || mpdAvailable) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(radioDroidApp);
+        if (prefs.getBoolean("play_external", false)) {
             showMpdServersDialog(radioDroidApp, fragmentManager, station);
         } else {
             playAndWarnIfMetered(radioDroidApp, station, PlayerType.RADIODROID, () -> play(radioDroidApp, station));
@@ -389,12 +402,12 @@ public class Utils {
     public static boolean shouldLoadIcons(final Context context) {
         switch (loadIcons) {
             case -1:
-                if (PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext()).getBoolean("load_icons", false)) {
+                if (PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext()).getBoolean("load_icons", true)) {
                     loadIcons = 1;
                     return true;
                 } else {
                     loadIcons = 0;
-                    return true;
+                    return false;
                 }
             case 0:
                 return false;
@@ -411,10 +424,20 @@ public class Utils {
 
     public static int getThemeResId(final Context context) {
         String selectedTheme = getTheme(context);
-        if (selectedTheme.equals(context.getResources().getString(R.string.theme_dark)))
+        if (java.util.Objects.equals(selectedTheme, context.getResources().getString(R.string.theme_dark)))
             return R.style.MyMaterialTheme_Dark;
+        if (java.util.Objects.equals(selectedTheme, context.getResources().getString(R.string.theme_auto)))
+            return isSystemInDarkTheme(context) ? R.style.MyMaterialTheme_Dark : R.style.MyMaterialTheme;
         else
             return R.style.MyMaterialTheme;
+    }
+
+    private static boolean isSystemInDarkTheme(final Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            int nightModeFlags = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            return nightModeFlags == Configuration.UI_MODE_NIGHT_YES;
+        }
+        return false;
     }
 
     public static boolean isDarkTheme(final Context context) {
@@ -429,6 +452,24 @@ public class Utils {
             theme = R.style.DialogTheme;
         return theme;
     }
+    
+    public static int getAlertDialogThemeResId(final Context context) {
+        int theme;
+        if (getThemeResId(context) == R.style.MyMaterialTheme_Dark)
+            theme = R.style.AlertTheme_Dark;
+        else
+            theme = R.style.AlertTheme;
+        return theme;
+    }
+    
+    public static int getBottomSheetDialogThemeResId(final Context context) {
+        int theme;
+        if (getThemeResId(context) == R.style.MyMaterialTheme_Dark)
+            theme = R.style.BottomSheetDialogTheme_Dark;
+        else
+            theme = R.style.BottomSheetDialogTheme;
+        return theme;
+    }
 
     public static boolean useCircularIcons(final Context context) {
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
@@ -436,33 +477,18 @@ public class Utils {
     }
 
     // Storage Permissions
-    private static String[] PERMISSIONS_STORAGE = {
+    private static final String[] PERMISSIONS_STORAGE = {
             Manifest.permission.WRITE_EXTERNAL_STORAGE
     };
 
-    public static boolean verifyStoragePermissions(Activity activity, int request_id) {
-        // Check if we have write permission
-        int permission = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE);
-
-        if (permission != PackageManager.PERMISSION_GRANTED) {
-            // We don't have permission so prompt the user
-            ActivityCompat.requestPermissions(
-                    activity,
-                    PERMISSIONS_STORAGE,
-                    request_id
-            );
-            return false;
+    public static boolean verifyStoragePermissions(Fragment fragment, int request_id) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return true;
         }
 
-        return true;
-    }
-
-    public static boolean verifyStoragePermissions(Fragment fragment, int request_id) {
-        // Check if we have write permission
         int permission = ContextCompat.checkSelfPermission(fragment.requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
         if (permission != PackageManager.PERMISSION_GRANTED) {
-            // We don't have permission so prompt the user
             fragment.requestPermissions(PERMISSIONS_STORAGE, request_id);
             return false;
         }
@@ -472,31 +498,39 @@ public class Utils {
 
     public static String getReadableBytes(double bytes) {
         String[] str = new String[]{"B", "KB", "MB", "GB", "TB"};
+        double b = bytes;
         for (String aStr : str) {
-            if (bytes < 1024) {
-                return String.format(Locale.getDefault(), "%1$,.1f %2$s", bytes, aStr);
+            if (b < 1024) {
+                return String.format(Locale.getDefault(), "%1$,.1f %2$s", b, aStr);
             }
-            bytes = bytes / 1024;
+            b = b / 1024;
         }
-        return String.format(Locale.getDefault(), "%1$,.1f %2$s", bytes * 1024, str[str.length - 1]);
+        return String.format(Locale.getDefault(), "%1$,.1f %2$s", b * 1024, str[str.length - 1]);
     }
 
     public static String sanitizeName(String str) {
-        return str.replaceAll("\\W+", "_").replaceAll("^_+", "").replaceAll("_+$", "");
-    }
-
-    public static boolean hasWifiConnection(Context context) {
-        ConnectivityManager connManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo mWifi = connManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI);
-
-        return mWifi.isConnected();
+        if (str == null) return "";
+        return str.replaceAll("[^a-zA-Z0-9\\s\\-_.()]+", "_").trim();
     }
 
     public static boolean hasAnyConnection(Context context) {
         ConnectivityManager connManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo netInfo = connManager.getActiveNetworkInfo();
-        //should check null because in airplane mode it will be null
-        return (netInfo != null && netInfo.isConnected());
+        if (connManager == null) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Network network = connManager.getActiveNetwork();
+            if (network == null) return false;
+            NetworkCapabilities capabilities = connManager.getNetworkCapabilities(network);
+            return capabilities != null && (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) || capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET));
+        } else {
+            @SuppressWarnings("deprecation")
+            android.net.NetworkInfo netInfo = connManager.getActiveNetworkInfo();
+            return (netInfo != null && netInfo.isConnected());
+        }
+    }
+
+    public static boolean isTv(Context context) {
+        UiModeManager uiModeManager = (UiModeManager) context.getSystemService(Context.UI_MODE_SERVICE);
+        return uiModeManager != null && uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION;
     }
 
     public static boolean bottomNavigationEnabled(Context context) {
@@ -540,7 +574,7 @@ public class Utils {
     }
 
     public static int getAccentColor(Context context) {
-        return themeAttributeToColor(R.attr.colorAccent, context, Color.LTGRAY);
+        return themeAttributeToColor(android.R.attr.colorPrimary, context, Color.LTGRAY);
     }
 
     /**
@@ -550,12 +584,15 @@ public class Utils {
      */
     public static boolean setOkHttpProxy(@NonNull OkHttpClient.Builder builder, @NonNull final ProxySettings proxySettings) {
         if (proxySettings.type == Proxy.Type.DIRECT) {
+            java.net.Authenticator.setDefault(null);
             return true;
         }
         if (TextUtils.isEmpty(proxySettings.host)) {
+            java.net.Authenticator.setDefault(null);
             return false;
         }
         if (proxySettings.port < 1 || proxySettings.port > 65535) {
+            java.net.Authenticator.setDefault(null);
             return false;
         }
         InetSocketAddress proxyAddress = InetSocketAddress.createUnresolved(proxySettings.host, proxySettings.port);
@@ -564,17 +601,42 @@ public class Utils {
         builder.proxy(proxy);
 
         if (!proxySettings.login.isEmpty()) {
+            final String login = proxySettings.login;
+            final String password = proxySettings.password;
+
+            if (proxySettings.type == Proxy.Type.SOCKS) {
+                java.net.Authenticator.setDefault(new java.net.Authenticator() {
+                    @Override
+                    protected java.net.PasswordAuthentication getPasswordAuthentication() {
+                        if (getRequestorType() == RequestorType.PROXY) {
+                            return new java.net.PasswordAuthentication(login, password.toCharArray());
+                        }
+                        return null;
+                    }
+                });
+            } else {
+                java.net.Authenticator.setDefault(null);
+            }
+
             Authenticator proxyAuthenticator = new Authenticator() {
                 @Override
-                public Request authenticate(Route route, Response response) throws IOException {
-                    String credential = Credentials.basic(proxySettings.login, proxySettings.password);
+                public Request authenticate(Route route, Response response) {
+                    if (response.code() != 407) {
+                        return null;
+                    }
+                    if (response.request().header("Proxy-Authorization") != null) {
+                        return null;
+                    }
+                    String credential = Credentials.basic(login, password);
                     return response.request().newBuilder()
                             .header("Proxy-Authorization", credential)
                             .build();
                 }
             };
 
-            builder.authenticator(proxyAuthenticator);
+            builder.proxyAuthenticator(proxyAuthenticator);
+        } else {
+            java.net.Authenticator.setDefault(null);
         }
 
         return true;
@@ -588,7 +650,19 @@ public class Utils {
     }
 
     public static IconicsDrawable IconicsIcon(Context context, IIcon icon) {
-        return new IconicsDrawable(context, icon).size(IconicsSize.TOOLBAR_ICON_SIZE).padding(IconicsSize.TOOLBAR_ICON_PADDING).color(IconicsColor.colorInt(getIconColor(context)));
+        IconicsDrawable drawable = new IconicsDrawable(context, icon);
+        com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setSize(drawable, IconicsSize.TOOLBAR_ICON_SIZE);
+        com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setPadding(drawable, IconicsSize.TOOLBAR_ICON_PADDING);
+        com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setColor(drawable, IconicsColor.colorInt(getIconColor(context)));
+        return drawable;
+    }
+
+    public static IconicsDrawable IconicsIcon(Context context, String icon) {
+        IconicsDrawable drawable = new IconicsDrawable(context, icon);
+        com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setSize(drawable, IconicsSize.TOOLBAR_ICON_SIZE);
+        com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setPadding(drawable, IconicsSize.TOOLBAR_ICON_PADDING);
+        com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setColor(drawable, IconicsColor.colorInt(getIconColor(context)));
+        return drawable;
     }
 
     public static String getMimeType(String url, String defaultMimeType) {
@@ -601,7 +675,7 @@ public class Utils {
     }
 
     public static OkHttpClient.Builder enableTls12OnPreLollipop(OkHttpClient.Builder client) {
-        if (Build.VERSION.SDK_INT >= 16 && Build.VERSION.SDK_INT < 22) {
+        if (Build.VERSION.SDK_INT < 22) {
             try {
                 TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
                 trustManagerFactory.init((KeyStore)null);
@@ -629,5 +703,37 @@ public class Utils {
         }
 
         return client;
+    }
+
+    /**
+     * 创建电台快捷方式
+     * @param context 上下文
+     * @param station 电台对象
+     * @param id 快捷方式ID
+     * @return ShortcutInfo对象
+     */
+    public static ShortcutInfo createShortcutForStation(Context context, DataRadioStation station, int id) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            // 使用默认图标创建快捷方式
+            Intent playByUUIDintent = new Intent(MediaSessionCallback.ACTION_PLAY_STATION_BY_UUID, null, context, ActivityMain.class)
+                    .putExtra(MediaSessionCallback.EXTRA_STATION_UUID, station.StationUuid);
+            
+            ShortcutInfo.Builder builder = new ShortcutInfo.Builder(context.getApplicationContext(), 
+                    context.getPackageName() + "/" + station.StationUuid + "/" + id)
+                    .setShortLabel(station.Name)
+                    .setIntent(playByUUIDintent);
+            
+            // 如果有图标，使用图标
+            if (station.hasIcon()) {
+                // 这里简化处理，使用默认图标
+                // 在实际应用中，可以使用异步加载图标
+                builder.setIcon(Icon.createWithResource(context, R.drawable.ic_launcher));
+            } else {
+                builder.setIcon(Icon.createWithResource(context, R.drawable.ic_launcher));
+            }
+            
+            return builder.build();
+        }
+        return null;
     }
 }

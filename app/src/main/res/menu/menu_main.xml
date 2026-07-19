@@ -7,7 +7,13 @@
         android:title="@string/action_search"
         android:icon="@drawable/ic_search_24dp"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
-        app:showAsAction="always" />
+        app:showAsAction="always|collapseActionView" />
+
+    <item
+        android:id="@+id/action_sort"
+        android:icon="@drawable/ic_sort_24dp"
+        android:title="@string/action_sort"
+        app:showAsAction="always"/>
 
     <item
         android:id="@+id/action_icons_view"
@@ -25,7 +31,7 @@
         android:id="@+id/action_mpd"
         android:title="@string/settings_mpd"
         android:icon="@drawable/mpd"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/media_route_menu_item"
@@ -37,6 +43,12 @@
         android:id="@+id/action_set_sleep_timer"
         android:icon="@drawable/ic_hourglass_empty_black_24dp"
         android:title="@string/nav_item_add_sleep"
+        app:showAsAction="always"/>
+
+    <item
+        android:id="@+id/action_random_play"
+        android:icon="@drawable/ic_shuffle_24dp"
+        android:title="@string/action_random_play"
         app:showAsAction="always"/>
 
     <item
@@ -55,7 +67,7 @@
         android:id="@+id/action_add_alarm"
         android:title="@string/nav_item_alarm"
         android:icon="@drawable/ic_add_alarm_black_24dp"
-        app:showAsAction="always" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_delete"

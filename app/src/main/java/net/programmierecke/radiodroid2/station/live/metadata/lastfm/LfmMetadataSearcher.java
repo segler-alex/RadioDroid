@@ -82,7 +82,13 @@ public class LfmMetadataSearcher {
     }
 
     private Request buildRequest(String LastFMApiKey, String artist, String track) {
-        HttpUrl url = HttpUrl.parse(String.format(API_GET_TRACK_METADATA, LastFMApiKey, artist, track));
+        HttpUrl url = HttpUrl.parse("https://ws.audioscrobbler.com/2.0/").newBuilder()
+                .addQueryParameter("method", "track.getInfo")
+                .addQueryParameter("api_key", LastFMApiKey)
+                .addQueryParameter("artist", artist)
+                .addQueryParameter("track", track)
+                .addQueryParameter("format", "json")
+                .build();
         Request.Builder requestBuilder = new Request.Builder().url(url).get();
         return requestBuilder.build();
     }
@@ -111,6 +117,7 @@ public class LfmMetadataSearcher {
                 LfmTrackMetadata lfmTrackMetadata = gson.fromJson(response.body().charStream(), LfmTrackMetadata.class);
 
                 TrackMetadata trackMetadata = new TrackMetadata();
+                trackMetadata.setSource("Last.fm");
 
                 Track trackData = lfmTrackMetadata.getTrack();
 

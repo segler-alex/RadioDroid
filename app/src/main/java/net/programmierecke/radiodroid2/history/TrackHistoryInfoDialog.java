@@ -28,6 +28,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.squareup.picasso.Picasso;
 
 import net.programmierecke.radiodroid2.R;
+import net.programmierecke.radiodroid2.Utils;
 
 import java.text.DateFormat;
 import java.util.Objects;
@@ -40,6 +41,12 @@ public class TrackHistoryInfoDialog extends BottomSheetDialogFragment {
 
     public TrackHistoryInfoDialog(TrackHistoryEntry historyEntry) {
         this.historyEntry = historyEntry;
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setStyle(STYLE_NORMAL, Utils.getBottomSheetDialogThemeResId(requireContext()));
     }
 
     @Nullable
@@ -59,7 +66,7 @@ public class TrackHistoryInfoDialog extends BottomSheetDialogFragment {
         final float px = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 200, resource.getDisplayMetrics());
         Picasso.get()
                 .load(historyEntry.artUrl)
-                .placeholder(AppCompatResources.getDrawable(getContext(), R.drawable.ic_photo_24dp))
+                .placeholder(AppCompatResources.getDrawable(getContext(), R.mipmap.ic_launcher))
                 .resize((int) px, 0)
                 .into(imageViewTrackArt);
 
@@ -74,8 +81,23 @@ public class TrackHistoryInfoDialog extends BottomSheetDialogFragment {
             textViewDuration.setText("");
         }
 
+        // 获取本地化的艺术家和曲名
+        final String artistName;
+        final String trackName;
+        if ("Unknown Artist".equals(historyEntry.artist)) {
+            artistName = getString(R.string.unknown_artist);
+        } else {
+            artistName = historyEntry.artist;
+        }
+        if ("Unknown Track".equals(historyEntry.track)) {
+            trackName = getString(R.string.unknown_track);
+        } else {
+            trackName = historyEntry.track;
+        }
+
         btnLyrics.setOnClickListener(v -> {
             if (isQuickLyricInstalled()) {
+                // 传递原始数据给QuickLyric
                 getContext().startActivity(new Intent("com.geecko.QuickLyric.getLyrics")
                         .putExtra("TAGS", new String[]{historyEntry.artist, historyEntry.track}));
             } else {
@@ -104,7 +126,7 @@ public class TrackHistoryInfoDialog extends BottomSheetDialogFragment {
         btnCopyInfo.setOnClickListener(v -> {
             ClipboardManager clipboard = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
             if (clipboard != null) {
-                ClipData clip = ClipData.newPlainText("Track info", String.format("%s %s", historyEntry.artist, historyEntry.track));
+                ClipData clip = ClipData.newPlainText("Track info", String.format("%s %s", artistName, trackName));
                 clipboard.setPrimaryClip(clip);
 
                 CharSequence toastText = getContext().getResources().getText(R.string.notify_track_info_copied);

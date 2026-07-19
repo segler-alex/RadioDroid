@@ -1,0 +1,7 @@
+- [x] Remove duplicate string definitions in `app/src/main/res/values/strings.xml`
+- [x] Add missing string resources in `app/src/main/res/values/strings.xml` (db_status_summary, etc.)
+- [x] Fix Media Controls for Android 13+/16 in `PlayerService.java`
+    - [x] Map `PlayState` to `PlaybackStateCompat` in `onStateChanged`
+    - [x] Implement `updateMediaSessionMetadata()`
+    - [x] Call `updateMediaSessionMetadata()` on metadata/state/icon updates
+- [x] Verify build with `./gradlew assembleDebug`

@@ -1,21 +1,26 @@
 package net.programmierecke.radiodroid2;
 
+import android.app.Application;
 import android.app.UiModeManager;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.multidex.MultiDexApplication;
 import androidx.preference.PreferenceManager;
 
+import com.google.android.material.color.DynamicColors;
 import com.squareup.picasso.OkHttp3Downloader;
 import com.squareup.picasso.Picasso;
 
 import net.programmierecke.radiodroid2.alarm.RadioAlarmManager;
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
 import net.programmierecke.radiodroid2.players.mpd.MPDClient;
+import net.programmierecke.radiodroid2.service.StationIconCache;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataPreviewManager;
 import net.programmierecke.radiodroid2.station.live.metadata.TrackMetadataSearcher;
 import net.programmierecke.radiodroid2.proxy.ProxySettings;
 import net.programmierecke.radiodroid2.recording.RecordingsManager;
@@ -32,7 +37,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 
-public class RadioDroidApp extends MultiDexApplication {
+public class RadioDroidApp extends Application {
 
     private HistoryManager historyManager;
     private FavouriteManager favouriteManager;
@@ -48,6 +53,7 @@ public class RadioDroidApp extends MultiDexApplication {
     private CastHandler castHandler;
 
     private TrackMetadataSearcher trackMetadataSearcher;
+    private MetadataPreviewManager metadataPreviewManager;
 
     private ConnectionPool connectionPool;
     private OkHttpClient httpClient;
@@ -80,6 +86,8 @@ public class RadioDroidApp extends MultiDexApplication {
     public void onCreate() {
         super.onCreate();
 
+        DynamicColors.applyToActivitiesIfAvailable(this);
+
         GoogleProviderHelper.use(getBaseContext());
 
         connectionPool = new ConnectionPool();
@@ -101,18 +109,22 @@ public class RadioDroidApp extends MultiDexApplication {
         alarmManager = new RadioAlarmManager(this);
 
         UiModeManager uiModeManager = (UiModeManager) getSystemService(UI_MODE_SERVICE);
-        if (uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION) {
+        if (uiModeManager != null && uiModeManager.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION) {
             tvChannelManager = new TvChannelManager(this);
-            favouriteManager.addObserver(tvChannelManager);
+            favouriteManager.addStationUpdateListener(tvChannelManager);
         }
 
         trackHistoryRepository = new TrackHistoryRepository(this);
+
+        // 清理过期的半永久图标缓存
+        StationIconCache.getInstance(this).cleanExpiredSemiPermanentCache();
 
         mpdClient = new MPDClient(this);
 
         castHandler = new CastHandler();
 
         trackMetadataSearcher = new TrackMetadataSearcher(httpClient);
+        metadataPreviewManager = new MetadataPreviewManager(httpClient);
 
         recordingsManager.updateRecordingsList();
     }
@@ -167,6 +179,10 @@ public class RadioDroidApp extends MultiDexApplication {
         return trackMetadataSearcher;
     }
 
+    public MetadataPreviewManager getMetadataPreviewManager() {
+        return metadataPreviewManager;
+    }
+
     public OkHttpClient getHttpClient() {
         return httpClient;
     }
@@ -214,9 +230,24 @@ public class RadioDroidApp extends MultiDexApplication {
             cache.mkdirs();
         }
 
+        int CACHE_MAX_SIZE = 250 * 1024 * 1024;
+
         OkHttpClient.Builder builder = new OkHttpClient.Builder()
                 .addInterceptor(new UserAgentInterceptor("RadioDroid2/" + BuildConfig.VERSION_NAME))
-                .cache(new Cache(cache, Integer.MAX_VALUE));
+                .addNetworkInterceptor(new okhttp3.Interceptor() {
+                    @NonNull
+                    @Override
+                    public okhttp3.Response intercept(@NonNull Chain chain) throws IOException {
+                        okhttp3.Response response = chain.proceed(chain.request());
+                        okhttp3.Headers.Builder headersBuilder = response.headers().newBuilder();
+                        String cacheControl = response.header("Cache-Control");
+                        if (cacheControl == null || cacheControl.contains("max-age=0") || cacheControl.contains("no-cache") || cacheControl.contains("no-store")) {
+                            headersBuilder.set("Cache-Control", "public, max-age=604800");
+                        }
+                        return response.newBuilder().headers(headersBuilder.build()).build();
+                    }
+                })
+                .cache(new Cache(cache, CACHE_MAX_SIZE));
 
         if (testsInterceptor != null) {
             builder.addInterceptor(testsInterceptor);

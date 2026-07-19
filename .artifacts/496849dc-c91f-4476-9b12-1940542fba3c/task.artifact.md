@@ -1,0 +1,4 @@
+- [ ] Implementacja wyszukiwania równoległego w `TrackMetadataSearcher`
+- [ ] Ulepszenie budowania zapytań w `MbMetadataSearcher` (rozmyte wyszukiwanie)
+- [ ] Testy szybkości ładowania okładek
+- [ ] Weryfikacja wyświetlania źródła

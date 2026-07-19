@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 import androidx.collection.ArraySet;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
+import net.programmierecke.radiodroid2.database.RadioStationRepository;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
 import org.json.JSONArray;
@@ -25,11 +26,16 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
 import java.io.Reader;
 import java.io.Writer;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Observable;
 import java.util.Vector;
 
@@ -45,6 +51,7 @@ public class StationSaveManager extends Observable {
     List<DataRadioStation> listStations = new ArrayList<DataRadioStation>();
 
     protected StationStatusListener stationStatusListener;
+    private List<StationUpdateListener> updateListeners = new ArrayList<>();
 
     public StationSaveManager(Context ctx) {
         this.context = ctx;
@@ -53,6 +60,31 @@ public class StationSaveManager extends Observable {
 
     protected String getSaveId() {
         return "default";
+    }
+    
+    // 获取默认文件名，使用数据库更新时间
+    private String getDefaultFileName() {
+        try {
+            RadioStationRepository repository = RadioStationRepository.getInstance(context);
+            long updateTime = repository.getDatabaseUpdateTime();
+            
+            if (updateTime > 0) {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault());
+                Date date = new Date(updateTime);
+                return "RadioDroid_" + sdf.format(date) + ".m3u";
+            } else {
+                // 如果没有更新时间，使用当前时间
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault());
+                Date date = new Date();
+                return "RadioDroid_" + sdf.format(date) + ".m3u";
+            }
+        } catch (Exception e) {
+            Log.e("SAVE", "Error getting default filename: " + e.toString());
+            // 出错时使用当前时间
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault());
+            Date date = new Date();
+            return "RadioDroid_" + sdf.format(date) + ".m3u";
+        }
     }
 
     protected void setStationStatusListener(StationStatusListener stationStatusListener) {
@@ -65,7 +97,7 @@ public class StationSaveManager extends Observable {
         listStations.add(station);
         Save();
 
-        notifyObservers();
+        notifyAllListeners();
 
         if (stationStatusListener != null) {
             stationStatusListener.onStationStatusChanged(station, true);
@@ -73,12 +105,16 @@ public class StationSaveManager extends Observable {
     }
 
     public void addMultiple(List<DataRadioStation> stations) {
+        // 清空现有列表
+        listStations.clear();
+        
+        // 添加新导入的电台
         for (DataRadioStation station_new: stations){
             listStations.add(station_new);
         }
         Save();
 
-        notifyObservers();
+        notifyAllListeners();
     }
 
     public void replaceList(List<DataRadioStation> stations_new) {
@@ -92,7 +128,7 @@ public class StationSaveManager extends Observable {
         }
         Save();
 
-        notifyObservers();
+        notifyAllListeners();
     }
 
     public void addFront(DataRadioStation station) {
@@ -101,7 +137,7 @@ public class StationSaveManager extends Observable {
         listStations.add(0, station);
         Save();
 
-        notifyObservers();
+        notifyAllListeners();
 
         if (stationStatusListener != null) {
             stationStatusListener.onStationStatusChanged(station, true);
@@ -172,7 +208,7 @@ public class StationSaveManager extends Observable {
 
     public void move(int fromPos, int toPos) {
         moveWithoutNotify(fromPos, toPos);
-        notifyObservers();
+        notifyAllListeners();
     }
 
     public @Nullable
@@ -199,7 +235,7 @@ public class StationSaveManager extends Observable {
             if (station.StationUuid.equals(id)) {
                 listStations.remove(i);
                 Save();
-                notifyObservers();
+                notifyAllListeners();
 
                 if (stationStatusListener != null) {
                     stationStatusListener.onStationStatusChanged(station, false);
@@ -217,7 +253,7 @@ public class StationSaveManager extends Observable {
         listStations.add(pos, station);
         Save();
 
-        notifyObservers();
+        notifyAllListeners();
 
         if (stationStatusListener != null) {
             stationStatusListener.onStationStatusChanged(station, false);
@@ -229,7 +265,7 @@ public class StationSaveManager extends Observable {
         listStations = new ArrayList<>();
         Save();
 
-        notifyObservers();
+        notifyAllListeners();
 
         if (stationStatusListener != null) {
             for (DataRadioStation station : oldStation) {
@@ -243,6 +279,18 @@ public class StationSaveManager extends Observable {
         return true;
     }
 
+    /**
+     * 通知所有观察者和监听器
+     */
+    private void notifyAllListeners() {
+        // 通知传统的Observer
+        notifyObservers();
+        // 通知新的StationUpdateListener
+        for (StationUpdateListener listener : updateListeners) {
+            listener.onStationListUpdated();
+        }
+    }
+
     public int size() {
         return listStations.size();
     }
@@ -254,6 +302,24 @@ public class StationSaveManager extends Observable {
     public boolean has(String id) {
         DataRadioStation station = getById(id);
         return station != null;
+    }
+
+    /**
+     * 添加电台更新监听器
+     * @param listener 监听器
+     */
+    public void addStationUpdateListener(StationUpdateListener listener) {
+        if (!updateListeners.contains(listener)) {
+            updateListeners.add(listener);
+        }
+    }
+
+    /**
+     * 移除电台更新监听器
+     * @param listener 监听器
+     */
+    public void removeStationUpdateListener(StationUpdateListener listener) {
+        updateListeners.remove(listener);
     }
 
     private boolean hasInvalidUuids() {
@@ -301,7 +367,7 @@ public class StationSaveManager extends Observable {
 
                 Save();
 
-                notifyObservers();
+                notifyAllListeners();
 
                 LocalBroadcastManager.getInstance(context).sendBroadcast(new Intent(ActivityMain.ACTION_HIDE_LOADING));
                 super.onPostExecute(stationsToRemove);
@@ -341,7 +407,7 @@ public class StationSaveManager extends Observable {
             Log.d("SAVE", "wrote: " + str);
         }
         editor.putString(getSaveId(), str);
-        editor.commit();
+        editor.apply();
     }
 
     public static String getSaveDir() {
@@ -356,24 +422,32 @@ public class StationSaveManager extends Observable {
     }
 
     public void SaveM3U(final String filePath, final String fileName) {
-        Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_now, filePath, fileName), Toast.LENGTH_LONG);
+        // 如果文件名为空，使用数据库更新时间作为默认文件名
+        final String finalFileName;
+        if (fileName == null || fileName.isEmpty()) {
+            finalFileName = getDefaultFileName();
+        } else {
+            finalFileName = fileName;
+        }
+        
+        Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_now, filePath, finalFileName), Toast.LENGTH_LONG);
         toast.show();
 
         new AsyncTask<Void, Void, Boolean>() {
             @Override
             protected Boolean doInBackground(Void... params) {
-                return SaveM3UInternal(filePath, fileName);
+                return SaveM3UInternal(filePath, finalFileName);
             }
 
             @Override
             protected void onPostExecute(Boolean result) {
                 if (result.booleanValue()) {
                     Log.i("SAVE", "OK");
-                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_ok, filePath, fileName), Toast.LENGTH_LONG);
+                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_ok, filePath, finalFileName), Toast.LENGTH_LONG);
                     toast.show();
                 } else {
                     Log.i("SAVE", "NOK");
-                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_nok, filePath, fileName), Toast.LENGTH_LONG);
+                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_nok, filePath, finalFileName), Toast.LENGTH_LONG);
                     toast.show();
                 }
                 super.onPostExecute(result);
@@ -382,24 +456,32 @@ public class StationSaveManager extends Observable {
     }
 
     public void SaveM3USimple(final String filePath, final String fileName) {
-        Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_now, filePath, fileName), Toast.LENGTH_LONG);
+        // 如果文件名为空，使用数据库更新时间作为默认文件名
+        final String finalFileName;
+        if (fileName == null || fileName.isEmpty()) {
+            finalFileName = getDefaultFileName();
+        } else {
+            finalFileName = fileName;
+        }
+        
+        Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_now, filePath, finalFileName), Toast.LENGTH_LONG);
         toast.show();
 
         new AsyncTask<Void, Void, Boolean>() {
             @Override
             protected Boolean doInBackground(Void... params) {
-                return SaveM3UInternal(filePath, fileName);
+                return SaveM3UInternal(filePath, finalFileName);
             }
 
             @Override
             protected void onPostExecute(Boolean result) {
                 if (result.booleanValue()) {
                     Log.i("SAVE", "OK");
-                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_ok, filePath, fileName), Toast.LENGTH_LONG);
+                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_ok, filePath, finalFileName), Toast.LENGTH_LONG);
                     toast.show();
                 } else {
                     Log.i("SAVE", "NOK");
-                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_nok, filePath, fileName), Toast.LENGTH_LONG);
+                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_save_playlist_nok, filePath, finalFileName), Toast.LENGTH_LONG);
                     toast.show();
                 }
                 super.onPostExecute(result);
@@ -430,7 +512,7 @@ public class StationSaveManager extends Observable {
                     toast.show();
                 }
 
-                notifyObservers();
+                notifyAllListeners();
 
                 super.onPostExecute(result);
             }
@@ -438,7 +520,11 @@ public class StationSaveManager extends Observable {
     }
 
     public void LoadM3USimple(final Reader reader) {
-        Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_now, "", ""), Toast.LENGTH_LONG);
+        LoadM3USimpleWithFileName(reader, "", "");
+    }
+    
+    public void LoadM3USimpleWithFileName(final Reader reader, final String filePath, final String fileName) {
+        Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_now, filePath, fileName), Toast.LENGTH_LONG);
         toast.show();
 
         new AsyncTask<Void, Void, List<DataRadioStation>>() {
@@ -452,15 +538,15 @@ public class StationSaveManager extends Observable {
                 if (result != null) {
                     Log.i("LOAD", "Loaded " + result.size() + "stations");
                     addMultiple(result);
-                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_ok, result.size(), "", ""), Toast.LENGTH_LONG);
+                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_ok, result.size(), filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 } else {
                     Log.e("LOAD", "Load failed");
-                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_nok, "", ""), Toast.LENGTH_LONG);
+                    Toast toast = Toast.makeText(context, context.getResources().getString(R.string.notify_load_playlist_nok, filePath, fileName), Toast.LENGTH_LONG);
                     toast.show();
                 }
 
-                notifyObservers();
+                notifyAllListeners();
 
                 super.onPostExecute(result);
             }
@@ -473,17 +559,16 @@ public class StationSaveManager extends Observable {
         final RadioDroidApp radioDroidApp = (RadioDroidApp) context.getApplicationContext();
         final OkHttpClient httpClient = radioDroidApp.getHttpClient();
 
-        try {
-            File f = new File(filePath, fileName);
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f, false));
-            var r = SaveM3UWriter(bw);
+        File f = new File(filePath, fileName);
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(f, false))) {
+            SaveM3UWriter(bw);
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.KITKAT) {
                 context.sendBroadcast(new Intent(Intent.ACTION_MEDIA_MOUNTED, Uri.parse("file://" + Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC))));
             } else {
                 MediaScannerConnection
                         .scanFile(context, new String[]{f.getAbsolutePath()}, null, null);
             }
-            return r;
+            return true;
         } catch (Exception e) {
             Log.e("Exception", "File write failed: " + e.toString());
             return false;
@@ -491,9 +576,6 @@ public class StationSaveManager extends Observable {
     }
 
     public boolean SaveM3UWriter(Writer bw) {
-        final RadioDroidApp radioDroidApp = (RadioDroidApp) context.getApplicationContext();
-        final OkHttpClient httpClient = radioDroidApp.getHttpClient();
-
         try {
             bw.write("#EXTM3U\n");
             for (DataRadioStation station : listStations) {
@@ -502,11 +584,21 @@ public class StationSaveManager extends Observable {
                 bw.write(station.StreamUrl + "\n\n");
             }
             bw.flush();
-            bw.close();
 
             return true;
         } catch (Exception e) {
             Log.e("Exception", "File write failed: " + e.toString());
+            return false;
+        }
+    }
+
+    public boolean SaveM3UToStream(OutputStream outputStream) {
+        try {
+            OutputStreamWriter osw = new OutputStreamWriter(outputStream, "UTF-8");
+            BufferedWriter bw = new BufferedWriter(osw);
+            return SaveM3UWriter(bw);
+        } catch (Exception e) {
+            Log.e("Exception", "Stream write failed: " + e.toString());
             return false;
         }
     }
@@ -522,25 +614,22 @@ public class StationSaveManager extends Observable {
         }
     }
 
-    List<DataRadioStation> LoadM3UReader(Reader reader) {
+    protected List<DataRadioStation> LoadM3UReader(Reader reader) {
         try {
             String line;
 
             final RadioDroidApp radioDroidApp = (RadioDroidApp) context.getApplicationContext();
             final OkHttpClient httpClient = radioDroidApp.getHttpClient();
             ArrayList<String> listUuids = new ArrayList<String>();
-            ArraySet<DataRadioStation> loadedItems = null;
 
             BufferedReader br = new BufferedReader(reader);
             while ((line = br.readLine()) != null) {
                 Log.v("LOAD", "line: "+line);
                 if (line.startsWith(M3U_PREFIX)) {
                     try {
-                        String uuid = line.substring(M3U_PREFIX.length()).trim();
-                        DataRadioStation station = Utils.getStationByUuid(httpClient, context, uuid);
-                        if (station != null) {
-                            station.queue = this;
-                            loadedItems.add(station);
+                        if (line.length() > M3U_PREFIX.length()) {
+                            String uuid = line.substring(M3U_PREFIX.length()).trim();
+                            listUuids.add(uuid);
                         }
                     } catch (Exception e) {
                         Log.e("LOAD", e.toString());
