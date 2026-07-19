@@ -2,21 +2,30 @@ package net.programmierecke.radiodroid2;
 
 import android.app.Activity;
 import android.app.Application;
-import android.content.*;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
-import android.view.*;
-import android.widget.*;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.PopupMenu;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.preference.PreferenceManager;
 
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
-import net.programmierecke.radiodroid2.players.mpd.MPDClient;
 import net.programmierecke.radiodroid2.service.PauseReason;
 import net.programmierecke.radiodroid2.service.PlayerService;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
@@ -36,8 +45,6 @@ public class FragmentPlayerSmall extends Fragment {
         void onToggle();
     }
 
-    private MPDClient mpdClient;
-
     private BroadcastReceiver updateUIReceiver;
 
     private Callback callback;
@@ -46,52 +53,40 @@ public class FragmentPlayerSmall extends Fragment {
 
     private TextView textViewStationName;
     private TextView textViewLiveInfo;
-
-    private TextView textViewLiveInfoBig;
-
     private ImageView imageViewIcon;
-
-    private ImageButton buttonPlay;
-    private ImageButton buttonMore;
+    private com.google.android.material.button.MaterialButton buttonPlay;
+    private com.google.android.material.button.MaterialButton buttonMore;
 
     private boolean firstPlayAttempted = false;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.layout_player_small, container, false);
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
-        mpdClient = radioDroidApp.getMpdClient();
-
         trackHistoryRepository = radioDroidApp.getTrackHistoryRepository();
 
         updateUIReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                switch (intent.getAction()) {
-//                    case PlayerService.PLAYER_SERVICE_TIMER_UPDATE: {
-//                        timerUpdate();
-//                    }
-                    case PlayerService.PLAYER_SERVICE_STATE_CHANGE: {
+                String action = intent.getAction();
+                if (action == null) return;
+                switch (action) {
+                    case PlayerService.PLAYER_SERVICE_STATE_CHANGE:
+                    case PlayerService.PLAYER_SERVICE_META_UPDATE:
                         fullUpdate();
-                    }
-                    case PlayerService.PLAYER_SERVICE_META_UPDATE: {
-                        fullUpdate();
-                    }
-                    case PlayerService.PLAYER_SERVICE_BOUND: {
+                        break;
+                    case PlayerService.PLAYER_SERVICE_BOUND:
                         tryPlayAtStart();
-                    }
+                        break;
                 }
             }
         };
 
         textViewStationName = view.findViewById(R.id.textViewStationName);
         textViewLiveInfo = view.findViewById(R.id.textViewLiveInfo);
-        textViewLiveInfoBig = view.findViewById(R.id.textViewLiveInfoBig);
         imageViewIcon = view.findViewById(R.id.playerRadioImage);
-
         buttonPlay = view.findViewById(R.id.buttonPlay);
         buttonMore = view.findViewById(R.id.buttonMore);
 
@@ -99,40 +94,27 @@ public class FragmentPlayerSmall extends Fragment {
     }
 
     @Override
-    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         requireActivity().getApplication().registerActivityLifecycleCallbacks(new LifecycleCallbacks());
 
         buttonPlay.setOnClickListener(v -> {
             if (PlayerServiceUtil.isPlaying()) {
-                if (PlayerServiceUtil.isRecording()) {
-                    PlayerServiceUtil.stopRecording();
-                }
-
+                if (PlayerServiceUtil.isRecording()) PlayerServiceUtil.stopRecording();
                 PlayerServiceUtil.pause(PauseReason.USER);
             } else {
                 playLastFromHistory();
             }
         });
 
-        buttonMore.setOnClickListener(view -> {
+        buttonMore.setOnClickListener(v -> {
             DataRadioStation station = Utils.getCurrentOrLastStation(requireContext());
-            if (station == null) {
-                return;
-            }
-
-            RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
-            FavouriteManager favouriteManager = radioDroidApp.getFavouriteManager();
-            boolean isInFavorites = favouriteManager.has(station.StationUuid);
-
-            showPlayerMenu(station, isInFavorites);
+            if (station != null) showPlayerMenu(station);
         });
 
-        requireView().setOnClickListener(view -> {
-            if (callback != null) {
-                callback.onToggle();
-            }
+        requireView().setOnClickListener(v -> {
+            if (callback != null) callback.onToggle();
         });
 
         tryPlayAtStart();
@@ -143,33 +125,21 @@ public class FragmentPlayerSmall extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-
         IntentFilter filter = new IntentFilter();
-
         filter.addAction(PlayerService.PLAYER_SERVICE_STATE_CHANGE);
         filter.addAction(PlayerService.PLAYER_SERVICE_META_UPDATE);
         filter.addAction(PlayerService.PLAYER_SERVICE_BOUND);
-
         LocalBroadcastManager.getInstance(requireContext()).registerReceiver(updateUIReceiver, filter);
-
         fullUpdate();
     }
 
     @Override
     public void onPause() {
         super.onPause();
-
         LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(updateUIReceiver);
     }
 
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-    }
-
-    public void setCallback(Callback callback) {
-        this.callback = callback;
-    }
+    public void setCallback(Callback callback) { this.callback = callback; }
 
     public void setRole(Role role) {
         this.role = role;
@@ -177,41 +147,23 @@ public class FragmentPlayerSmall extends Fragment {
     }
 
     private void playLastFromHistory() {
-        RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
-        DataRadioStation station = PlayerServiceUtil.getCurrentStation();
-
-        if (station == null) {
-            HistoryManager historyManager = radioDroidApp.getHistoryManager();
-            station = historyManager.getFirst();
-        }
-
-        if (station != null && !PlayerServiceUtil.isPlaying()) {
-            Utils.showPlaySelection(radioDroidApp, station, getActivity().getSupportFragmentManager());
+        RadioDroidApp app = (RadioDroidApp) requireActivity().getApplication();
+        DataRadioStation current = PlayerServiceUtil.getCurrentStation();
+        if (current == null) current = app.getHistoryManager().getFirst();
+        if (current != null && !PlayerServiceUtil.isPlaying()) {
+            Utils.showPlaySelection(app, current, getParentFragmentManager());
         }
     }
 
     private void tryPlayAtStart() {
-        boolean play = false;
-	boolean auto_off = false;
-
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext().getApplicationContext());
-        if (!firstPlayAttempted && PlayerServiceUtil.isServiceBound()) {
-            firstPlayAttempted = true;
-
-            if (!PlayerServiceUtil.isPlaying()) {
-                play = sharedPreferences.getBoolean("auto_play_on_startup", false);
-            }
-        }
-
-        if (play) {
-            auto_off = sharedPreferences.getBoolean("auto_off_on_startup", false);
-            if (auto_off) {
+        if (firstPlayAttempted || !PlayerServiceUtil.isServiceBound() || PlayerServiceUtil.isPlaying()) return;
+        firstPlayAttempted = true;
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext().getApplicationContext());
+        if (prefs.getBoolean("auto_play_on_startup", false)) {
+            if (prefs.getBoolean("auto_off_on_startup", false)) {
                 int timeout;
-                try {
-                    timeout = Integer.parseInt(sharedPreferences.getString("auto_off_timeout", "10"));
-                } catch(Exception e) {
-                    timeout=10;
-                }
+                try { timeout = Integer.parseInt(prefs.getString("auto_off_timeout", "10")); }
+                catch (Exception e) { timeout = 10; }
                 PlayerServiceUtil.addTimer(timeout * 60);
             }
             playLastFromHistory();
@@ -219,137 +171,95 @@ public class FragmentPlayerSmall extends Fragment {
     }
 
     private void setupStationIcon() {
-        boolean useCircularIcons = PreferenceManager.getDefaultSharedPreferences(requireContext().getApplicationContext()).getBoolean("circular_icons", false);
-        if (useCircularIcons) {
-            imageViewIcon.setBackgroundColor(requireContext().getResources().getColor(android.R.color.black));
+        boolean useCircular = PreferenceManager.getDefaultSharedPreferences(requireContext().getApplicationContext()).getBoolean("circular_icons", false);
+        if (useCircular) {
+            int color = ContextCompat.getColor(requireContext(), Utils.isDarkTheme(requireContext()) ? R.color.windowBackgroundDark : android.R.color.white);
+            imageViewIcon.setBackgroundColor(color);
         }
-
-        ImageView transparentCircle = requireView().findViewById(R.id.transparentCircle);
-        transparentCircle.setVisibility(useCircularIcons ? View.VISIBLE : View.GONE);
+        View transparentCircle = requireView().findViewById(R.id.transparentCircle);
+        if (transparentCircle != null) transparentCircle.setVisibility(useCircular ? View.VISIBLE : View.GONE);
     }
 
     private void fullUpdate() {
-        if (PlayerServiceUtil.isPlaying()) {
-            buttonPlay.setImageResource(R.drawable.ic_pause_circle);
-            buttonPlay.setContentDescription(getResources().getString(R.string.detail_pause));
+        boolean playing = PlayerServiceUtil.isPlaying();
+        buttonPlay.setIconResource(playing ? R.drawable.ic_pause_m3 : R.drawable.ic_play_m3);
+        DataRadioStation station = Utils.getCurrentOrLastStation(requireContext());
+        if (station != null) {
+            buttonPlay.setContentDescription(getString(playing ? R.string.content_desc_pause_station : R.string.content_desc_play_station, station.Name));
+            textViewStationName.setText(station.Name);
+            String desc = getString(R.string.content_desc_station_format, station.Name);
+            if (!TextUtils.isEmpty(station.Country)) desc += ", " + station.Country;
+            textViewStationName.setContentDescription(desc);
         } else {
-            buttonPlay.setImageResource(R.drawable.ic_play_circle);
-            buttonPlay.setContentDescription(getResources().getString(R.string.detail_play));
+            buttonPlay.setContentDescription(getString(playing ? R.string.content_desc_pause : R.string.content_desc_play));
+            textViewStationName.setText("");
+            textViewStationName.setContentDescription(getString(R.string.content_desc_no_station_selected));
         }
 
-        DataRadioStation station = Utils.getCurrentOrLastStation(requireContext());
-
-        final String stationName = station != null ? station.Name : "";
-
-        textViewStationName.setText(stationName);
-
         StreamLiveInfo liveInfo = PlayerServiceUtil.getMetadataLive();
-        String streamTitle = liveInfo.getTitle();
-        if (!TextUtils.isEmpty(streamTitle)) {
+        String displayText = "";
+        String accessibilityText = "";
+        String artist = liveInfo.getArtist();
+        String track = liveInfo.getTrack();
+        if ("Unknown Artist".equals(artist) || "未知".equals(artist)) artist = getString(R.string.unknown_artist);
+        if ("Unknown Track".equals(track) || "未知".equals(track)) track = getString(R.string.unknown_track);
+        if (liveInfo.hasArtistAndTrack()) {
+            displayText = artist + " - " + track;
+            accessibilityText = getString(R.string.now_playing_accessibility, track, artist);
+        } else if (!TextUtils.isEmpty(liveInfo.getTitle())) {
+            displayText = liveInfo.getTitle();
+            accessibilityText = getString(R.string.now_playing_stream, displayText);
+        }
+
+        if (!TextUtils.isEmpty(displayText)) {
             textViewLiveInfo.setVisibility(View.VISIBLE);
-            textViewLiveInfo.setText(streamTitle);
+            textViewLiveInfo.setText(displayText);
+            textViewLiveInfo.setContentDescription(accessibilityText);
             textViewStationName.setGravity(Gravity.BOTTOM);
         } else {
             textViewLiveInfo.setVisibility(View.GONE);
             textViewStationName.setGravity(Gravity.CENTER_VERTICAL);
         }
 
-        textViewLiveInfoBig.setText(stationName);
-
         if (!Utils.shouldLoadIcons(getContext())) {
             imageViewIcon.setVisibility(View.GONE);
-        } else if (station != null && station.hasIcon()) {
+        } else if (station != null) {
             imageViewIcon.setVisibility(View.VISIBLE);
-            PlayerServiceUtil.getStationIcon(imageViewIcon, station.IconUrl);
-        } else {
-            imageViewIcon.setVisibility(View.VISIBLE);
-            imageViewIcon.setImageResource(R.drawable.ic_launcher);
+            if (station.hasIcon() || !TextUtils.isEmpty(station.HomePageUrl)) {
+                PlayerServiceUtil.getStationIcon(imageViewIcon, station.IconUrl, station.HomePageUrl, station.StationUuid);
+            } else {
+                imageViewIcon.setImageResource(R.drawable.ic_launcher);
+            }
         }
 
-        if (role == Role.PLAYER) {
-            buttonPlay.setVisibility(View.VISIBLE);
-            buttonMore.setVisibility(View.GONE);
-
-            textViewStationName.setVisibility(View.VISIBLE);
-            textViewLiveInfoBig.setVisibility(View.GONE);
-        } else if (role == Role.HEADER) {
-            buttonPlay.setVisibility(View.GONE);
-            buttonMore.setVisibility(View.VISIBLE);
-
-            textViewLiveInfo.setVisibility(View.GONE);
-            textViewStationName.setVisibility(View.GONE);
-            textViewLiveInfoBig.setVisibility(View.VISIBLE);
-        }
+        boolean isPlayer = role == Role.PLAYER;
+        buttonPlay.setVisibility(isPlayer ? View.VISIBLE : View.GONE);
+        buttonMore.setVisibility(isPlayer ? View.GONE : View.VISIBLE);
+        textViewStationName.setVisibility(View.VISIBLE);
+        textViewLiveInfo.setVisibility(!TextUtils.isEmpty(displayText) ? View.VISIBLE : View.GONE);
     }
 
-    private void showPlayerMenu(@NonNull final DataRadioStation currentStation, final boolean stationIsInFavourites) {
-        final PopupMenu dropDownMenu = new PopupMenu(getContext(), buttonMore);
-        dropDownMenu.getMenuInflater().inflate(R.menu.menu_player, dropDownMenu.getMenu());
-        dropDownMenu.setOnMenuItemClickListener(menuItem -> {
-            switch (menuItem.getItemId()) {
-                case R.id.action_homepage: {
-                    StationActions.showWebLinks(requireActivity(), currentStation);
-                    break;
-                }
-                case R.id.action_share: {
-                    StationActions.share(requireContext(), currentStation);
-                    break;
-                }
-                case R.id.action_set_alarm: {
-                    StationActions.setAsAlarm(requireActivity(), currentStation);
-                    break;
-                }
-                case R.id.action_delete_stream_history: {
-                    trackHistoryRepository.deleteHistory();
-                    break;
-                }
-            }
-
+    private void showPlayerMenu(@NonNull final DataRadioStation station) {
+        PopupMenu menu = new PopupMenu(getContext(), buttonMore);
+        menu.getMenuInflater().inflate(R.menu.menu_player, menu.getMenu());
+        menu.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.action_homepage) StationActions.showWebLinks(requireActivity(), station);
+            else if (id == R.id.action_share) StationActions.share(requireContext(), station);
+            else if (id == R.id.action_set_alarm) StationActions.setAsAlarm(requireActivity(), station);
+            else if (id == R.id.action_delete_stream_history) trackHistoryRepository.deleteHistory();
             return true;
         });
-
-        dropDownMenu.show();
+        menu.show();
     }
 
     class LifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
-        @Override
-        public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
-
-        }
-
-        @Override
-        public void onActivityStarted(Activity activity) {
-            Context ctx = getContext();
-            if (ctx == null) {
-                return;
-            }
-
-            tryPlayAtStart();
-        }
-
-        @Override
-        public void onActivityResumed(Activity activity) {
-
-        }
-
-        @Override
-        public void onActivityPaused(Activity activity) {
-
-        }
-
-        @Override
-        public void onActivityStopped(Activity activity) {
-
-        }
-
-        @Override
-        public void onActivitySaveInstanceState(Activity activity, Bundle outState) {
-
-        }
-
-        @Override
-        public void onActivityDestroyed(Activity activity) {
-
-        }
+        @Override public void onActivityCreated(@NonNull Activity a, @Nullable Bundle s) {}
+        @Override public void onActivityStarted(@NonNull Activity a) { if (getContext() != null) tryPlayAtStart(); }
+        @Override public void onActivityResumed(@NonNull Activity a) {}
+        @Override public void onActivityPaused(@NonNull Activity a) {}
+        @Override public void onActivityStopped(@NonNull Activity a) {}
+        @Override public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle o) {}
+        @Override public void onActivityDestroyed(@NonNull Activity a) {}
     }
 }

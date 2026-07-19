@@ -24,14 +24,13 @@ import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.StationSaveManager;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.service.MediaSessionCallback;
+import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import jp.wasabeef.picasso.transformations.CropCircleTransformation;
-import jp.wasabeef.picasso.transformations.CropSquareTransformation;
-import jp.wasabeef.picasso.transformations.RoundedCornersTransformation;
+
 import okhttp3.OkHttpClient;
 
 import static net.programmierecke.radiodroid2.Utils.resourceToUri;
@@ -57,6 +56,7 @@ public class DataRadioStation implements Parcelable {
 	public String State;
 	public String TagsAll;
 	public String Language;
+	public String LastChangeTime;
 	public int ClickCount;
 	public int ClickTrend;
 	public int Votes;
@@ -71,6 +71,8 @@ public class DataRadioStation implements Parcelable {
 
 	public StationSaveManager queue;
 	
+	public StreamLiveInfo previewMetadata;
+
 	@Deprecated
 	public String StationId = "";
 
@@ -142,7 +144,12 @@ public class DataRadioStation implements Parcelable {
 							JSONObject anObject = jsonArray.getJSONObject(i);
 
 							DataRadioStation aStation = new DataRadioStation();
-							aStation.Name = anObject.getString("name");
+							// 检查是否有name字段
+							if (anObject.has("name")) {
+								aStation.Name = anObject.optString("name", "Unknown Station");
+						} else {
+							aStation.Name = "Unknown Station";
+						}
 							aStation.StreamUrl = "";
 							if (anObject.has("url")) {
 								aStation.StreamUrl = anObject.getString("url");
@@ -151,27 +158,48 @@ public class DataRadioStation implements Parcelable {
 								aStation.StationUuid = anObject.getString("stationuuid");
 							}
 							if (!aStation.hasValidUuid()) {
-								aStation.StationId = anObject.getString("id");
+								if (anObject.has("id")) {
+									aStation.StationId = anObject.getString("id");
+								}
 							}
 							if (anObject.has("changeuuid")) {
 								aStation.ChangeUuid = anObject.getString("changeuuid");
 							}
-							aStation.Votes = anObject.getInt("votes");
+							if (anObject.has("votes")) {
+								aStation.Votes = anObject.getInt("votes");
+							}
 							if (anObject.has("refreshretrycount")) {
 								aStation.RefreshRetryCount = anObject.getInt("refreshretrycount");
 							} else {
 								aStation.RefreshRetryCount = 0;
 							}
-							aStation.HomePageUrl = anObject.getString("homepage");
-							aStation.TagsAll = anObject.getString("tags");
-							aStation.Country = anObject.getString("country");
+							if (anObject.has("homepage")) {
+								aStation.HomePageUrl = anObject.getString("homepage");
+							}
+							if (anObject.has("tags")) {
+								aStation.TagsAll = anObject.getString("tags");
+							}
+							if (anObject.has("country")) {
+								aStation.Country = anObject.getString("country");
+							}
 							if (anObject.has("countrycode")) {
 								aStation.CountryCode = anObject.getString("countrycode");
 							}
-							aStation.State = anObject.getString("state");
-							aStation.IconUrl = anObject.getString("favicon");
-							aStation.Language = anObject.getString("language");
-							aStation.ClickCount = anObject.getInt("clickcount");
+							if (anObject.has("state")) {
+								aStation.State = anObject.getString("state");
+							}
+							if (anObject.has("favicon")) {
+								aStation.IconUrl = anObject.getString("favicon");
+							}
+							if (anObject.has("language")) {
+								aStation.Language = anObject.getString("language");
+							}
+							if (anObject.has("lastchangetime")) {
+								aStation.LastChangeTime = anObject.getString("lastchangetime");
+							}
+							if (anObject.has("clickcount")) {
+								aStation.ClickCount = anObject.getInt("clickcount");
+							}
 							if (anObject.has("clicktrend")) {
 								aStation.ClickTrend = anObject.getInt("clicktrend");
 							}
@@ -243,6 +271,9 @@ public class DataRadioStation implements Parcelable {
 					aStation.State = anObject.getString("state");
 					aStation.IconUrl = anObject.getString("favicon");
 					aStation.Language = anObject.getString("language");
+					if (anObject.has("lastchangetime")) {
+						aStation.LastChangeTime = anObject.getString("lastchangetime");
+					}
 					aStation.ClickCount = anObject.getInt("clickcount");
 					if (anObject.has("clicktrend")) {
 						aStation.ClickTrend = anObject.getInt("clicktrend");
@@ -420,8 +451,6 @@ public class DataRadioStation implements Parcelable {
         Picasso.get()
                 .load((!hasIcon() ? resourceToUri(ctx.getResources(), R.drawable.ic_launcher).toString() : IconUrl))
                 .error(R.drawable.ic_launcher)
-                .transform(Utils.useCircularIcons(ctx) ? new CropCircleTransformation() : new CropSquareTransformation())
-                .transform(new RoundedCornersTransformation(12, 2, RoundedCornersTransformation.CornerType.ALL))
                 .into(new RadioIconTarget(ctx, this, cb));
     }
 
@@ -440,20 +469,30 @@ public class DataRadioStation implements Parcelable {
         @Override
         public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
             if (Build.VERSION.SDK_INT >= 25) {
+                Bitmap iconBitmap = bitmap;
+                if (iconBitmap == null) {
+                    iconBitmap = android.graphics.BitmapFactory.decodeResource(ctx.getResources(), R.mipmap.ic_launcher);
+                }
                 Intent playByUUIDintent = new Intent(MediaSessionCallback.ACTION_PLAY_STATION_BY_UUID, null, ctx, ActivityMain.class)
                         .putExtra(MediaSessionCallback.EXTRA_STATION_UUID, station.StationUuid);
                 ShortcutInfo shortcut = new ShortcutInfo.Builder(ctx.getApplicationContext(), ctx.getPackageName() + "/" + station.StationUuid)
                         .setShortLabel(station.Name)
-                        .setIcon(Icon.createWithBitmap(bitmap))
+                        .setIcon(Icon.createWithBitmap(iconBitmap))
                         .setIntent(playByUUIDintent)
                         .build();
                 cb.onShortcutReadyListener(shortcut);
+            } else {
+                cb.onShortcutReadyListener(null);
             }
         }
 
         @Override
         public void onBitmapFailed(Exception e, Drawable errorDrawable) {
-            onBitmapLoaded(((BitmapDrawable) errorDrawable).getBitmap(), null);
+            if (errorDrawable instanceof BitmapDrawable) {
+                onBitmapLoaded(((BitmapDrawable) errorDrawable).getBitmap(), null);
+            } else {
+                onBitmapLoaded(null, null);
+            }
         }
 
         @Override

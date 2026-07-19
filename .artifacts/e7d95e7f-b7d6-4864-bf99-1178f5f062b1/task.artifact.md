@@ -1,0 +1,5 @@
+- `[/]` Redesign Home Screen Dashboard
+    - `[x]` Update strings for sections and navigation
+    - `[ ]` Clear toolbar title for Home screen in `ActivityMain.java`
+    - `[ ]` Implement localized station loading in `FragmentHome.java`
+    - `[ ]` Verify greeting and layout

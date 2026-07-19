@@ -25,6 +25,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.players.mpd.MPDClient;
 import net.programmierecke.radiodroid2.players.mpd.MPDServerData;
 import net.programmierecke.radiodroid2.players.mpd.MPDServersRepository;
@@ -59,6 +60,12 @@ public class PlayerSelectorDialog extends BottomSheetDialogFragment {
     public PlayerSelectorDialog(@NonNull MPDClient mpdClient, @NonNull DataRadioStation stationToPlay) {
         this.mpdClient = mpdClient;
         this.stationToPlay = stationToPlay;
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setStyle(STYLE_NORMAL, Utils.getBottomSheetDialogThemeResId(requireContext()));
     }
 
     @Nullable
@@ -170,11 +177,12 @@ public class PlayerSelectorDialog extends BottomSheetDialogFragment {
             editPort.setText(String.valueOf(server.port));
         }
 
-        final AlertDialog dialog = new AlertDialog.Builder(requireContext())
+        final AlertDialog dialog = new AlertDialog.Builder(requireContext(), net.programmierecke.radiodroid2.Utils.getAlertDialogThemeResId(requireContext()))
                 .setView(server_view)
                 .setPositiveButton(R.string.alert_select_mpd_server_save, null)
                 .setNeutralButton(R.string.alert_select_mpd_server_remove, null)
                 .setTitle(R.string.alert_add_or_edit_mpd_server).create();
+
 
         dialog.setOnShowListener(dialogInterface -> {
             Button btnPositive = dialog.getButton(AlertDialog.BUTTON_POSITIVE);

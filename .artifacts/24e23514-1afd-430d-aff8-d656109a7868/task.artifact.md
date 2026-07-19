@@ -1,0 +1,10 @@
+- [/] Add Polish to language selection
+    - [ ] Update `arrays.xml`
+    - [ ] Update `strings.xml` and `values-pl/strings.xml`
+    - [ ] Update `ActivityMain.java` and `FragmentSettings.java`
+- [ ] Fix Bluetooth permission security issue
+- [ ] Migrate `onBackPressed` to `OnBackPressedDispatcher`
+- [ ] Fix `PlayerSelectorAdapter` view cast error
+- [ ] Fix `ItemAdapterStation` RecyclerView warning
+- [ ] General cleanup (commit -> apply, Locale fixes, Ellipsis, RTL)
+- [ ] Final verification build

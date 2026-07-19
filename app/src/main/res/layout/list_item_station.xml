@@ -1,135 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/station_foreground"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/station_card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
-    android:orientation="vertical">
+    app:cardCornerRadius="0dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp"
+    app:cardBackgroundColor="@android:color/transparent"
+    android:focusable="true"
+    android:clickable="true">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/station_foreground"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <!-- ID compatibility for ItemAdapterStation -->
+        <LinearLayout
             android:id="@+id/layoutMain"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="90dp">
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <FrameLayout
-                android:id="@+id/frameLayout"
-                android:layout_width="90dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:background="@android:color/white"
-                android:measureAllChildren="true">
+            android:id="@+id/frameLayout"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <ImageView
-                    android:id="@+id/imageViewIcon"
-                    android:layout_width="70dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center|start"
-                    android:layout_marginEnd="20dp"
-                    android:layout_marginLeft="5dp"
-                    android:layout_marginRight="20dp"
-                    android:layout_marginStart="5dp"
-                    android:contentDescription="@null" />
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imageViewIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.MediumComponent"
+                tools:src="@drawable/flag_pl" />
 
             <ImageView
                 android:id="@+id/transparentCircle"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
-                android:layout_marginStart="5dp"
-                android:layout_marginLeft="5dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginRight="20dp"
-                android:contentDescription="@null"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:visibility="gone"
-                app:srcCompat="@drawable/ic_transparent_circle"
-                app:tint="?android:attr/windowBackground" />
+                android:contentDescription="@null" />
+
+            <ImageView
+                android:id="@+id/playingOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
 
             <ImageView
                 android:id="@+id/trendStatusIcon"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
                 android:layout_gravity="top|start"
-                android:scaleType="fitCenter"
                 app:srcCompat="@drawable/ic_trending_flat_black_24dp" />
 
             <ImageView
-                    android:id="@+id/starredStatusIcon"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:layout_gravity="top|end"
-                    android:scaleType="fitCenter"
-                    app:srcCompat="@drawable/ic_star_transparent_with_border_24dp" />
-
+                android:id="@+id/starredStatusIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|end"
+                app:srcCompat="@drawable/ic_star_24dp"
+                app:tint="#FFD700" />
         </FrameLayout>
 
         <LinearLayout
-                android:layout_width="0dp"
+            android:id="@+id/station_text_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="@id/frameLayout"
+            app:layout_constraintEnd_toStartOf="@id/buttonMore"
+            app:layout_constraintStart_toEndOf="@id/frameLayout"
+            app:layout_constraintTop_toTopOf="@id/frameLayout">
+
+            <TextView
+                android:id="@+id/textViewTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:paddingLeft="5dp"
-                android:paddingStart="5dp"
-                android:paddingTop="8dp">
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold"
+                tools:text="Radio RMF FM" />
 
             <TextView
-                    android:id="@+id/textViewTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:lines="1"
-                    android:scrollbars="none"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Body2" />
+                android:id="@+id/textViewShortDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="128 kbps, Kraków, PL" />
 
             <TextView
-                    android:id="@+id/textViewShortDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:drawablePadding="4sp"
-                    android:ellipsize="end"
-                    android:lines="1"
-                    android:scrollbars="none"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
-
-            <TextView
-                    android:id="@+id/textViewTags"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:lines="1"
-                    android:scrollbars="none"
-                    android:textColor="@color/textColorSecondary"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
-
+                android:id="@+id/textViewTags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceLabelSmall"
+                android:textColor="?attr/colorSecondary"
+                tools:text="pop, news, top40" />
         </LinearLayout>
 
-        <ImageButton
-                android:id="@+id/buttonMore"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/image_button_more"
-                android:minWidth="50dp"
-                android:padding="5dp"
-                app:tint="?attr/iconsInItemBackgroundColor"
-                app:srcCompat="@drawable/ic_expand_more_white_24dp" />
-    </LinearLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonMore"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            app:icon="@drawable/ic_expand_more_white_24dp"
+            app:iconTint="?attr/colorOnSurfaceVariant"
+            app:layout_constraintBottom_toBottomOf="@id/frameLayout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/frameLayout" />
 
-    <ViewStub
+        <ViewStub
             android:id="@+id/stubDetails"
             android:inflatedId="@+id/layoutDetails"
             android:layout="@layout/stub_list_item_station_details"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
-            android:layout_marginStart="16dp"
-            android:clickable="true"
-            android:descendantFocusability="blocksDescendants"
-            android:orientation="vertical"/>
+            android:layout_marginTop="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/frameLayout" />
 
-</LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

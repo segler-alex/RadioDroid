@@ -24,6 +24,7 @@ public class TrackMetadata {
     private String artist;
     private String album;
     private String track;
+    private String source;
     private ArrayList<String> tags;
     private List<AlbumArt> albumArts;
 
@@ -49,6 +50,14 @@ public class TrackMetadata {
 
     public void setTrack(String track) {
         this.track = track;
+    }
+
+    public String getSource() {
+        return source;
+    }
+
+    public void setSource(String source) {
+        this.source = source;
     }
 
     public ArrayList<String> getTags() {

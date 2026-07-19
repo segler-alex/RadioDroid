@@ -6,7 +6,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.preference.PreferenceManager;
@@ -25,11 +24,36 @@ import net.programmierecke.radiodroid2.recording.RecordableListener;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.net.HttpURLConnection;
+import java.net.URL;
 
 import okhttp3.OkHttpClient;
 
 public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
+
+    // #region debug-point C:debug-logger
+    private static void dbg(String hypothesisId, String location, String msg, java.util.Map<String, Object> data) {
+        new Thread(() -> {
+            try {
+                URL url = new URL("http://127.0.0.1:7777/event");
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("POST");
+                conn.setDoOutput(true);
+                conn.setRequestProperty("Content-Type", "application/json");
+                conn.setConnectTimeout(500);
+                conn.setReadTimeout(500);
+                String json = "{\"sessionId\":\"volume-pop\",\"runId\":\"pre\",\"hypothesisId\":\"" + hypothesisId + "\",\"location\":\"" + location + "\",\"msg\":\"[DEBUG] " + msg.replace("\"", "'") + "\",\"data\":" + (data != null ? new org.json.JSONObject(data).toString() : "{}") + ",\"ts\":" + System.currentTimeMillis() + "}";
+                conn.getOutputStream().write(json.getBytes("UTF-8"));
+                conn.getResponseCode();
+                conn.disconnect();
+            } catch (Exception ignored) {}
+        }).start();
+    }
+    // #endregion
 
     final private String TAG = "RadioPlayer";
 
@@ -48,13 +72,15 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         void foundLiveStreamInfo(StreamLiveInfo liveInfo);
     }
 
-    private PlayerWrapper currentPlayer;
-    private Context mainContext;
+    private final PlayerWrapper currentPlayer;
+    private float maxGain = 1.0f;  // 最大增益系数，由 PlayerService 根据系统音量动态调整
+    private boolean volumeMappingEnabled = true; // 是否启用双层音量映射
+    private float lastVolume = 100f; // 最后一次设置的音量，用于开关切换后刷新
+    private final Context mainContext;
 
     private String streamName;
 
-    private HandlerThread playerThread;
-    private Handler playerThreadHandler;
+    private final Handler playerThreadHandler;
 
     private PlayerListener playerListener;
     private PlayState playState = PlayState.Idle;
@@ -62,16 +88,14 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
     private StreamLiveInfo lastLiveInfo;
 
     private PlayStationTask playStationTask;
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
-    private Runnable bufferCheckRunnable = new Runnable() {
+    private final Runnable bufferCheckRunnable = new Runnable() {
         @Override
         public void run() {
+            if (currentPlayer == null || playerListener == null) return;
             final long bufferTimeMs = currentPlayer.getBufferedMs();
-
             playerListener.onBufferedTimeUpdate(bufferTimeMs);
-
-            if (BuildConfig.DEBUG) Log.d(TAG, String.format("buffered %d ms.", bufferTimeMs));
-
             playerThreadHandler.postDelayed(this, 2000);
         }
     };
@@ -79,25 +103,18 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
     public RadioPlayer(Context mainContext) {
         this.mainContext = mainContext;
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-            // ExoPlayer has its own thread for cpu intensive tasks
-            playerThreadHandler = new Handler(Looper.getMainLooper());
-            currentPlayer = new ExoPlayerWrapper();
-        } else {
-            playerThread = new HandlerThread("MediaPlayerThread");
-            playerThread.start();
-
-            // MediaPlayer requires to be run in non-ui thread.
-            playerThreadHandler = new Handler(playerThread.getLooper());
-            // use old MediaPlayer on API levels < 16
-            // https://github.com/google/ExoPlayer/issues/711
-            currentPlayer = new MediaPlayerWrapper(playerThreadHandler);
-        }
+        // ExoPlayer has its own thread for cpu intensive tasks
+        playerThreadHandler = new Handler(Looper.getMainLooper());
+        currentPlayer = new ExoPlayerWrapper();
 
         currentPlayer.setStateListener(this);
     }
 
     public final void play(final String stationURL, final String streamName, final boolean isAlarm) {
+        play(stationURL, streamName, isAlarm, "");
+    }
+
+    public final void play(final String stationURL, final String streamName, final boolean isAlarm, final String stationUuid) {
         setState(PlayState.PrePlaying, -1);
 
         this.streamName = streamName;
@@ -115,23 +132,22 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
                 .readTimeout(readTimeout, TimeUnit.SECONDS)
                 .build();
 
-        playerThreadHandler.post(() -> currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, isAlarm));
+        playerThreadHandler.post(() -> currentPlayer.playRemote(customizedHttpClient, stationURL, mainContext, isAlarm, stationUuid));
     }
 
     public final void play(final DataRadioStation station, final boolean isAlarm) {
         setState(PlayState.PrePlaying, -1);
 
         playStationTask = new PlayStationTask(station, mainContext,
-                (url) -> RadioPlayer.this.play(station.playableUrl, station.Name, isAlarm),
+                (url) -> play(station.playableUrl, station.Name, isAlarm, station.StationUuid),
                 (executionResult) -> {
-                    RadioPlayer.this.playStationTask = null;
-
+                    playStationTask = null;
                     if (executionResult == PlayStationTask.ExecutionResult.FAILURE) {
-                        RadioPlayer.this.onPlayerError(R.string.error_station_load);
+                        onPlayerError(R.string.error_station_load);
                     }
                 });
 
-        playStationTask.execute();
+        playStationTask.executeOnExecutor(executorService);
     }
 
     private void cancelStationLinkRetrieval() {
@@ -182,13 +198,7 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
 
     public final void destroy() {
         stop();
-
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
-            Looper looper = playerThread.getLooper();
-            if (looper != null) {
-                playerThreadHandler.post(() -> playerThread.quit());
-            }
-        }
+        executorService.shutdown();
     }
 
     public final boolean isPlaying() {
@@ -201,8 +211,71 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         return currentPlayer.getAudioSessionId();
     }
 
+    private static final float VOLUME_RANGE = 100f;
+
+    /**
+     * 设置播放音量。
+     * 外部使用 0-100 范围，内部通过对称指数曲线映射为 ExoPlayer 增益。
+     *
+     * 以 50% 为对称点的指数曲线，保持低音量区和高音量区曲度一致：
+     * - 低音量端（0-50）：gain 低于线性，最低为 maxGain 的 0.5 倍（降低 1 倍）
+     * - 高音量端（50-100）：gain 高于线性，最高可达 maxGain 的 2 倍（提升 1 倍）
+     *
+     * 映射公式：gain = maxGain * 2^((volume/100)*2 - 1)
+     * - volume=0  → gain=0（静音）
+     * - volume=25 → gain=maxGain*2^(-0.5)≈maxGain*0.707
+     * - volume=50 → gain=maxGain（正常）
+     * - volume=100→ gain=maxGain*2
+     */
     public final void setVolume(float volume) {
-        currentPlayer.setVolume(volume);
+        lastVolume = volume;
+        float ratio = Math.max(0f, Math.min(1f, volume / VOLUME_RANGE));
+        float gain;
+        if (ratio <= 0f) {
+            gain = 0f;
+        } else if (volumeMappingEnabled) {
+            // 对称指数曲线：以 50% 为中心，低音量降低 1 倍，高音量提升 1 倍
+            float normalized = ratio * 2f - 1f; // -1 ~ 1
+            gain = maxGain * (float) Math.pow(2.0, normalized);
+        } else {
+            // 关闭增强时：使用原始线性音量控制
+            gain = maxGain * ratio;
+        }
+        // #region debug-point C:set-volume
+        dbg("C", "RadioPlayer:248", "RadioPlayer.setVolume", java.util.Map.of("inputVolume", volume, "ratio", ratio, "gain", gain, "maxGain", maxGain));
+        // #endregion
+        currentPlayer.setVolume(gain);
+    }
+
+    /**
+     * 设置最大增益系数。
+     * 由 PlayerService 根据系统音量动态调整：
+     * - 低系统音量（<35%）→ maxGain = 0.5 ~ 1.0（降低 1 倍）
+     * - 中系统音量（35%-65%）→ maxGain = 1.0（不变）
+     * - 高系统音量（65%-100%）→ maxGain = 1.0 ~ 2.0（提升 1 倍）
+     */
+    public void setMaxGain(float gain) {
+        maxGain = Math.max(0.1f, Math.min(4.0f, gain));
+    }
+
+    public float getMaxGain() {
+        return maxGain;
+    }
+
+    /**
+     * 启用或禁用双层音量映射。
+     * 禁用后将使用原始线性音量控制（gain = maxGain * ratio）。
+     */
+    public void setVolumeMappingEnabled(boolean enabled) {
+        volumeMappingEnabled = enabled;
+    }
+
+    /**
+     * 使用最后一次记录的音量重新应用当前音量映射设置。
+     * 在开关状态变化后调用，可立即生效。
+     */
+    public void refreshVolume() {
+        setVolume(lastVolume);
     }
 
     @Override
@@ -231,14 +304,33 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
         args.put("station", Utils.sanitizeName(streamName));
 
         if (lastLiveInfo != null) {
-            args.put("artist", Utils.sanitizeName(lastLiveInfo.getArtist()));
-            args.put("track", Utils.sanitizeName(lastLiveInfo.getTrack()));
+            String artist = lastLiveInfo.getArtist();
+            String track = lastLiveInfo.getTrack();
+            if (isUnknownMetadata(artist)) {
+                args.put("artist", "-");
+            } else {
+                args.put("artist", Utils.sanitizeName(artist));
+            }
+            if (isUnknownMetadata(track)) {
+                args.put("track", "-");
+            } else {
+                args.put("track", Utils.sanitizeName(track));
+            }
         } else {
             args.put("artist", "-");
             args.put("track", "-");
         }
 
         return args;
+    }
+
+    private boolean isUnknownMetadata(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return true;
+        }
+        String lower = value.trim().toLowerCase();
+        return Objects.equals(lower, "unknown artist") || Objects.equals(lower, "unknown track") ||
+               Objects.equals(lower, "unknown") || Objects.equals(lower, "-");
     }
 
     @Override
@@ -259,18 +351,17 @@ public class RadioPlayer implements PlayerWrapper.PlayListener, Recordable {
     }
 
     private void setState(PlayState state, int audioSessionId) {
-        if (BuildConfig.DEBUG) Log.d(TAG, String.format("set state '%s'", state.name()));
-
         if (playState == state) {
+            if (state == PlayState.Playing) {
+                playerListener.onStateChanged(state, audioSessionId);
+            }
             return;
         }
 
         if (BuildConfig.DEBUG) {
+            playerThreadHandler.removeCallbacks(bufferCheckRunnable);
             if (state == PlayState.Playing) {
-                playerThreadHandler.removeCallbacks(bufferCheckRunnable);
                 playerThreadHandler.post(bufferCheckRunnable);
-            } else {
-                playerThreadHandler.removeCallbacks(bufferCheckRunnable);
             }
         }
 

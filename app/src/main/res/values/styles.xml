@@ -1,155 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="MyMaterialTheme" parent="MyMaterialTheme.Base">
-    </style>
-
-    <style name="MyMaterialTheme.Dark" parent="MyMaterialTheme.Base.Dark">
-    </style>
-
-    <style name="MyMaterialTheme.Base" parent="Theme.MaterialComponents.Light">
-        <item name="windowNoTitle">true</item>
+    <!-- Material themes (Material 3) -->
+    <style name="MyMaterialTheme" parent="MyMaterialTheme.Base" />
+    <style name="MyMaterialTheme.Dark" parent="MyMaterialTheme.Base.Dark" />
+    
+    <style name="MyMaterialTheme.Base" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
-        <item name="dialogTheme">@style/DialogTheme</item>
+        <item name="windowNoTitle">true</item>
         <item name="alertDialogTheme">@style/AlertTheme</item>
-        <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
-        <item name="android:windowBackground">@color/windowBackground</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="materialAlertDialogTheme">@style/AlertTheme</item>
 
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/m3_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/m3_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/m3_secondary</item>
+        <item name="colorOnSecondary">@color/m3_onSecondary</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_onSurface</item>
+        <item name="colorSurfaceVariant">@color/m3_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_onSurfaceVariant</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outlineVariant</item>
 
-        <item name="colorPlayerBackground">@color/colorPlayerBackground</item>
-        <item name="colorPlayerShadow">@color/colorPlayerShadow</item>
-        <item name="tagBackgroundColor">@color/tagBackgroundColor</item>
-
-        <item name="menuTextColorSelected">@color/menuTextColorSelected</item>
-        <item name="menuTextColorDefault">@color/menuTextColorDefault</item>
-        <item name="itemTextAppearance">@style/MenuTextAppearance</item>
-
-        <item name="menuBottomTextColorSelected">@color/menuBottomTextColorSelected</item>
-        <item name="menuBottomTextColorDefault">@color/menuBottomTextColorDefault</item>
-        <item name="menuBottomBackgroundColor">@color/menuBottomBackgroundColor</item>
-
-        <item name="swipeDeleteIconColor">@color/swipeDeleteIconColor</item>
-        <item name="swipeDeleteBackgroundColor">@color/swipeDeleteBackgroundColor</item>
-
-        <item name="colorTabUnderline">@color/colorTabUnderline</item>
-
-        <item name="android:itemBackground">@color/windowBackground</item>
-        <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColor</item>
-
-        <item name="met_baseColor">?android:textColorPrimary</item>
-        <item name="met_textColorHint">?android:textColorHint</item>
-        <item name="met_primaryColor">?android:colorPrimary</item>
-
+        <item name="actionButtonStyle">@style/ToolbarActionButton</item>
         <item name="snackbarButtonStyle">@style/SnackBarButton</item>
 
-        <!-- workaround for lower API -->
-        <item name="colorAccentMy">@color/colorAccent</item>
+        <!-- Typography Fixes -->
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.App.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.App.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.App.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.App.BodyMedium</item>
 
-        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
+        <!-- Legacy mappings -->
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPlayerBackground">?attr/colorSurfaceContainerHigh</item>
+        <item name="colorPlayerShadow">@color/colorPlayerShadow</item>
+        <item name="tagBackgroundColor">?attr/colorSurfaceVariant</item>
+        <item name="menuTextColorSelected">@color/menuTextColorSelected</item>
+        <item name="menuTextColorDefault">@color/menuTextColorDefault</item>
+        <item name="menuBottomTextColorSelected">@color/menuBottomTextColorSelected</item>
+        <item name="menuBottomTextColorDefault">@color/menuBottomTextColorDefault</item>
+        <item name="menuBottomBackgroundColor">?attr/colorSurface</item>
+        <item name="swipeDeleteIconColor">@color/swipeDeleteIconColor</item>
+        <item name="swipeDeleteBackgroundColor">@color/swipeDeleteBackgroundColor</item>
+        <item name="colorTabUnderline">@color/colorTabUnderline</item>
+        <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColor</item>
     </style>
-
-    <style name="MyMaterialTheme.Base.Dark" parent="Theme.MaterialComponents">
-        <item name="windowNoTitle">true</item>
+    
+    <style name="MyMaterialTheme.Base.Dark" parent="Theme.Material3.Dark.NoActionBar">
         <item name="windowActionBar">false</item>
-        <item name="dialogTheme">@style/DialogTheme.Dark</item>
+        <item name="windowNoTitle">true</item>
         <item name="alertDialogTheme">@style/AlertTheme.Dark</item>
-        <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Dark</item>
-        <item name="android:windowBackground">@color/windowBackgroundDark</item>
-        <item name="colorPrimary">@color/colorPrimaryDark</item>
-        <item name="colorPrimaryDark">@color/colorPrimary</item>
-        <item name="colorAccent">@color/colorAccentDark</item>
+        <item name="materialAlertDialogTheme">@style/AlertTheme.Dark</item>
 
-        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="colorPrimary">@color/m3_dark_primary</item>
+        <item name="colorOnPrimary">@color/m3_dark_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/m3_dark_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/m3_dark_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/m3_dark_secondary</item>
+        <item name="colorOnSecondary">@color/m3_dark_onSecondary</item>
+        <item name="colorSurface">@color/m3_dark_surface</item>
+        <item name="colorOnSurface">@color/m3_dark_onSurface</item>
+        <item name="colorSurfaceVariant">@color/m3_dark_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_dark_onSurfaceVariant</item>
+        <item name="colorOutline">@color/m3_dark_outline</item>
+        <item name="colorOutlineVariant">@color/m3_dark_outlineVariant</item>
 
-        <item name="colorPlayerBackground">@color/colorPlayerBackgroundDark</item>
-        <item name="colorPlayerShadow">@color/colorPlayerShadowDark</item>
-
-        <item name="tagBackgroundColor">@color/tagBackgroundColorDark</item>
-
-        <item name="menuTextColorSelected">@color/menuTextColorSelectedDark</item>
-        <item name="menuTextColorDefault">@color/menuTextColorDefaultDark</item>
-        <item name="android:itemTextAppearance">@style/MenuTextAppearance</item>
-
-        <item name="menuBottomTextColorSelected">@color/menuBottomTextColorSelectedDark</item>
-        <item name="menuBottomTextColorDefault">@color/menuBottomTextColorDefaultDark</item>
-        <item name="menuBottomBackgroundColor">@color/menuBottomBackgroundColorDark</item>
-
-        <item name="swipeDeleteIconColor">@color/swipeDeleteIconColorDark</item>
-        <item name="swipeDeleteBackgroundColor">@color/swipeDeleteBackgroundColorDark</item>
-
-        <item name="colorTabUnderline">@color/colorTabUnderlineDark</item>
-
-        <item name="android:itemBackground">@color/windowBackgroundDark</item>
-        <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColorDark</item>
-
-        <item name="met_baseColor">?android:textColorPrimary</item>
-        <item name="met_textColorHint">?android:textColorHint</item>
-        <item name="met_primaryColor">?android:colorPrimaryDark</item>
-
+        <item name="actionButtonStyle">@style/ToolbarActionButton</item>
         <item name="snackbarButtonStyle">@style/SnackBarButtonDark</item>
 
-        <!-- workaround for lower API -->
-        <item name="colorAccentMy">@color/colorAccentDark</item>
+        <!-- Typography Fixes -->
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.App.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.App.TitleMedium</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.App.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.App.BodyMedium</item>
 
-        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
+        <!-- Legacy mappings -->
+        <item name="colorAccent">@color/colorAccentDark</item>
+        <item name="colorPlayerBackground">?attr/colorSurfaceContainerHigh</item>
+        <item name="colorPlayerShadow">@color/colorPlayerShadowDark</item>
+        <item name="tagBackgroundColor">?attr/colorSurfaceVariant</item>
+        <item name="menuTextColorSelected">@color/menuTextColorSelectedDark</item>
+        <item name="menuTextColorDefault">@color/menuTextColorDefaultDark</item>
+        <item name="menuBottomTextColorSelected">@color/menuBottomTextColorSelectedDark</item>
+        <item name="menuBottomTextColorDefault">@color/menuBottomTextColorDefaultDark</item>
+        <item name="menuBottomBackgroundColor">?attr/colorSurface</item>
+        <item name="swipeDeleteIconColor">@color/swipeDeleteIconColorDark</item>
+        <item name="swipeDeleteBackgroundColor">@color/swipeDeleteBackgroundColorDark</item>
+        <item name="colorTabUnderline">@color/colorTabUnderlineDark</item>
+        <item name="iconsInItemBackgroundColor">@color/iconsInItemBackgroundColorDark</item>
+    </style>
+    
+    <!-- Custom Typography -->
+    <style name="TextAppearance.App.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.App.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.App.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TextAppearance.App.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
     </style>
 
-    <style name="IconButton" parent="Widget.MaterialComponents.Button.TextButton">
-        <item name="android:minHeight">48dip</item>
-        <item name="android:minWidth">48dip</item>
-        <item name="android:focusable">true</item>
-        <item name="android:clickable">true</item>
+    <!-- Custom Shapes -->
+    <style name="ShapeAppearance.App.Circle" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 
-    <style name="DialogTheme" parent="Theme.MaterialComponents.Light.Dialog">
-        <item name="android:windowBackground">@color/windowBackground</item>
+    <!-- Dialog themes -->
+    <style name="DialogTheme" parent="Theme.Material3.DayNight.Dialog">
+        <item name="colorPrimary">?attr/colorPrimary</item>
     </style>
 
-    <style name="DialogTheme.Dark" parent="Theme.MaterialComponents.Dialog">
-        <item name="android:windowBackground">@color/windowBackgroundDark</item>
+    <style name="DialogTheme.Dark" parent="Theme.Material3.Dark.Dialog">
+        <item name="colorPrimary">?attr/colorPrimary</item>
+    </style>
+    
+    <!-- Alert themes -->
+    <style name="AlertTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">?attr/colorPrimary</item>
     </style>
 
-    <style name="AlertTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
-        <item name="android:windowBackground">@color/windowBackground</item>
+    <style name="AlertTheme.Dark" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">?attr/colorPrimary</item>
     </style>
 
-    <style name="AlertTheme.Dark" parent="Theme.AppCompat.Dialog.Alert">
-        <item name="android:windowBackground">@color/windowBackgroundDark</item>
+    <style name="BottomSheetDialogTheme" parent="Theme.Material3.DayNight.BottomSheetDialog" />
+    <style name="BottomSheetDialogTheme.Dark" parent="Theme.Material3.Dark.BottomSheetDialog" />
+
+    <style name="MenuTextAppearance" parent="TextAppearance.Material3.BodyLarge" />
+    <style name="MenuTextAppearance.Dark" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@android:color/white</item>
     </style>
 
-    <style name="BottomSheetDialogTheme" parent="Theme.MaterialComponents.Light.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/BottomSheetTheme</item>
+    <style name="SnackBarButton" parent="Widget.Material3.Button.TextButton" />
+    <style name="SnackBarButtonDark" parent="Widget.Material3.Button.TextButton" />
+
+    <style name="ToolbarActionButton" parent="Widget.Material3.Button.IconButton">
+        <item name="android:minWidth">48dp</item>
     </style>
 
-    <style name="BottomSheetDialogTheme.Dark" parent="Theme.MaterialComponents.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/BottomSheetTheme.Dark</item>
-    </style>
-
-    <style name="BottomSheetTheme" parent="Widget.Design.BottomSheet.Modal">
-        <item name="android:background">@color/windowBackground</item>
-    </style>
-
-    <style name="BottomSheetTheme.Dark" parent="Widget.Design.BottomSheet.Modal">
-        <item name="android:background">@color/windowBackgroundDark</item>
-    </style>
+    <style name="CustomSpinner" parent="Widget.AppCompat.Spinner" />
 
     <style name="ProgressBarCircle" parent="Widget.AppCompat.ProgressBar">
-        <item name="colorAccent">@android:color/white</item>
-
-    </style>
-
-    <style name="MenuTextAppearance" parent="@android:style/TextAppearance.Widget.IconMenu.Item">
-        <item name="android:textColor">@color/textColorPrimary</item>
-    </style>
-
-    <style name="SnackBarButton" parent="@style/Widget.MaterialComponents.Button.TextButton.Snackbar">
-        <item name="android:textColor">@color/snackBarButtonColor</item>
-    </style>
-
-    <style name="SnackBarButtonDark" parent="@style/Widget.MaterialComponents.Button.TextButton.Snackbar">
-        <item name="android:textColor">@color/snackBarButtonColor</item>
+        <item name="android:indeterminateDrawable">@drawable/progress_circle</item>
     </style>
 </resources>

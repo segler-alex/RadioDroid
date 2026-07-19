@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/nav_item_home"
+        android:icon="@drawable/ic_home_black_24dp"
+        android:title="@string/nav_item_home"
+        app:contentDescription="@string/nav_item_home" />
+
+    <item
             android:id="@+id/nav_item_stations"
             android:icon="@drawable/ic_list_24dp"
             android:title="@string/nav_item_stations"
@@ -17,12 +23,6 @@
             android:icon="@drawable/ic_restore_black_24dp"
             android:title="@string/nav_item_history"
             app:contentDescription="@string/nav_item_history" />
-
-    <item
-            android:id="@+id/nav_item_alarm"
-            android:icon="@drawable/ic_access_alarms_black_24dp"
-            android:title="@string/nav_item_alarm"
-            app:contentDescription="@string/nav_item_alarm" />
 
     <item
             android:id="@+id/nav_item_settings"

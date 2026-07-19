@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name="detail_name">名称</string>
+    <string name="detail_tags">标签</string>
+    <string name="detail_country">国家</string>
+    <string name="detail_create_shortcut">添加到主屏幕</string>
+    <string name="detail_shortcut_requested">正在请求添加快捷方式到主屏幕</string>
+    <string name="error_creating_shortcut">创建快捷方式失败</string>
+    <string name="detail_language">语言</string>
+    <string name="detail_weblink">网站链接</string>
+    <string name="detail_visit_website">@string/action_station_visit_website</string>
+    <string name="detail_play">播放</string>
+    <string name="detail_pause">暂停</string>
+    <string name="detail_stop">停止</string>
+    <string name="detail_share">分享</string>
+    <string name="detail_play_in_radiodroid">在RadioDroid中播放</string>
+
+    <string name="action_links">链接</string>
+    <string name="action_homepage">主页</string>
+    <string name="action_favorite">收藏</string>
+    <string name="action_alarm">闹钟</string>
+
+    <string name="action_station_visit_website">访问网站</string>
+    <string name="action_station_copy_stream_url">复制流地址</string>
+    <string name="action_station_share">分享</string>
+
+    <string name="action_local">本地</string>
+    <string name="action_skip_to_next">下一首</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_skip_to_previous">上一首</string>
+    <string name="action_resume">继续</string>
+    <string name="action_stop">停止</string>
+    <string name="action_search">搜索</string>
+    <string name="action_delete">删除</string>
+    <string name="action_retry">重试</string>
+    <string name="action_delete_history">删除历史</string>
+    <string name="action_delete_favorites">删除收藏</string>
+    <string name="action_delete_stream_history">清除曲目历史</string>
+    <string name="action_ok">确定</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_top_click">热门点击</string>
+    <string name="action_toggle_view">切换视图</string>
+    <string name="action_top_vote">热门投票</string>
+    <string name="action_changed_lately">最近更新</string>
+    <string name="action_currently_playing">正在播放</string>
+    <string name="action_tags">标签</string>
+    <string name="action_countries">国家/地区</string>
+    <string name="action_languages">语言</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_lyrics">歌词</string>
+    <string name="action_copy_info">复制信息</string>
+    <string name="error_station_load">无法连接到电台</string>
+    <string name="error_list_update">无法连接到电台浏览器服务器</string>
+    <string name="error_loading_data">加载数据出错</string>
+
+    <string name="share_action">分享电台链接到..</string>
+
+    <string name="nav_item_stations">电台</string>
+    <string name="nav_item_starred">收藏</string>
+    <string name="nav_item_history">历史</string>
+    <string name="nav_item_settings">设置</string>
+    <string name="nav_item_multi_search">多条件搜索</string>
+    <string name="nav_item_alarm">闹钟</string>
+
+    <string name="about_text">本应用使用免费的电台目录\nhttps://www.radio-browser.info\n每个人都可以向其中添加电台。它就像一个在线（流媒体）电台的维基百科。\n\n联系方式：\nsegler_alex@web.de\n\n问题跟踪：\nhttps://github.com/segler-alex/RadioDroid/issues\n\n如果您喜欢这个软件并想提供帮助，请随时给我发邮件。我真的很需要有图形设计经验的人来让应用看起来更美观 :) 也许有人可以绘制图标、图片...但也包括修复bug或实现新功能的程序员（功能不是bug ;)\n同时也非常感谢新的功能建议！\n\n本应用是在GPLv3许可下的免费软件。\nhttps://www.gnu.org/licenses/gpl-3.0.html</string>
+    <string name="about_version">版本：%1$s</string>
+    <string name="about_fork_description">Fork RadioDroid by Daniellos525</string>
+    <string name="about_github">GitHub：https://github.com/daniellos525/</string>
+    <string name="detail_star">添加到收藏</string>
+    <string name="detail_unstar">从收藏中删除</string>
+    <string name="detail_play_in_external_player">@string/action_play_in_external</string>
+    <string name="progress_loading">加载中...</string>
+    
+    <!-- Unknown artist/track/station -->
+    <string name="unknown_artist">未知艺术家</string>
+    <string name="unknown_track">未知曲目</string>
+    <string name="unknown_station">未知电台</string>
+    <string name="unknown">未知</string>
+    
+    <!-- Now playing accessibility -->
+    <string name="now_playing_accessibility">正在播放：%2$s 的歌曲 %1$s</string>
+    <string name="now_playing_artist_unknown">正在播放：%s，艺术家信息未知</string>
+    <string name="now_playing_track_unknown">正在播放 %s 的歌曲，歌曲名信息未知</string>
+    <string name="now_playing_all_unknown">正在播放音乐，艺术家和歌曲信息未知</string>
+    <string name="now_playing_stream">正在播放：%s</string>
+
+    <string name="sleep_timer" formatted="true">睡眠定时器：%1$02d:%2$02d</string>
+    <string name="sleep_timer_title">在选定的分钟后停止播放</string>
+    <string name="sleep_timer_set_title">设置睡眠时间 (分钟)</string>
+    <string name="sleep_timer_minutes_label">分钟</string>
+    <string name="sleep_timer_hint">输入1到99之间的分钟数</string>
+    <string name="sleep_timer_apply">应用</string>
+    <string name="sleep_timer_clear">清除</string>
+    <string name="nav_item_add_sleep">睡眠定时器</string>
+
+    <string name="nav_item_save_playlist">导出收藏为播放列表</string>
+    <string name="nav_item_load_playlist">从播放列表导入收藏</string>
+    <string name="nav_item_save_history_playlist">导出历史为播放列表</string>
+    <string name="confirm_overwrite_file">覆盖文件？</string>
+    <string name="dialog_hint_file_name">输入文件名</string>
+    <string name="error_empty_field">此字段为必填项</string>
+    <string name="error_invalid_file_name">无效的文件名</string>
+    <string name="label_button_cancel">取消</string>
+    <string name="label_button_overwrite">覆盖</string>
+    <string name="notify_load_playlist_nok">无法从 %1$s&#47;%2$s 导入</string>
+    <string name="notify_load_playlist_now">正在从 %1$s&#47;%2$s 导入，请稍候。</string>
+    <string name="notify_load_playlist_ok">已从 %2$s&#47;%3$s 导入 %1$d 个电台</string>
+    <string name="notify_save_playlist_nok">无法导出到 %1$s&#47;%2$s</string>
+    <string name="notify_save_playlist_now">正在导出到 %1$s&#47;%2$s，请稍候。</string>
+    <string name="notify_save_playlist_ok">已成功导出到 %1$s&#47;%2$s</string>
+    <string name="notify_sync_list_deleted_entries">列表中的 %2$d 个本地电台中有 %1$d 个在服务器上被标记为不存在</string>
+
+    <string name="searchpreference_clear_history">清除历史</string>
+    <string name="searchpreference_no_results">无结果</string>
+    <string name="searchpreference_search">搜索…</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_local_database_update">本地数据库更新</string>
+    <string name="settings_update_local_database">更新本地数据库</string>
+    <string name="settings_update_local_database_desc">从网络下载所有电台并存储在本地</string>
+    <string name="settings_check_network_connection">检查网络连接</string>
+    <string name="settings_check_network_connection_desc">测试到电台浏览器服务器的连接</string>
+    <string name="settings_local_database_status">本地数据库状态</string>
+    <string name="settings_local_database_status_default">尚未更新</string>
+    <string name="settings_local_database_status_success">最后更新：%1$s\n电台数量：%2$d</string>
+    <string name="settings_local_database_status_failed">更新失败：%s</string>
+    <string name="settings_theme_selection_title">主题</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_auto">自动</string>
+    <string name="settings_circular_icons">使用圆形图标</string>
+    <string name="settings_compact_style">紧凑模式</string>
+    <string name="settings_compact_style_desc_off">采用大图标并显示电台详细信息</string>
+    <string name="settings_compact_style_desc_on">采用小图标不显示电台详细信息</string>
+    <string name="settings_bottom_navigation">底部导航</string>
+    <string name="settings_toolbar_buttons_category">工具栏按钮</string>
+    <string name="settings_toolbar_show_search">搜索</string>
+    <string name="settings_toolbar_show_sort">排序</string>
+    <string name="settings_toolbar_show_sleep_timer">定时关闭</string>
+    <string name="settings_toolbar_show_random_play">随机播放</string>
+    <string name="settings_toolbar_show_toggle_view">切换视图</string>
+    <string name="settings_toolbar_show_cast">投屏</string>
+
+    <string name="settings_interaction">交互</string>
+    <string name="settings_single_use_tags">显示不常用标签</string>
+    <string name="settings_single_use_tags_desc_off">不常用标签将不显示</string>
+    <string name="settings_single_use_tags_desc_on">不常用标签将显示</string>
+
+    <string name="settings_show_broken">损坏的电台</string>
+    <string name="settings_show_broken_on">在列表中显示损坏的电台</string>
+    <string name="settings_show_broken_off">在列表中不显示损坏的电台</string>
+
+    <string name="settings_startup_behaviour">启动行为</string>
+    <string name="startup_action_title">启动操作</string>
+    <string name="startup_action_title_desc">%s</string>
+    <string name="startup_show_all_stations">显示所有电台</string>
+    <string name="startup_show_favorites">显示收藏</string>
+    <string name="startup_show_history">显示历史</string>
+    <string name="startup_show_last_view">上次视图</string>
+    <string name="startup_show_player">显示播放器</string>
+
+    <string name="settings_load_icons">显示电台图标</string>
+    <string name="settings_load_icons_on">图标将被下载</string>
+    <string name="settings_load_icons_off">图标不会被下载</string>
+
+    <string name="settings_auto_favorite">自动收藏</string>
+    <string name="settings_auto_favorite_on">播放时自动将电台添加到收藏</string>
+    <string name="settings_auto_favorite_off">播放时不自动将电台添加到收藏</string>
+
+    <string name="settings_icon_click_toggles_favorite">点击收藏</string>
+    <string name="settings_icon_click_toggles_favorite_on">点击电台图标以添加或删除收藏电台</string>
+    <string name="settings_icon_click_toggles_favorite_off">点击电台图标以开始播放</string>
+
+    <string name="settings_click_trend_icon_visible">点击趋势图标</string>
+    <string name="settings_click_trend_icon_visible_on">图标将可见</string>
+    <string name="settings_click_trend_icon_visible_off">图标将隐藏</string>
+
+    <string name="settings_alarm">闹钟</string>
+    <string name="settings_alarm_external">启用外部应用</string>
+    <string name="settings_alarm_external_desc_on">使用默认外部应用打开闹钟</string>
+    <string name="settings_alarm_external_desc_off">使用RadioDroid打开闹钟</string>
+    <string name="settings_alarm_audio_player">音频播放器</string>
+    <string name="settings_alarm_sleep_timer">睡眠定时器</string>
+    <string name="settings_alarm_sleep_timer_desc">%1$s分钟后停止播放</string>
+    <string name="settings_alarm_sleep_timer_desc_not_set">点击设置睡眠定时器</string>
+    <string name="settings_play">播放器</string>
+    <string name="settings_auto_play_on_startup">自动播放</string>
+    <string name="settings_auto_play_on_startup_on">启动时播放上一个电台</string>
+    <string name="settings_auto_play_on_startup_off">启动时不播放上一个电台</string>
+    <string name="settings_auto_off_on_startup">自动停止</string>
+    <string name="settings_auto_off_on_startup_on">使用自动停止定时器与自动播放</string>
+    <string name="settings_auto_off_on_startup_off">不使用自动停止定时器与自动播放</string>
+    <string name="settings_auto_off_sleep_timer">自动停止定时器</string>
+    <string name="settings_auto_off_sleep_timer_desc">%1$s分钟后停止播放</string>
+    <string name="settings_play_external">启用外部播放器</string>
+    <string name="settings_play_external_desc_on">使用外部播放器播放电台</string>
+    <string name="settings_play_external_desc_off">使用RadioDroid播放电台</string>
+    <string name="settings_equalizer">均衡器</string>
+    <string name="settings_enable_volume_mapping">音量映射增强</string>
+    <string name="settings_enable_volume_mapping_summary_on">开启：根据系统音量自动优化低/高音量，听感更均匀</string>
+    <string name="settings_enable_volume_mapping_summary_off">关闭：使用原始线性音量控制</string>
+
+    <string name="settings_connectivity">连接</string>
+    <string name="settings_connect_timeout">连接超时</string>
+    <string name="settings_read_timeout">读取超时</string>
+    <string name="settings_resume_timeout">恢复超时</string>
+    <string name="settings_retry_timeout">重试超时</string>
+    <string name="settings_retry_delay">重新连接延迟</string>
+    <string name="settings_proxy">代理</string>
+    <string name="settings_proxy_login">用户名</string>
+    <string name="settings_proxy_password">密码</string>
+    <string name="settings_proxy_action_test">测试</string>
+    <string name="settings_proxy_working">成功连接到 %s</string>
+    <string name="settings_proxy_not_working">无法连接到 %1$s\n%2$s</string>
+    <string name="settings_proxy_invalid">您提供的代理值无效</string>
+    <string name="ignore_proxy_settings_invalid">忽略了无效的代理设置</string>
+    <string name="settings_seconds_format">%d 秒</string>
+    <string name="settings_milliseconds_format">%d 毫秒</string>
+
+    <string name="settings_pause_when_noisy">有线耳机断开时暂停</string>
+    <string name="settings_close_when_noisy">有线耳机断开时关闭应用</string>
+    <string name="settings_close_when_noisy_summary">拔出有线耳机时自动关闭应用（需开启"有线耳机断开时暂停"）</string>
+    <string name="settings_pause_on_bluetooth_disconnect">蓝牙断开时暂停</string>
+    <string name="settings_pause_on_bluetooth_disconnect_summary">蓝牙音频设备断开连接时自动暂停播放</string>
+    <string name="settings_close_on_bluetooth_disconnect">蓝牙断开时关闭应用</string>
+    <string name="settings_close_on_bluetooth_disconnect_summary">蓝牙音频设备断开连接时自动关闭应用</string>
+
+    <string name="settings_auto_resume_do_not_resume">不恢复</string>
+
+    <string name="settings_auto_resume_on_wired_headset_connected">有线耳机连接时恢复</string>
+    <string name="settings_auto_resume_on_wired_headset_connected_on">有线耳机插入时恢复播放</string>
+
+    <string name="settings_auto_resume_on_bluetooth_a2dp_connected">蓝牙连接时恢复</string>
+    <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">蓝牙设备连接时恢复播放</string>
+    <string name="settings_pause_on_wired_headset_zero_volume">有线耳机零音量暂停</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_on">开启：有线耳机音量调至 0 时自动暂停播放</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_off">关闭：音量调至 0 时不自动暂停</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume">蓝牙耳机零音量暂停</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_on">开启：蓝牙耳机音量调至 0 时自动暂停播放</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_off">关闭：音量调至 0 时不自动暂停</string>
+
+    <string name="settings_warn_no_wifi">非Wi-Fi警告</string>
+    <string name="settings_warn_no_wifi_on">在没有Wi-Fi连接时播放时警告</string>
+    <string name="settings_warn_no_wifi_off">在没有Wi-Fi连接时不警告</string>
+
+    <string name="settings_recordings">录音</string>
+    <string name="settings_record_name_formatting">名称格式</string>
+
+    <string name="settings_record_name_formatting_default" translatable="false">${station}_${artist}_${track}_${date}_${time}</string>
+    <string name="settings_record_name_formatting_1" translatable="false">${station}_${artist}_${track}</string>
+    <string name="settings_record_name_formatting_2" translatable="false">${station}_${date}_${time}</string>
+    <string name="settings_record_name_formatting_3" translatable="false">${index}_${station}_${date}</string>
+
+    <string name="settings_record_name_formatting_default_display">电台_艺术家_曲目_日期_时间</string>
+    <string name="settings_record_name_formatting_1_display">电台_艺术家_曲目</string>
+    <string name="settings_record_name_formatting_2_display">电台_日期_时间</string>
+    <string name="settings_record_name_formatting_3_display">序号_电台_日期</string>
+
+    <string name="notify_pre_play">正在连接</string>
+    <string name="notify_play">正在播放</string>
+    <string name="notify_paused">已暂停</string>
+    <string name="notify_metered_connection">计费连接</string>
+
+    <string name="notify_starred">电台已添加到收藏</string>
+    <string name="notify_autostarred">电台已自动添加到收藏</string>
+    <string name="notify_unstarred">电台已从收藏中删除</string>
+    <string name="notify_deleted_favorites">收藏已删除</string>
+    <string name="notify_deleted_history">历史已删除</string>
+
+    <string name="notify_open_link_failure">没有找到打开链接的应用</string>
+
+    <string name="notify_station_removed_from_list">已删除 1 个</string>
+    <string name="action_station_removed_from_list_undo">撤销</string>
+
+    <string name="alert_install_lyrics_app">您的设备上未安装QuickLyric。您想从Google Play商店获取它吗？</string>
+
+    <string name="alert_delete_history">您真的要删除历史吗？</string>
+    <string name="alert_delete_favorites">您真的要删除所有收藏吗？</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+
+    <string name="alert_select_mpd_server">请选择一个服务器</string>
+    <string name="alert_select_mpd_server_name">服务器名称</string>
+    <string name="alert_select_mpd_server_password">服务器密码</string>
+    <string name="hostname">主机名</string>
+    <string name="port">端口</string>
+
+    <string name="alert_select_mpd_server_add">添加</string>
+    <string name="alert_select_mpd_server_save">保存</string>
+    <string name="alert_select_mpd_server_remove">删除</string>
+    <string name="alert_add_or_edit_mpd_server">输入服务器详细信息</string>
+    <string name="alert_alarm_working">闹钟时间到</string>
+    <string name="alert_alarm_not_working">闹钟信息不足</string>
+    <string name="alert_select_external_alarm_app">选择音频播放器</string>
+    <string name="no_audio_apps_found">未在此设备上找到音频播放器应用</string>
+    <string name="settings_alarm_audio_player_not_selected">未选择</string>
+
+    <string name="alert_press_back_to_exit">再按一次退出</string>
+
+    <string name="error_stream_url">流地址问题</string>
+    <string name="error_caching_stream">流缓存问题</string>
+    <string name="error_play_stream">无法播放流</string>
+    <string name="error_stream_reconnect_timeout">无法重新连接到流：超时</string>
+    <string name="warning_no_network_trying_resume">没有网络连接。尝试在连接恢复时恢复。</string>
+    <string name="giving_up_resume">放弃尝试恢复播放</string>
+
+    <string name="error_record_needs_write">录音需要写入权限</string>
+    <string name="error_grant_audiofocus">系统未授予音频焦点请求</string>
+
+    <string name="error_no_equalizer_found">未找到均衡器应用</string>
+    <string name="equalizer_enabled">启用均衡器</string>
+    <string name="equalizer_bass_boost">低音增强</string>
+    <string name="equalizer_bass_boost_strength">强度</string>
+    <string name="equalizer_preset">预设</string>
+    <string name="equalizer_custom">自定义</string>
+    <string name="equalizer_preset_voice">人声</string>
+    <string name="equalizer_preset_music">音乐</string>
+    <string name="eq_preset_normal">正常</string>
+    <string name="eq_preset_classical">古典</string>
+    <string name="eq_preset_dance">舞曲</string>
+    <string name="eq_preset_flat">平坦</string>
+    <string name="eq_preset_folk">民谣</string>
+    <string name="eq_preset_heavy_metal">重金属</string>
+    <string name="eq_preset_hip_hop">嘻哈</string>
+    <string name="eq_preset_jazz">爵士</string>
+    <string name="eq_preset_pop">流行</string>
+    <string name="eq_preset_rock">摇滚</string>
+    <string name="eq_preset_unknown">预设 %d</string>
+    <string name="eq_preset_latin">拉丁</string>
+    <string name="eq_preset_blues">蓝调</string>
+    <string name="eq_preset_electronic">电子</string>
+    <string name="eq_preset_rnb">节奏蓝调</string>
+    <string name="eq_preset_country">乡村</string>
+    <string name="equalizer_bands">频段</string>
+    <string name="equalizer_not_playing">请先播放电台才能使用均衡器</string>
+    <string name="equalizer_settings_saved_hint">设置将在播放电台时生效</string>
+    <string name="equalizer_init_failed">均衡器初始化失败，您的设备可能不支持此功能</string>
+    <string name="equalizer_open_external">打开系统均衡器</string>
+    <string name="equalizer_open_external_summary">打开设备自带的音频效果面板（如可用）</string>
+    <string name="equalizer_use_builtin">使用内置均衡器</string>
+    <string name="equalizer_no_external">未找到系统均衡器，使用内置均衡器</string>
+    <string name="sort_by_name">按名称排序</string>
+    <string name="sort_by_click_count">按热度排序</string>
+    <string name="sort_by_votes">按投票排序</string>
+    <string name="sort_by_recent">按最近排序</string>
+    <string name="action_sort">排序</string>
+    <string name="sort_ascending">升序 ↑</string>
+    <string name="sort_descending">降序 ↓</string>
+
+    <string name="player_info_status">状态：&#160;</string>
+    <string name="player_info_status_stopped">已停止</string>
+    <string name="player_info_status_playing">正在播放</string>
+    <string name="player_info_status_recording">正在录音</string>
+    <string name="player_info_status_playing_and_recording">正在播放和录音</string>
+    <string name="player_info_transferred">已传输数据：%1$s</string>
+    <string name="player_info_recording_to">正在录音到：\n%1$s</string>
+    <string name="player_info_recorded_to">上次录音：\n%1$s</string>
+
+    <string name="tab_player_art">专辑封面</string>
+    <string name="tab_player_info">信息</string>
+    <string name="tab_player_history">曲目历史</string>
+    <string name="tab_player_recordings">录音</string>
+
+    <string name="station_detail_bitrate">%1$1d kbps</string>
+    <string name="station_detail_broken">损坏</string>
+    <string name="station_detail_deleted_on_server">已删除</string>
+
+    <string name="image_button_disable">禁用</string>
+    <string name="image_button_record">录音</string>
+    <string name="image_button_record_request_permission">请求录音权限</string>
+    <string name="image_button_recordings">录音</string>
+    <string name="image_button_delete">删除</string>
+    <string name="image_button_more">更多</string>
+    <string name="image_button_less">更少</string>
+    <string name="image_button_repeat">重复</string>
+    <string name="image_button_dont_repeat">不重复</string>
+    <string name="icon_click_trend_decreasing">人气下降</string>
+    <string name="icon_click_trend_increasing">人气上升</string>
+    <string name="icon_click_trend_stable">人气稳定</string>
+
+    <string name="media_route_menu_title">GoogleCast</string>
+    <string name="app_id">5A97BAE4</string>
+    <string name="app_name">RadioDroid</string>
+
+    <string name="settings_mpd">音乐播放器守护进程</string>
+    <string name="settings_mpd_port">MPD端口</string>
+    <string name="settings_view_mpd_servers">您的服务器</string>
+    <string name="action_mpd_nok">MPD未连接</string>
+    <string name="action_mpd_ok">MPD已连接</string>
+    <string name="action_mpd_connected">已连接到服务器：%1$s</string>
+
+    <string name="mpd_no_connection">无连接</string>
+    <string name="action_enable_mpd">启用MPD</string>
+    <string name="action_disable_mpd">禁用MPD</string>
+    <string name="action_add_mpd_server">添加MPD服务器</string>
+
+    <string name="action_play_in_external">在外部播放器中播放</string>
+    <string name="action_choose_external_player">选择外部播放器</string>
+
+    <string name="settings_lastfm_api_key">Last.fm API密钥</string>
+    <string name="settings_lastfm_api_key_desc">输入API密钥以在全屏播放器中启用专辑封面</string>
+    <string name="settings_disable_battery_optimization">电池优化</string>
+    <string name="settings_ignore_battery_optimization_summary_on">电池优化被忽略，RadioDroid应该总是能够在焦点丢失后重新获得焦点。</string>
+    <string name="settings_ignore_battery_optimization_summary_off">电池优化已激活，如果RadioDroid在后台，将无法在焦点丢失后重新获得焦点。</string>
+    <string name="key_ignore_battery_optimization">ignore_battery_optimization</string>
+    <string name="settings_other">其他</string>
+    <string name="settings_statistics">统计</string>
+    <string name="settings_about">关于RadioDroid</string>
+
+    <string name="description_btn_skip_to_next">跳到下一首</string>
+    <string name="description_btn_skip_to_previous">跳到上一首</string>
+
+    <string name="description_btn_setup_alarm">设置闹钟</string>
+
+    <string-array name="weekdays">
+        <item>日</item>
+        <item>一</item>
+        <item>二</item>
+        <item>三</item>
+        <item>四</item>
+        <item>五</item>
+        <item>六</item>
+    </string-array>
+
+    <string name="notify_stream_url_copied">流地址已成功复制</string>
+    <string name="notify_track_info_copied">曲目信息已成功复制</string>
+
+    <string-array name="actions_station_link">
+        <item>访问网站</item>
+        <item>复制流地址</item>
+    </string-array>
+
+    <string name="alert_metered_connection_title">检测到计费连接</string>
+    <string name="alert_metered_connection_message">计费连接可能会产生额外费用，点击“确定”继续。</string>
+    <string name="nav_item_statistics">统计</string>
+    <string name="nav_item_about">关于</string>
+    <string name="refresh">刷新</string>
+
+    <string name="alarm_backup">备用闹钟</string>
+    <string name="alarm_fallback_info">系统闹钟已采用，因为所选电台加载失败</string>
+    <string name="alarm_back_desc">当电台加载失败时采用备用系统闹钟</string>
+
+    <string name="context_menu_share">@string/detail_share</string>
+    <string name="context_menu_visit_homepage">@string/action_station_visit_website</string>
+    <string name="context_menu_play_in_radiodroid">@string/detail_play_in_radiodroid</string>
+    <string name="context_menu_play_in_external_player">@string/action_play_in_external</string>
+    <string name="context_menu_add_alarm">@string/action_alarm</string>
+    <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
+    <string name="context_menu_delete">@string/action_delete</string>
+    
+    <string name="empty_database_message">本地数据库为空，请先在设置中更新本地数据库</string>
+    <string name="empty_database_title">本地数据库为空</string>
+    <string name="empty_database_button">更新本地数据库</string>
+    <string name="empty_database_icon_desc">空数据库图标</string>
+    <string name="no_results_message">未找到%s类别，数据库更新可能不完整，请尝试在设置中更新本地数据库</string>
+    
+    <string name="settings_language">界面语言</string>
+    <string name="settings_language_desc">选择应用界面的语言</string>
+    <string name="language_system">系统默认</string>
+    <string name="language_english">English</string>
+    <string name="language_chinese">中文</string>
+    <string name="language_spanish">Español</string>
+    
+    <string name="multi_search_title">多条件搜索</string>
+    <string name="multi_search_country">国家</string>
+    <string name="multi_search_language">语言</string>
+    <string name="multi_search_tag">标签</string>
+    <string name="multi_search_keyword">关键词</string>
+    <string name="multi_search_hint">输入关键词搜索</string>
+    <string name="multi_search_all">全部</string>
+    <string name="multi_search_reset">重置筛选</string>
+    <string name="multi_search_no_results">未找到符合条件的电台</string>
+    <string name="multi_search_expand_filters">展开筛选条件</string>
+    <string name="multi_search_collapse_filters">收起筛选条件</string>
+    
+    <string name="network_check_title">网络连接检查</string>
+    <string name="network_check_saved_results">已有保存的测试结果（%1$s）。\n\n您想要查看保存的结果还是进行新的测试？</string>
+    <string name="network_check_view_saved">查看保存的结果</string>
+    <string name="network_check_new_test">进行新的测试</string>
+    <string name="network_check_cancel">取消</string>
+    <string name="network_check_testing">正在检查网络连接速度...</string>
+    <string name="network_check_failed">网络检查失败</string>
+    <string name="network_check_error">无法连接到电台浏览器服务器：%1$s</string>
+    <string name="network_check_results_title">网络连接速度测试结果</string>
+    <string name="network_check_time">测试时间：%1$s</string>
+    <string name="network_check_server_1">服务器 1：fi1.api.radio-browser.info</string>
+    <string name="network_check_server_2">服务器 2：de2.api.radio-browser.info</string>
+    <string name="network_check_http">HTTP：%1$s</string>
+    <string name="network_check_https">HTTPS：%1$s</string>
+    <string name="network_check_connection_failed">连接失败</string>
+    <string name="network_check_fastest">最快连接：</string>
+    <string name="network_check_no_connection">无连接</string>
+    <string name="network_check_no_available">无可用连接</string>
+    <string name="network_check_ok">确定</string>
+    
+    <string name="export_database_title">导出主数据库</string>
+    <string name="export_database_message">是否将主数据库导出到外部存储？导出的文件将保存在Download文件夹中。</string>
+    <string name="export_database_button">导出</string>
+    <string name="import_database_title">导入主数据库</string>
+    <string name="import_database_message">是否从外部存储导入主数据库？\n\n注意：导入完成后应用将自动重启以加载新数据库。\n\n这将覆盖当前的主数据库，请确保已备份重要数据。</string>
+    <string name="import_database_button">选择文件</string>
+    <string name="export_database_summary">将主数据库导出到外部存储，备份电台数据</string>
+    <string name="import_database_summary">从外部存储导入主数据库，快速恢复电台数据</string>
+    <string name="export_success_title">导出成功</string>
+    <string name="export_success_message">主数据库已成功导出到：\n%s</string>
+    <string name="export_failed_title">导出失败</string>
+    <string name="export_failed_message">导出主数据库时出错：%s</string>
+    <string name="progress_exporting_database">正在导出主数据库，请稍候...</string>
+    <string name="database_not_updated">数据库尚未更新</string>
+    <string name="last_update">上次更新：%1$s，电台数量：%2$d</string>
+    <string name="get_status_failed">获取状态失败：%1$s</string>
+    <string name="save_file_failed">保存文件失败：%1$s</string>
+    <string name="import_failed_invalid_format">请选择M3U格式的播放列表文件</string>
+    <string name="import_failed_parse">导入失败：无法解析文件</string>
+    <string name="progress_importing_database">正在导入主数据库，请稍候...</string>
+    <string name="import_success_title">导入成功</string>
+    <string name="import_success_message">主数据库导入成功，共包含 %d 个电台。应用将自动重启以加载新数据库。</string>
+    <string name="import_failed_title">导入失败</string>
+    <string name="import_failed_message">导入主数据库时出错：%s</string>
+    <string name="import_failed_empty">导入的数据库文件为空或复制失败</string>
+    <string name="import_failed_invalid">请选择有效的数据库文件</string>
+    <string name="error_cannot_delete_old_db">无法删除旧数据库文件</string>
+    <string name="error_target_file_not_exist">目标文件不存在，复制失败</string>
+    <string name="error_database_corrupted">导入的数据库无法正常访问，可能文件已损坏</string>
+    <string name="database_status_updated">数据库状态已更新：%1$s</string>
+    <string name="database_status_update_failed">数据库状态更新失败：%1$s</string>
+    <string name="database_status_from_fields">数据库状态已从数据库字段更新：%1$s</string>
+    
+    <string name="progress_checking_network">正在检查网络连接</string>
+    <string name="progress_getting_station_count">正在获取电台总数</string>
+    <string name="progress_found_stations">查询到网络数据库现存 %d 个电台</string>
+    <string name="progress_starting_temp_db_update">开始更新临时数据库</string>
+    <string name="progress_resuming_download">恢复下载进度</string>
+    <string name="progress_downloading_stations">正在下载电台数据</string>
+    <string name="progress_processing_data">正在处理下载的数据...</string>
+    <string name="progress_reading_temp_db">正在读取临时数据库...</string>
+    <string name="progress_validating_data">正在验证数据完整性...</string>
+    <string name="progress_writing_main_db">正在写入主数据库...</string>
+    <string name="progress_switching_db">正在切换到新数据库...</string>
+    <string name="update_completed">更新完成，共同步 %d 个电台，已切换到新数据</string>
+    <string name="update_confirm_replace_message">新数据 (%1$d 个) 比现有数据 (%2$d 个) 少，是否替换？</string>
+    <string name="update_completed_keep_existing">更新完成，但用户选择继续使用现有数据</string>
+    <string name="update_failed">更新失败</string>
+    <string name="update_failed_toast">数据库更新失败，请检查网络连接后重试。</string>
+    <string name="update_failed_message">更新失败：%s</string>
+    <string name="update_failed_db_migration">更新失败：数据库版本不兼容，下次更新时将重建本地数据库。</string>
+    <string name="update_failed_network">更新失败：网络连接错误，请检查网络后重试。</string>
+    <string name="update_failed_storage">更新失败：存储空间不足，请释放空间后重试。</string>
+    <string name="language_russian">Русский</string>
+    <string name="language_french">Français</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_brazilian_portuguese">Português (Brasil)</string>
+    
+    <!-- Database update progress dialog -->
+    <string name="update_dialog_title">更新电台数据库</string>
+    <string name="progress_downloading_data">正在下载电台数据</string>
+    <string name="update_cancelled">更新已取消</string>
+    <string name="update_network_unavailable_warning">无法连接到电台浏览器服务器，请检查网络连接后重试。</string>
+    <string name="update_network_unstable_title">网络不稳定</string>
+    <string name="update_network_unstable_warning">网络连接较慢（最快响应：%1$d毫秒），更新可能反复失败。建议更换更稳定的网络或稍后再试。</string>
+    <string name="update_network_continue_anyway">仍然继续</string>
+    <string name="update_network_cancel">取消</string>
+    <string name="update_network_error_warning">网络检测失败：%1$s\n\n更新可能失败，是否继续？</string>
+    <string name="update_system_paused">更新被系统暂停，等待恢复...</string>
+    <string name="update_interrupted_message">数据库更新已中断，请检查网络连接后重试。</string>
+    <string name="progress_stalled">更新进度停滞，尝试恢复...</string>
+    <string name="progress_system_paused_suffix">（可能被系统暂停）</string>
+    <string name="update_preparing">准备中...</string>
+    <string name="progress_preparing_update">正在准备更新...</string>
+    <string name="progress_resuming_update">正在恢复更新...</string>
+    <string name="progress_updating_database">正在更新数据库</string>
+    <string name="progress_completing_update">正在完成更新</string>
+    <string name="progress_system_paused">（可能被系统暂停）</string>
+    <string name="update_notification_channel_name">数据库更新</string>
+    <string name="update_notification_channel_description">显示数据库更新进度</string>
+    <string name="update_confirm_cancel_title">取消更新</string>
+    <string name="update_confirm_cancel_message">确定要取消数据库更新吗？</string>
+    <string name="update_confirm_cancel_positive">确认</string>
+    
+    <!-- Database update progress messages -->
+    <string name="progress_checking_network_speed">正在检查网络连接速度</string>
+    <string name="warning_low_battery">电量较低 (%1$d%%)，请连接充电器后再更新数据库</string>
+    <string name="error_low_battery">电量过低 (%1$d%%)，请连接充电器后再更新数据库</string>
+    <string name="progress_cannot_check_battery">无法检查电池电量，继续更新</string>
+    <string name="error_insufficient_storage">内部存储空间不足，至少需要50MB</string>
+    <string name="warning_low_external_storage">外部存储空间较少，建议释放一些空间以确保更新顺利完成</string>
+    <string name="progress_cannot_check_storage">无法检查存储空间，继续更新</string>
+    
+    <string name="notification_channel_name">数据库更新</string>
+    <string name="notification_channel_description">显示数据库更新进度</string>
+    <string name="notification_title">电台数据库更新</string>
+    <string name="notification_text">正在后台更新电台数据库，您可以继续使用其他功能</string>
+    
+    <string name="error_save_file_failed">保存文件失败：%1$s</string>
+    <string name="error_invalid_file_format">请选择M3U格式的播放列表文件</string>
+    <string name="error_import_failed_parse">导入失败：无法解析文件</string>
+    <string name="error_import_failed">导入失败：%1$s</string>
+    <string name="success_imported_stations">从 %2$s 导入了 %1$d 个电台</string>
+    <string name="action_random_play">随机播放</string>
+    
+    <!-- Error messages -->
+    <string name="error_network_unavailable">网络连接不可用，请检查网络设置</string>
+    <string name="error_server_stats_failed">获取服务器统计信息失败</string>
+    <string name="error_stats_parse_failed">解析统计信息失败</string>
+    <string name="error_no_stations_found">没有获取到任何电台数据</string>
+    <string name="error_sync_failed">同步出错</string>
+    <string name="error_network_check_failed">检查网络连接出错</string>
+    <string name="error_no_servers_available">没有找到可用的服务器</string>
+    
+    <!-- Network check UI labels -->
+    <string name="network_check_server_label">服务器 %1$d</string>
+    <string name="network_check_fastest_label">最快连接</string>
+    
+    <string name="error_checking_database">检查本地数据库时出错：%1$s</string>
+    <string name="error_no_valid_stations_in_db">本地数据库中没有找到任何有效的电台数据，请尝试更新本地数据库</string>
+    <string name="error_no_stations_in_db">本地数据库中没有找到任何电台，请尝试更新本地数据库</string>
+    <string name="error_no_valid_stations_data">本地数据库中没有有效的电台数据</string>
+    <string name="error_no_stations_data">本地数据库中没有电台数据</string>
+    <string name="error_repository_not_initialized">数据仓库未初始化，请重启应用</string>
+    <string name="no_recently_updated_stations">没有找到最近更新的电台</string>
+    <string name="db_update_incomplete_hint">可能数据库更新不完整，请尝试在设置中更新本地数据库</string>
+    <string name="error_context_not_available">应用上下文不可用，请重启应用</string>
+    <string name="error_activity_not_available">Activity不可用，请重启应用</string>
+    <string name="error_no_valid_stations_found">没有找到有效的电台</string>
+    <string name="error_no_matching_stations">没有找到匹配的电台</string>
+    <string name="loading_all_stations_fallback">系统语言(%1$s)没有找到电台，正在尝试加载所有电台…</string>
+    <string name="loading_all_stations_country_fallback">国家(%1$s)没有找到电台，正在尝试加载所有电台…</string>
+    <string name="error_adapter_not_initialized">适配器未初始化，请重启应用</string>
+    <string name="error_displaying_data">显示数据时出错，请重试</string>
+    <string name="error_search_keyword_required">请输入搜索关键词</string>
+    <string name="error_during_search">搜索时发生错误：%1$s</string>
+    <string name="error_processing_search_results">处理搜索结果时发生错误：%1$s</string>
+    <string name="error_no_valid_top_click_data">没有找到有效的点击排行数据</string>
+    <string name="error_no_top_click_data">没有找到点击排行数据</string>
+    <string name="error_no_valid_top_vote_data">没有找到有效的投票排行数据</string>
+    <string name="error_no_top_vote_data">没有找到投票排行数据</string>
+    <string name="content_desc_pause_station">暂停播放%1$s电台</string>
+    <string name="content_desc_pause">暂停播放</string>
+    <string name="content_desc_play_station">播放%1$s电台</string>
+    <string name="content_desc_play">播放电台</string>
+    <string name="content_desc_station_format">%1$s电台</string>
+    <string name="content_desc_no_station_selected">未选择电台</string>
+    <string name="content_desc_listening_station">正在收听%1$s电台</string>
+    <string name="db_status_summary">上次更新：%1$s，电台数量：%2$d</string>
+    <string name="db_status_never_updated">数据库尚未更新</string>
+    <string name="db_status_error">获取状态失败：%1$s</string>
+    <string name="export_type_file">文件</string>
+    <string name="recording_delete_title">刪除錄音</string>
+    <string name="recording_delete_confirm">確定要刪除\"%s\"嗎？</string>
+    <string name="recording_deleted">錄音已刪除</string>
+    <string name="recording_delete_failed">刪除錄音失敗</string>
+    <string name="recording_file_not_found">錄音檔案未找到</string>
+    <string name="recording_play_error">無法播放錄音</string>
+    <string name="recording_details">詳情</string>
+    <string name="recording_detail_name">檔案名稱：</string>
+    <string name="recording_detail_path">儲存路徑：</string>
+    <string name="recording_detail_size">檔案大小：</string>
+    <string name="recording_detail_duration">時長（估算）：</string>
+    <string name="recording_detail_modified">修改時間：</string>
+
+    <!-- Buffer strategy -->
+    <string name="detail_buffer_settings">缓存策略</string>
+    <string name="buffer_strategy_title">缓存策略</string>
+    <string name="buffer_strategy_light">轻量缓存</string>
+    <string name="buffer_strategy_light_desc">缓冲2.5秒后播放，适合网络稳定，默认选项</string>
+    <string name="buffer_strategy_enhanced">增强缓存</string>
+    <string name="buffer_strategy_enhanced_desc">缓冲10秒后播放，适合网络偶尔不稳定</string>
+    <string name="buffer_strategy_extreme">极限缓存</string>
+    <string name="buffer_strategy_extreme_desc">缓冲30秒后播放，适合中度不稳定网络，仍播放中断建议使用代理</string>
+    <string name="buffer_strategy_apply_to_all">应用于所有电台</string>
+
+    <!-- Player full screen labels -->
+    <string name="player_total_play_time">总时长: %1$s</string>
+    <string name="player_current_play_time">当前时长: %1$s</string>
+    <string name="player_network_usage">流量: %1$s</string>
+    <string name="player_buffer_time">缓冲时长: %1$s</string>
+
+</resources>

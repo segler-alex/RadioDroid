@@ -1,8 +1,8 @@
 package net.programmierecke.radiodroid2;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -10,6 +10,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -18,6 +20,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.google.android.material.snackbar.Snackbar;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import net.programmierecke.radiodroid2.station.ItemAdapterStation;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
@@ -28,23 +32,25 @@ import net.programmierecke.radiodroid2.station.StationsFilter;
 import java.util.ArrayList;
 import java.util.List;
 
-import okhttp3.OkHttpClient;
-
 public class FragmentHistory extends Fragment implements IAdapterRefreshable {
     private static final String TAG = "FragmentHistory";
 
     private RecyclerView rvStations;
     private SwipeRefreshLayout swipeRefreshLayout;
-    private AsyncTask task = null;
+    private FloatingActionButton fabScrollToTop;
 
     private HistoryManager historyManager;
 
     void onStationClick(DataRadioStation theStation) {
-        RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
-        Utils.showPlaySelection(radioDroidApp, theStation, getActivity().getSupportFragmentManager());
+        if (getActivity() != null) {
+            RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
+            Utils.showPlaySelection(radioDroidApp, theStation, getActivity().getSupportFragmentManager());
 
-        RefreshListGui();
-        rvStations.smoothScrollToPosition(0);
+            RefreshListGui();
+            rvStations.smoothScrollToPosition(0);
+        } else {
+            Log.e(TAG, "Activity is null in onStationClick");
+        }
     }
 
     @Override
@@ -62,43 +68,19 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
+        // 使用安全的方式获取Application
+        RadioDroidApp radioDroidApp = null;
+        if (getActivity() != null) {
+            radioDroidApp = (RadioDroidApp) getActivity().getApplication();
+        }
+        
+        if (radioDroidApp == null) {
+            Log.e(TAG, "Cannot get RadioDroidApp, Activity is null");
+            // 返回一个空视图以防止崩溃
+            return new View(getContext());
+        }
+        
         historyManager = radioDroidApp.getHistoryManager();
-
-        ItemAdapterStation adapter = new ItemAdapterStation(getActivity(), R.layout.list_item_station, StationsFilter.FilterType.LOCAL);
-        adapter.setStationActionsListener(new ItemAdapterStation.StationActionsListener() {
-            @Override
-            public void onStationClick(DataRadioStation station, int pos) {
-                FragmentHistory.this.onStationClick(station);
-            }
-
-            @Override
-            public void onStationSwiped(final DataRadioStation station) {
-                final int removedIdx = historyManager.remove(station.StationUuid);
-
-                RefreshListGui();
-
-                Snackbar snackbar = Snackbar
-                        .make(rvStations, R.string.notify_station_removed_from_list, 6000);
-                snackbar.setAnchorView(getView().getRootView().findViewById(R.id.bottom_sheet));
-                snackbar.setAction(R.string.action_station_removed_from_list_undo, new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        historyManager.restore(station, removedIdx);
-                        RefreshListGui();
-                    }
-                });
-                snackbar.show();
-            }
-
-            @Override
-            public void onStationMoved(int from, int to) {
-            }
-
-            @Override
-            public void onStationMoveFinished() {
-            }
-        });
 
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_stations, container, false);
@@ -107,13 +89,14 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
         llm.setOrientation(LinearLayoutManager.VERTICAL);
 
         rvStations = (RecyclerView) view.findViewById(R.id.recyclerViewStations);
-        rvStations.setAdapter(adapter);
+        fabScrollToTop = view.findViewById(R.id.fabScrollToTop);
+        
+        // Adapter将在onActivityCreated中初始化，确保Activity可用
+        rvStations.setAdapter(null);
         rvStations.setLayoutManager(llm);
         DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(rvStations.getContext(),
                 llm.getOrientation());
         rvStations.addItemDecoration(dividerItemDecoration);
-
-        adapter.enableItemRemoval(rvStations);
 
         swipeRefreshLayout = (SwipeRefreshLayout) view.findViewById(R.id.swiperefresh);
         if (swipeRefreshLayout != null) {
@@ -130,81 +113,86 @@ public class FragmentHistory extends Fragment implements IAdapterRefreshable {
             );
         }
 
-        RefreshListGui();
+        // RefreshListGui将在onActivityCreated中调用
+        // RefreshListGui();
 
         return view;
     }
 
-    void RefreshDownloadList(){
-        RadioDroidApp radioDroidApp = (RadioDroidApp) getActivity().getApplication();
-        final OkHttpClient httpClient = radioDroidApp.getHttpClient();
-        ArrayList<String> listUUids = new ArrayList<String>();
-        for (DataRadioStation station : historyManager.listStations){
-            listUUids.add(station.StationUuid);
-        }
-        Log.d(TAG, "Search for items: "+listUUids.size());
-
-        task = new AsyncTask<Void, Void, List<DataRadioStation>>() {
-            @Override
-            protected List<DataRadioStation> doInBackground(Void... params) {
-                return Utils.getStationsByUuid(httpClient, getActivity(), listUUids);
-            }
-
-            @Override
-            protected void onPostExecute(List<DataRadioStation> result) {
-                DownloadFinished();
-                if(getContext() != null)
-                    LocalBroadcastManager.getInstance(getContext()).sendBroadcast(new Intent(ActivityMain.ACTION_HIDE_LOADING));
-                if (BuildConfig.DEBUG) {
-                    Log.d(TAG, "Download relativeUrl finished");
+    @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+        
+        // 在这里初始化Adapter，确保Activity可用
+        if (getActivity() != null) {
+            ItemAdapterStation adapter = new ItemAdapterStation(getActivity(), R.layout.list_item_station);
+            adapter.setStationActionsListener(new ItemAdapterStation.StationActionsListener() {
+                @Override
+                public void onStationClick(DataRadioStation station, int pos) {
+                    FragmentHistory.this.onStationClick(station);
                 }
-                if (result != null) {
-                    if (BuildConfig.DEBUG) {
-                        Log.d(TAG, "Download relativeUrl OK");
-                    }
-                    Log.d(TAG, "Found items: "+result.size());
-                    SyncList(result);
+
+                @Override
+                public void onStationSwiped(final DataRadioStation station) {
+                    final int removedIdx = historyManager.remove(station.StationUuid);
+
                     RefreshListGui();
-                } else {
-                    try {
-                        Toast toast = Toast.makeText(getContext(), getResources().getText(R.string.error_list_update), Toast.LENGTH_SHORT);
-                        toast.show();
-                    }
-                    catch(Exception e){
-                        Log.e("ERR",e.toString());
+
+                    if (getView() != null) {
+                        Snackbar snackbar = Snackbar
+                                .make(rvStations, R.string.notify_station_removed_from_list, 6000);
+                        snackbar.setAnchorView(getView().getRootView().findViewById(R.id.bottom_sheet));
+                        snackbar.setAction(R.string.action_station_removed_from_list_undo, new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                historyManager.restore(station, removedIdx);
+                                RefreshListGui();
+                            }
+                        });
+                        snackbar.show();
                     }
                 }
-                super.onPostExecute(result);
-            }
-        }.execute();
-    }
 
-    private void SyncList(List<DataRadioStation> list_new) {
-        ArrayList<String> to_remove = new ArrayList<String>();
-        for (DataRadioStation station_current: historyManager.listStations){
-            boolean found = false;
-            for (DataRadioStation station_new: list_new){
-                if (station_new.StationUuid.equals(station_current.StationUuid)){
-                    found = true;
+                @Override
+                public void onStationMoved(int from, int to) {
                 }
-            }
-            if (!found){
-                Log.d(TAG,"Remove station: " + station_current.StationUuid + " - " + station_current.Name);
-                to_remove.add(station_current.StationUuid);
-                station_current.DeletedOnServer = true;
-            }
-        }
-        Log.d(TAG,"replace items");
-        historyManager.replaceList(list_new);
-        Log.d(TAG,"fin save");
 
-        if (to_remove.size() > 0) {
-            Toast toast = Toast.makeText(getContext(), getResources().getString(R.string.notify_sync_list_deleted_entries, to_remove.size(), historyManager.size()), Toast.LENGTH_LONG);
-            toast.show();
+                @Override
+                public void onStationMoveFinished() {
+                }
+            });
+            
+            rvStations.setAdapter(adapter);
+            adapter.enableItemRemoval(rvStations);
+
+            rvStations.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                    if (fabScrollToTop != null) {
+                        fabScrollToTop.setVisibility(recyclerView.canScrollVertically(-1) ? View.VISIBLE : View.GONE);
+                    }
+                }
+            });
+
+            if (fabScrollToTop != null) {
+                fabScrollToTop.setOnClickListener(v -> {
+                    if (rvStations != null) {
+                        rvStations.smoothScrollToPosition(0);
+                    }
+                });
+            }
+            
+            // 刷新列表
+            RefreshListGui();
+        } else {
+            Log.e(TAG, "Activity is null in onActivityCreated, cannot initialize adapter");
         }
     }
 
-    protected void DownloadFinished() {
+    void RefreshDownloadList(){
+        // 历史记录不需要从网络更新，只使用本地数据
+        // 直接刷新UI显示
+        RefreshListGui();
         if (swipeRefreshLayout != null) {
             swipeRefreshLayout.setRefreshing(false);
         }

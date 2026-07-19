@@ -7,7 +7,8 @@ public class RunningRecordingInfo {
     private String title;
     private String fileName;
     private FileOutputStream outputStream;
-    private long bytesWritten;
+    private volatile long bytesWritten;
+    private long startTimeMillis;
 
     public Recordable getRecordable() {
         return recordable;
@@ -47,5 +48,13 @@ public class RunningRecordingInfo {
 
     protected void setBytesWritten(long bytesWritten) {
         this.bytesWritten = bytesWritten;
+    }
+
+    public long getStartTimeMillis() {
+        return startTimeMillis;
+    }
+
+    protected void setStartTimeMillis(long startTimeMillis) {
+        this.startTimeMillis = startTimeMillis;
     }
 }

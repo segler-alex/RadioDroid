@@ -16,6 +16,14 @@
         android:minLines="1"
         android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
 
+    <TextView
+        android:id="@+id/textViewCoverSource"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textAppearance="@style/TextAppearance.AppCompat.Caption"
+        android:visibility="gone" />
+
     <net.programmierecke.radiodroid2.views.TagsView
         android:id="@+id/viewTags"
         android:layout_width="match_parent"

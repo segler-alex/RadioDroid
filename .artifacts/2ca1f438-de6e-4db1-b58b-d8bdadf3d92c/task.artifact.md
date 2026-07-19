@@ -1,0 +1,4 @@
+- [x] UI Fixes: Update `DatabaseUpdateProgressDialog.java` to use AppCompat components.
+- [x] Database Optimization: Update `RadioStationRepository.java` to batch insert during download.
+- [x] Manifest Fixes: Verified and ensured correct foreground service type for Android 14+.
+- [x] Verification: Build and run the app to verify the fixes.

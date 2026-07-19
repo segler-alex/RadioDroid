@@ -1,50 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="windowBackground">#ffffff</color>
-    <color name="windowBackgroundDark">#2c2c2e</color>
-    <color name="colorPrimary">#125688</color>
-    <color name="colorPrimaryDark">#232325</color>
-    <color name="textColorPrimary">#FFFFFF</color>
+    <!-- Material 3 Light Palette (Clean Blue + Orange Accent) -->
+    <color name="m3_primary">#0061A4</color>
+    <color name="m3_onPrimary">#FFFFFF</color>
+    <color name="m3_primaryContainer">#D1E4FF</color>
+    <color name="m3_onPrimaryContainer">#001D36</color>
+
+    <color name="m3_secondary">#FF9800</color> <!-- User Orange -->
+    <color name="m3_onSecondary">#FFFFFF</color>
+    <color name="m3_secondaryContainer">#FFDCC2</color>
+    <color name="m3_onSecondaryContainer">#201A17</color>
+
+    <color name="m3_surface">#FDFBFF</color>
+    <color name="m3_onSurface">#1A1C1E</color>
+    <color name="m3_surfaceVariant">#DFE2EB</color>
+    <color name="m3_onSurfaceVariant">#43474E</color>
+    <color name="m3_outline">#73777F</color>
+    <color name="m3_outlineVariant">#C3C7CF</color>
+
+    <!-- Material 3 Deep Midnight Palette (Replaio Style) -->
+    <color name="m3_dark_primary">#FFB77C</color>
+    <color name="m3_dark_onPrimary">#512400</color>
+    <color name="m3_dark_primaryContainer">#733600</color>
+    <color name="m3_dark_onPrimaryContainer">#FFDCC2</color>
+
+    <color name="m3_dark_secondary">#E6BEAC</color>
+    <color name="m3_dark_onSecondary">#432B1E</color>
+    <color name="m3_dark_secondaryContainer">#5C4032</color>
+    <color name="m3_dark_onSecondaryContainer">#FFDCC2</color>
+
+    <color name="m3_dark_surface">#0B1218</color> <!-- Deep Midnight Navy -->
+    <color name="m3_dark_onSurface">#FFFFFF</color>
+    <color name="m3_dark_surfaceVariant">#161E27</color> <!-- Card/Contaner Navy -->
+    <color name="m3_dark_onSurfaceVariant">#C3C7CF</color>
+    <color name="m3_dark_outline">#43474E</color>
+    <color name="m3_dark_outlineVariant">#232E35</color>
+
+    <!-- Surface Container Colors for M3 Dark -->
+    <color name="m3_dark_surfaceContainerLowest">#05080A</color>
+    <color name="m3_dark_surfaceContainerLow">#0E1419</color>
+    <color name="m3_dark_surfaceContainer">#121A20</color>
+    <color name="m3_dark_surfaceContainerHigh">#161E27</color>
+    <color name="m3_dark_surfaceContainerHighest">#212932</color>
+
+    <!-- Legacy / Compatibility Colors -->
+    <color name="windowBackground">@color/m3_surface</color>
+    <color name="windowBackgroundDark">@color/m3_dark_surface</color>
+    <color name="colorPrimary">@color/m3_primary</color>
+    <color name="colorPrimaryDark">#000000</color>
+    <color name="textColorPrimary">@color/m3_onSurface</color>
     <color name="navigationBarColor">#000000</color>
-    <color name="colorAccent">#1d6293</color>
-    <color name="colorAccentDark">#1d6293</color>
-    <color name="colorTabUnderline">#e0347f</color>
-    <color name="colorTabUnderlineDark">@color/colorAccentDark</color>
-    <color name="colorStationSwipeBackground">#ff4081</color>
+    <color name="colorAccent">#FF9800</color>
+    <color name="colorAccentDark">#FF9800</color>
 
-    <color name="colorPlayerBackground">#ffffff</color>
-    <color name="colorPlayerBackgroundDark">@color/colorPrimaryDark</color>
-    <color name="colorPlayerShadow">#e5e5e5</color>
-    <color name="colorPlayerShadowDark">#000000</color>
+    <color name="tagBackgroundColor">@color/m3_surfaceVariant</color>
+    <color name="tagBackgroundColorDark">@color/m3_dark_surfaceVariant</color>
 
-    <color name="textColorSecondary">#777</color>
-    <color name="tagBackgroundColor">#E0E0E0</color>
-    <color name="tagBackgroundColorDark">#212121</color>
+    <color name="colorPlayerBackground">@color/m3_dark_surfaceContainerHigh</color>
+    <color name="colorPlayerBackgroundDark">@color/m3_dark_surfaceContainerHigh</color>
+    <color name="colorPlayerShadow">#00000000</color>
+    <color name="colorPlayerShadowDark">#00000000</color>
 
-    <color name="menuTextColorSelected">@color/colorPrimary</color>
-    <color name="menuTextColorSelectedDark">@android:color/white</color>
-    <color name="menuTextColorDefault">@android:color/black</color>
-    <color name="menuTextColorDefaultDark">@android:color/white</color>
+    <color name="menuBottomBackgroundColor">@color/m3_surface</color>
+    <color name="menuBottomBackgroundColorDark">@color/m3_dark_surface</color>
 
-    <color name="menuBottomTextColorSelected">@android:color/white</color>
-    <color name="menuBottomTextColorSelectedDark">@android:color/white</color>
-    <color name="menuBottomTextColorDefault">#e1e1e1</color>
-    <color name="menuBottomTextColorDefaultDark">#d7d7d7</color>
-    <color name="menuBottomBackgroundColor">@color/colorAccent</color>
-    <color name="menuBottomBackgroundColorDark">#1a1a1b</color>
+    <color name="menuTextColorSelected">@color/m3_primary</color>
+    <color name="menuTextColorSelectedDark">@color/m3_dark_primary</color>
+    <color name="menuTextColorDefault">@color/m3_onSurfaceVariant</color>
+    <color name="menuTextColorDefaultDark">@color/m3_dark_onSurfaceVariant</color>
 
+    <color name="menuBottomTextColorSelected">@color/m3_primary</color>
+    <color name="menuBottomTextColorSelectedDark">@color/m3_dark_primary</color>
+    <color name="menuBottomTextColorDefault">@color/m3_onSurfaceVariant</color>
+    <color name="menuBottomTextColorDefaultDark">@color/m3_dark_onSurfaceVariant</color>
 
-    <color name="iconsInItemBackgroundColor">@android:color/black</color>
-    <color name="iconsInItemBackgroundColorDark">@android:color/white</color>
+    <color name="swipeDeleteIconColor">@android:color/white</color>
+    <color name="swipeDeleteIconColorDark">@android:color/white</color>
+    <color name="swipeDeleteBackgroundColor">#B00020</color>
+    <color name="swipeDeleteBackgroundColorDark">#F2B8B5</color>
 
-    <color name="swipeDeleteIconColor">@color/windowBackground</color>
-    <color name="swipeDeleteIconColorDark">@color/windowBackgroundDark</color>
-    <color name="swipeDeleteBackgroundColor">#ee0000</color>
-    <color name="swipeDeleteBackgroundColorDark">#dd0000</color>
+    <color name="colorTabUnderline">@color/m3_secondary</color>
+    <color name="colorTabUnderlineDark">@color/m3_dark_secondary</color>
 
+    <color name="iconsInItemBackgroundColor">@color/m3_onSurface</color>
+    <color name="iconsInItemBackgroundColorDark">@color/m3_dark_onSurface</color>
 
     <color name="startRecordingColor">#ff3333</color>
-
-    <color name="snackBarButtonColor">#D500F9</color>
-    <color name="snackBarButtonColorDark">@color/snackBarButtonColor</color>
+    <color name="snackBarButtonColor">@color/m3_primary</color>
+    <color name="snackBarButtonColorDark">@color/m3_dark_primary</color>
 </resources>

@@ -1,0 +1,6 @@
+- [x] Modify `layout_main.xml` to use `CoordinatorLayout` effectively and move `BottomNavigationView` inside it.
+- [x] Phase 2: Add dynamic padding to `containerView` to prevent player overlap.
+- [x] Phase 2: Implement smooth alpha transition for `appBarLayout` and `containerView` during player slide.
+- [x] Phase 2: Refine `BottomNavigationView` translation and visibility logic.
+- [x] Phase 2: Ensure `peekHeight` calculation is robust and handles view layout timing.
+- [x] Verify build and UI smoothness.

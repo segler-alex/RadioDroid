@@ -6,12 +6,58 @@
 
     <com.bytehamster.lib.preferencesearch.SearchPreference android:key="searchPreference" />
 
-  <PreferenceScreen android:title="@string/settings_appearance"
+  <PreferenceScreen android:title="@string/settings_local_database_update"
+        search:ignore="true"
+        android:key="pref_category_local_database_update">
+
+        <Preference
+            android:key="check_network_connection"
+            android:title="@string/settings_check_network_connection"
+            android:summary="@string/settings_check_network_connection_desc" />
+
+        <Preference
+            android:key="update_local_database"
+            android:title="@string/settings_update_local_database"
+            android:summary="@string/settings_update_local_database_desc" />
+
+        <Preference
+            android:key="local_database_status"
+            android:title="@string/settings_local_database_status"
+            android:summary="@string/settings_local_database_status_default"
+            android:selectable="false" />
+
+        <Preference
+            android:key="export_database"
+            android:title="@string/export_database_title"
+            android:summary="@string/export_database_summary" />
+        <Preference
+            android:key="import_database"
+            android:title="@string/import_database_title"
+            android:summary="@string/import_database_summary" />
+
+    </PreferenceScreen>
+
+    <PreferenceScreen android:title="@string/settings_appearance"
         search:ignore="true"
         android:key="pref_category_ui">
 
         <ListPreference
-            android:defaultValue="@string/theme_light"
+            android:defaultValue="system"
+            android:entries="@array/language_entries"
+            android:entryValues="@array/language_values"
+            android:key="app_language"
+            android:title="@string/settings_language"
+            search:summary=""
+            android:summary="%s"/>
+
+        <ListPreference
+            android:key="local_country_override"
+            android:title="@string/settings_local_country_override"
+            android:summary="@string/settings_local_country_override_desc"
+            android:defaultValue="auto" />
+
+        <ListPreference
+            android:defaultValue="@string/theme_auto"
             android:entries="@array/theme_entries"
             android:entryValues="@array/theme_values"
             android:key="theme_name"
@@ -36,6 +82,42 @@
             android:key="bottom_navigation"
             android:title="@string/settings_bottom_navigation" />
 
+        <PreferenceCategory
+            android:title="@string/settings_toolbar_buttons_category"
+            search:ignore="true">
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="toolbar_show_search"
+                android:title="@string/settings_toolbar_show_search" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="toolbar_show_sort"
+                android:title="@string/settings_toolbar_show_sort" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="toolbar_show_sleep_timer"
+                android:title="@string/settings_toolbar_show_sleep_timer" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="toolbar_show_random_play"
+                android:title="@string/settings_toolbar_show_random_play" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="toolbar_show_toggle_view"
+                android:title="@string/settings_toolbar_show_toggle_view" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="toolbar_show_cast"
+                android:title="@string/settings_toolbar_show_cast" />
+
+        </PreferenceCategory>
+
     </PreferenceScreen>
 
     <PreferenceScreen android:title="@string/settings_startup_behaviour"
@@ -43,7 +125,7 @@
         android:key="pref_category_startup">
 
         <ListPreference
-            android:defaultValue="@string/startup_show_history"
+            android:defaultValue="@string/startup_show_all_stations"
             android:entries="@array/startup_action_entries"
             android:entryValues="@array/startup_action_entryvalues"
             android:key="startup_action"
@@ -89,8 +171,14 @@
             android:summaryOn="@string/settings_load_icons_on"
             android:title="@string/settings_load_icons" />
 
+        <Preference
+            android:key="clear_icon_cache"
+            android:dependency="load_icons"
+            android:title="@string/settings_clear_icon_cache"
+            android:summary="@string/settings_clear_icon_cache_summary" />
+
         <CheckBoxPreference
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:dependency="load_icons"
             android:key="icon_click_toggles_favorite"
             android:summaryOff="@string/settings_icon_click_toggles_favorite_off"
@@ -112,7 +200,7 @@
             android:title="@string/settings_show_broken" />
 
         <CheckBoxPreference
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:key="click_trend_icon_visible"
             android:summaryOff="@string/settings_click_trend_icon_visible_off"
             android:summaryOn="@string/settings_click_trend_icon_visible_on"
@@ -152,21 +240,85 @@
 
         <CheckBoxPreference
             android:defaultValue="false"
+            android:dependency="pause_when_noisy"
+            android:key="close_when_noisy"
+            android:title="@string/settings_close_when_noisy"
+            android:summary="@string/settings_close_when_noisy_summary" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
             android:key="auto_resume_on_wired_headset_connection"
+            android:dependency="pause_when_noisy"
             android:summaryOff="@string/settings_auto_resume_do_not_resume"
             android:summaryOn="@string/settings_auto_resume_on_wired_headset_connected_on"
             android:title="@string/settings_auto_resume_on_wired_headset_connected" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="pause_on_wired_headset_zero_volume"
+            android:title="@string/settings_pause_on_wired_headset_zero_volume"
+            android:summaryOn="@string/settings_pause_on_wired_headset_zero_volume_summary_on"
+            android:summaryOff="@string/settings_pause_on_wired_headset_zero_volume_summary_off" />
+
+        <SwitchPreferenceCompat
+            android:key="bluetooth_connect_permission"
+            android:title="@string/settings_bluetooth_connect_permission"
+            android:summary="@string/settings_bluetooth_connect_permission_summary"
+            android:selectable="true" />
+
         <CheckBoxPreference
             android:defaultValue="false"
+            android:key="pause_on_bluetooth_disconnect"
+            android:title="@string/settings_pause_on_bluetooth_disconnect"
+            android:summary="@string/settings_pause_on_bluetooth_disconnect_summary" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:dependency="pause_on_bluetooth_disconnect"
+            android:key="close_on_bluetooth_disconnect"
+            android:title="@string/settings_close_on_bluetooth_disconnect"
+            android:summary="@string/settings_close_on_bluetooth_disconnect_summary" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:dependency="pause_on_bluetooth_disconnect"
             android:key="auto_resume_on_bluetooth_a2dp_connection"
             android:summaryOff="@string/settings_auto_resume_do_not_resume"
             android:summaryOn="@string/settings_auto_resume_on_bluetooth_a2dp_connected_on"
             android:title="@string/settings_auto_resume_on_bluetooth_a2dp_connected" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="pause_on_bluetooth_headset_zero_volume"
+            android:title="@string/settings_pause_on_bluetooth_headset_zero_volume"
+            android:summaryOn="@string/settings_pause_on_bluetooth_headset_zero_volume_summary_on"
+            android:summaryOff="@string/settings_pause_on_bluetooth_headset_zero_volume_summary_off" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="enable_volume_mapping"
+            android:title="@string/settings_enable_volume_mapping"
+            android:summaryOn="@string/settings_enable_volume_mapping_summary_on"
+            android:summaryOff="@string/settings_enable_volume_mapping_summary_off" />
+
+        <ListPreference
+            android:key="pref_display_time_mode"
+            android:title="@string/settings_display_time_mode"
+            android:entries="@array/display_time_mode_entries"
+            android:entryValues="@array/display_time_mode_values"
+            android:defaultValue="station"
+            android:summary="%s" />
+
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="preview_rds"
+            android:title="@string/settings_preview_rds"
+            android:summary="@string/settings_preview_rds_desc" />
+
         <Preference
             android:key="equalizer"
-            android:title="@string/settings_equalizer" />
+            android:title="@string/settings_equalizer"
+            android:summary="@string/equalizer_use_builtin" />
     </PreferenceScreen>
 
     <PreferenceScreen android:title="@string/settings_alarm"
@@ -181,15 +333,11 @@
             android:title="@string/settings_alarm_external" />
 
         <Preference
-            android:enabled="false"
             android:key="shareapp_package"
             android:title="@string/settings_alarm_audio_player" />
 
-        <ListPreference
-            android:defaultValue="10"
+        <Preference
             android:dependency="alarm_external"
-            android:entries="@array/timeout_minutes"
-            android:entryValues="@array/timeout_minutes_values"
             android:key="alarm_timeout"
             android:summary="@string/settings_alarm_sleep_timer_desc"
             search:summary=""
@@ -200,14 +348,49 @@
     <PreferenceScreen android:title="@string/settings_recordings"
         search:ignore="true"
         android:key="pref_category_recordings">
-        <ListPreference
-            android:defaultValue="@string/settings_record_name_formatting_default"
-            android:entries="@array/settings_record_name_formatting_list_display"
-            android:entryValues="@array/settings_record_name_formatting_list"
-            android:key="record_name_formatting"
-            android:summary="%s"
-            search:summary=""
-            android:title="@string/settings_record_name_formatting" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="recording_split_by_track"
+            android:title="@string/settings_recording_split_by_track"
+            android:summary="@string/settings_recording_split_by_track_desc" />
+
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="recording_separate_folders"
+            android:title="@string/settings_recording_separate_folders"
+            android:summary="@string/settings_recording_separate_folders_desc" />
+
+        <PreferenceCategory
+            android:title="@string/settings_recording_name_components_title">
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="record_name_include_station"
+                android:title="@string/settings_recording_name_station" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="record_name_include_artist"
+                android:title="@string/settings_recording_name_artist" />
+
+            <CheckBoxPreference
+                android:defaultValue="true"
+                android:key="record_name_include_track"
+                android:title="@string/settings_recording_name_track" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="record_name_include_date"
+                android:title="@string/settings_recording_name_date" />
+
+            <CheckBoxPreference
+                android:defaultValue="false"
+                android:key="record_name_include_time"
+                android:title="@string/settings_recording_name_time" />
+
+        </PreferenceCategory>
+
     </PreferenceScreen>
 
     <PreferenceScreen android:title="@string/settings_mpd"
@@ -272,6 +455,14 @@
             android:title="@string/settings_lastfm_api_key"
             android:summary="@string/settings_lastfm_api_key_desc"/>
 
+        <ListPreference
+            android:key="settings_album_art_source"
+            android:title="@string/settings_album_art_source_title"
+            android:summary="@string/settings_album_art_source_desc"
+            android:defaultValue="both"
+            android:entries="@array/album_art_source_entries"
+            android:entryValues="@array/album_art_source_values" />
+
         <Preference
             android:defaultValue="false"
             android:key="@string/key_ignore_battery_optimization"
@@ -282,6 +473,11 @@
         <Preference
             android:key="show_statistics"
             android:title="@string/settings_statistics" />
+
+        <Preference
+            android:key="check_app_updates"
+            android:title="Sprawdź aktualizacje"
+            android:summary="Sprawdź czy dostępna jest nowa wersja aplikacji" />
 
         <Preference
             android:key="show_about"

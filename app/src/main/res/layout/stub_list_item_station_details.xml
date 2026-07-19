@@ -5,92 +5,106 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
-    <!--android:visibility="gone">-->
 
     <net.programmierecke.radiodroid2.views.TagsView
             android:id="@+id/viewTags"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:lineSpacingMultiplier="1"
-            android:textSize="16sp"
-            app:cornerRadius="8dp"
-            app:tagBackgroundColor="?attr/tagBackgroundColor"
-            app:tagHeight="25sp"
-            app:textHorizontalPadding="8dp"
+            android:lineSpacingMultiplier="1.2"
+            android:textSize="14sp"
+            app:cornerRadius="12dp"
+            app:tagBackgroundColor="?attr/colorPrimaryContainer"
+            app:tagHeight="28sp"
+            app:textHorizontalPadding="12dp"
             app:textVerticalMargin="4dp" />
 
-
     <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
         <com.mikepenz.iconics.view.IconicsImageButton
                 android:id="@+id/buttonVisitWebsite"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
                 android:contentDescription="@string/detail_visit_website"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:tint="?attr/iconsInItemBackgroundColor"
                 app:iiv_icon="gmd-home"
-                app:iiv_padding="2dp"
-                app:iiv_size="24dp"/>
+                app:iiv_size="24dp"
+                app:iiv_color="?attr/colorPrimary" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonShare"
-            style="@style/IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/detail_share"
-            app:srcCompat="@drawable/ic_share_24dp"
-            app:tint="?attr/iconsInItemBackgroundColor" />
-
-        <ImageButton
-                android:id="@+id/buttonBookmark"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/detail_star"
-                app:tint="?attr/iconsInItemBackgroundColor"
-                app:srcCompat="@drawable/ic_star_border_black_24dp" />
-
-        <ImageButton
-                android:id="@+id/buttonAddAlarm"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/description_btn_setup_alarm"
-                app:tint="?attr/iconsInItemBackgroundColor"
-                app:srcCompat="@drawable/ic_add_alarm_black_24dp" />
-
-        <ImageButton
-                android:id="@+id/buttonCreateShortcut"
-                style="@style/IconButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/detail_create_shortcut"
-                app:tint="?attr/iconsInItemBackgroundColor"
-                app:srcCompat="@drawable/ic_back_arrow_24dp" />
-
-        <View
+            style="@style/Widget.Material3.Button.IconButton"
             android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:contentDescription="@string/detail_share"
+            app:icon="@drawable/ic_share_24dp"
+            app:iconTint="?attr/colorPrimary" />
 
-        <ImageButton
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonBookmark"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/detail_star"
+                app:icon="@drawable/ic_star_border_black_24dp"
+                app:iconTint="?attr/colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonAddAlarm"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/description_btn_setup_alarm"
+                app:icon="@drawable/ic_add_alarm_black_24dp"
+                app:iconTint="?attr/colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonBufferSettings"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/detail_buffer_settings"
+                app:icon="@drawable/ic_buffer_settings_24dp"
+                app:iconTint="?attr/colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonEqualizerSettings"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/detail_equalizer_settings"
+                app:icon="@drawable/ic_equalizer_24dp"
+                app:iconTint="?attr/colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonPlayInRadioDroid"
-            style="@style/IconButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
             android:contentDescription="@string/detail_play_in_radiodroid"
-            app:tint="?attr/iconsInItemBackgroundColor"
-            app:srcCompat="@drawable/ic_play_in_radiodroid" />
+            app:icon="@drawable/ic_play_in_radiodroid"
+            app:iconTint="?attr/colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonRefreshIcon"
+                style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/context_menu_refresh_icon"
+                app:icon="@drawable/ic_refresh_black_24dp"
+                app:iconTint="?attr/colorPrimary" />
     </LinearLayout>
 
 </LinearLayout>

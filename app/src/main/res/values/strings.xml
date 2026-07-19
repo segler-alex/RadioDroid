@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <resources>
     <string name="detail_name">Name</string>
     <string name="detail_tags">Tags</string>
     <string name="detail_country">Country</string>
     <string name="detail_create_shortcut">Add to home screen</string>
+    <string name="detail_shortcut_requested">Requesting to add shortcut to home screen</string>
+    <string name="error_creating_shortcut">Failed to create shortcut</string>
     <string name="detail_language">Language</string>
     <string name="detail_weblink">Weblink</string>
     <string name="detail_visit_website">@string/action_station_visit_website</string>
@@ -31,16 +32,18 @@
     <string name="action_stop">Stop</string>
     <string name="action_search">Search</string>
     <string name="action_delete">Delete</string>
+    <string name="action_retry">Retry</string>
     <string name="action_delete_history">Delete history</string>
     <string name="action_delete_favorites">Delete favorites</string>
     <string name="action_delete_stream_history">Clear track history</string>
     <string name="action_ok">OK</string>
+    <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_top_click">Top Click</string>
     <string name="action_toggle_view">Toggle view</string>
     <string name="action_top_vote">Top Vote</string>
     <string name="action_changed_lately">Changed Lately</string>
-    <string name="action_currently_playing">Playing</string>
+    <string name="action_currently_playing">Currently Playing</string>
     <string name="action_tags">Tags</string>
     <string name="action_countries">Countries/Regions</string>
     <string name="action_languages">Languages</string>
@@ -49,27 +52,94 @@
     <string name="action_copy_info">Copy Info</string>
     <string name="error_station_load">Could not connect to station</string>
     <string name="error_list_update">Could not connect to radio browser server</string>
+    <string name="error_loading_data">Error loading data</string>
 
-    <string name="share_action">Share station link with..</string>
+    <string name="share_action">Share station link with…</string>
 
     <string name="nav_item_stations">Stations</string>
+    <string name="nav_item_home"></string>
+    <string name="dashboard_history">Recently played</string>
+    <string name="dashboard_favorites">Your Favorites</string>
+    <string name="dashboard_top_clicked">Local</string>
+    <string name="welcome_greeting_morning">Good morning</string>
+    <string name="welcome_greeting_day">Hello!</string>
+    <string name="welcome_greeting_evening">Good evening</string>
+    <string name="welcome_subtitle">Here is music for you</string>
     <string name="nav_item_starred">Favorites</string>
     <string name="nav_item_history">History</string>
     <string name="nav_item_settings">Settings</string>
+    <string name="nav_item_multi_search">Multi Criteria Search</string>
     <string name="nav_item_alarm">Alarm</string>
 
-    <string name="about_text">This app uses the free radio station directory at\nhttps://www.radio-browser.info\nEveryone can add stations to it. It works like a wiki for online (streaming) radio stations.\n\nContact:\nsegler_alex@web.de\n\nBugtracker:\nhttps://github.com/segler-alex/RadioDroid/issues\n\nIf you like the software and want to help, feel free to send me an email. I really need someone with graphical experience to make the app nicer to the eye :) Maybe someone who can draw icons, images...but also programmers who fix bugs, or implement new ones (features not bugs ;)\nAlso ideas for new features are always appreciated!\n\nThis app is free software licensed under the GPLv3.\nhttps://www.gnu.org/licenses/gpl-3.0.html</string>
+    <string name="about_header_app">About app</string>
+    <string name="about_app_name_fork">RadioDroid Daniellos525</string>
+    <string name="about_app_description">Internet radio player based on Radio Browser directory.</string>
+    <string name="about_fork_notice">This app is an independent fork of the RadioDroid project.</string>
+    <string name="about_maintenance_header">Modifications, development and maintenance of this version:</string>
+    <string name="about_maintenance_author">Daniellos525</string>
+    <string name="about_support_button">☕ Support app development</string>
+    <string name="about_support_url">https://buycoffee.to/daniellos525</string>
+    <string name="about_project_header">Project and help</string>
+    <string name="about_source_code">Source code of this version</string>
+    <string name="about_source_url">https://github.com/daniellos525/RadioDroid/</string>
+    <string name="about_issues_label">Report a bug or suggest a feature</string>
+    <string name="about_issues_url">https://github.com/daniellos525/RadioDroid/issues</string>
+    <string name="about_releases_label">Releases and updates</string>
+    <string name="about_releases_url">https://github.com/daniellos525/RadioDroid/releases</string>
+    <string name="about_origin_header">Project origin</string>
+    <string name="about_original_project">Original project:</string>
+    <string name="about_original_author">RadioDroid — segler-alex</string>
+    <string name="about_original_url">https://github.com/segler-alex/RadioDroid</string>
+    <string name="about_base_fork">Base fork:</string>
+    <string name="about_base_fork_name">xueshi86/RadioDroid</string>
+    <string name="about_base_fork_url">https://github.com/xueshi86/RadioDroid</string>
+    <string name="about_services_header">Services and data sources</string>
+    <string name="about_service_radio_browser">Radio Browser — radio stations directory</string>
+    <string name="about_service_radio_browser_url">https://www.radio-browser.info/</string>
+    <string name="about_service_lastfm">Last.fm — track info and album art</string>
+    <string name="about_service_lastfm_url">https://www.last.fm/api</string>
+    <string name="about_service_musicbrainz">MusicBrainz — music data</string>
+    <string name="about_service_musicbrainz_url">https://musicbrainz.org/</string>
+    <string name="about_service_coverart">Cover Art Archive — album covers</string>
+    <string name="about_service_coverart_url">https://coverartarchive.org/</string>
+    <string name="about_license_header">License</string>
+    <string name="about_license_notice">This application is distributed under the terms of</string>
+    <string name="about_license_name">GNU General Public License, version 3.0 (GPL-3.0).</string>
+    <string name="about_license_full_text">Full license text:</string>
+    <string name="about_license_url">https://www.gnu.org/licenses/gpl-3.0.html</string>
+    <string name="about_oss_licenses">Open source library licenses</string>
+    <string name="about_copyright_original">© RadioDroid authors and contributors.</string>
+    <string name="about_copyright_modifications">Modifications © 2026 Daniellos525.</string>
+
+    <string name="about_text">This app uses the free radio station directory at\nhttps://www.radio-browser.info\nEveryone can add stations to it. It works like a wiki for online (streaming) radio stations.\n\nContact:\nsegler_alex@web.de\n\nBugtracker:\nhttps://github.com/segler-alex/RadioDroid/issues\n\nIf you like the software and want to help, feel free to send me an email. I really need someone with graphical experience to make the app nicer to the eye :) Maybe someone who can draw icons, images…but also programmers who fix bugs, or implement new ones (features not bugs ;)\nAlso ideas for new features are always appreciated!\n\nThis app is free software licensed under the GPLv3.\nhttps://www.gnu.org/licenses/gpl-3.0.html</string>
     <string name="about_version">Version: %1$s</string>
+    <string name="about_fork_description">Fork RadioDroid by Daniellos525</string>
+    <string name="about_github">GitHub: https://github.com/daniellos525/</string>
     <string name="detail_star">Add to favorites</string>
     <string name="detail_unstar">Delete from favorites</string>
     <string name="detail_play_in_external_player">@string/action_play_in_external</string>
-    <string name="progress_loading">Loading...</string>
+    <string name="progress_loading">Loading…</string>
+    
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="unknown_track">Unknown Track</string>
+    <string name="unknown_station">Unknown Station</string>
+    <string name="unknown">Unknown</string>
+    
+    <string name="now_playing_accessibility">Now playing: %1$s by %2$s</string>
+    <string name="now_playing_artist_unknown">Now playing: %s, artist unknown</string>
+    <string name="now_playing_track_unknown">Now playing song by %s, track name unknown</string>
+    <string name="now_playing_all_unknown">Now playing music, artist and track unknown</string>
+    <string name="now_playing_stream">Now playing: %s</string>
 
     <string name="sleep_timer" formatted="true">Sleep timer: %1$02d:%2$02d</string>
     <string name="sleep_timer_title">Stop playing after the selected minute</string>
+    <string name="sleep_timer_set_title">Set Sleep Timer (minutes)</string>
+    <string name="sleep_timer_minutes_label">minutes</string>
+    <string name="sleep_timer_hint">Enter minutes between 1 and 99</string>
     <string name="sleep_timer_apply">Apply</string>
     <string name="sleep_timer_clear">Clear</string>
     <string name="nav_item_add_sleep">Sleep timer</string>
+    <string name="action_random_play">Random play</string>
 
     <string name="nav_item_save_playlist">Export favorites as playlist</string>
     <string name="nav_item_load_playlist">Import favorites from playlist</string>
@@ -86,20 +156,149 @@
     <string name="notify_save_playlist_nok">Could not export to %1$s&#47;%2$s</string>
     <string name="notify_save_playlist_now">Exporting to %1$s&#47;%2$s, please wait.</string>
     <string name="notify_save_playlist_ok">Exported to %1$s&#47;%2$s successfully</string>
+    <string name="export_type_file">File</string>
     <string name="notify_sync_list_deleted_entries">%1$d of %2$d local stations in the list marked non-existent on the server</string>
 
     <string name="searchpreference_clear_history">Clear history</string>
     <string name="searchpreference_no_results">No results</string>
     <string name="searchpreference_search">Search…</string>
     <string name="settings_appearance">Appearance</string>
+    <string name="settings_local_database_update">Local Database Update</string>
+    <string name="settings_update_local_database">Update Local Database</string>
+    <string name="settings_update_local_database_desc">Download all radio stations from network and store them locally</string>
+    <string name="settings_check_network_connection">Check Network Connection</string>
+    <string name="settings_check_network_connection_desc">Test connection to radio browser server</string>
+    <string name="settings_local_database_status">Local Database Status</string>
+    <string name="settings_local_database_status_default">Not updated yet</string>
+    <string name="settings_local_database_status_success">Last update: %1$s\nStation count: %2$d</string>
+    <string name="settings_local_database_status_failed">Update failed: %s</string>
+    
+    <string name="settings_language">Interface Language</string>
+    <string name="settings_language_desc">Select language for app interface</string>
+    <string name="settings_local_country_override">Local country override</string>
+    <string name="settings_local_country_override_desc">Manually set the country for the Local tab. Set to Automatic to use system location.</string>
+    <string name="settings_local_country_automatic">Automatic</string>
+    <string name="loading_stations_for_language_and_country">Loaded %1$d stations for language (%2$s) and country (%3$s)</string>
+    <string name="no_stations_found_for_language">No stations found for language (%1$s), trying to load all stations…</string>
+    <string name="no_stations_found_for_country">No stations found for country (%1$s), trying to load all stations…</string>
+    <string name="no_valid_stations_in_db">No valid station data found in local database, please try updating the database</string>
+    <string name="no_stations_in_db">No stations found in local database, please try updating the database</string>
+    <string name="error_checking_local_db">Error checking local database: %1$s</string>
+    <string name="error_no_valid_stations_data">No valid station data in local database</string>
+    <string name="error_no_stations_data">No station data in local database</string>
+    <string name="error_no_valid_stations_found">No valid stations found</string>
+    <string name="error_no_matching_stations">No matching stations found</string>
+    <string name="error_activity_not_available">Activity not available, please restart the app</string>
+    <string name="unknown_localized">Unknown</string>
+    <string name="language_system">System Default</string>
+    <string name="language_english">English</string>
+    <string name="language_chinese">Chinese</string>
+    <string name="language_spanish">Spanish</string>
+    <string name="language_polish">Polish</string>
+    <string name="language_russian">Russian</string>
+    <string name="language_french">French</string>
+    <string name="language_italian">Italian</string>
+    <string name="language_brazilian_portuguese">Português (Brasil)</string>
+
+    <string name="multi_search_title">Multi Criteria Search</string>
+    <string name="multi_search_country">Country</string>
+    <string name="multi_search_language">Language</string>
+    <string name="multi_search_tag">Tag</string>
+    <string name="multi_search_keyword">Keyword</string>
+    <string name="multi_search_hint">Enter keyword to search</string>
+    <string name="multi_search_all">All</string>
+    <string name="multi_search_reset">Reset Filters</string>
+    <string name="multi_search_no_results">No stations found matching the criteria</string>
+    <string name="multi_search_expand_filters">Expand Filters</string>
+    <string name="multi_search_collapse_filters">Collapse Filters</string>
+    
+    <string name="network_check_title">Network Connection Check</string>
+    <string name="network_check_saved_results">Saved test results available (%1$s).\n\nDo you want to view saved results or perform a new test?</string>
+    <string name="network_check_view_saved">View Saved Results</string>
+    <string name="network_check_new_test">Perform New Test</string>
+    <string name="network_check_cancel">Cancel</string>
+    <string name="network_check_testing">Checking network connection speed…</string>
+    <string name="network_check_failed">Network Check Failed</string>
+    <string name="network_check_error">Unable to connect to radio browser server: %1$s</string>
+    <string name="network_check_results_title">Network Connection Speed Test Results</string>
+    <string name="network_check_time">Test Time: %1$s</string>
+    <string name="network_check_server_1">Server 1: fi1.api.radio-browser.info</string>
+    <string name="network_check_server_2">Server 2: de2.api.radio-browser.info</string>
+    <string name="network_check_http">HTTP: %1$s</string>
+    <string name="network_check_https">HTTPS: %1$s</string>
+    <string name="network_check_connection_failed">Connection Failed</string>
+    <string name="network_check_fastest">Fastest Connection:</string>
+    <string name="network_check_no_connection">No Connection</string>
+    <string name="network_check_no_available">No Available Connection</string>
+    <string name="network_check_ok">OK</string>
+    
+    <string name="export_database_title">Export Main Database</string>
+    <string name="export_database_message">Export main database to external storage? The exported file will be saved in the Download folder.</string>
+    <string name="export_database_button">Export</string>
+    <string name="import_database_title">Import Main Database</string>
+    <string name="import_database_message">Import main database from external storage?
+
+Note: The app will automatically restart after import to load the new database.
+
+This will overwrite the current main database, please ensure you have backed up important data.</string>
+    <string name="import_database_button">Select File</string>
+    <string name="export_database_summary">Export main database to external storage, backup radio station data</string>
+    <string name="import_database_summary">Import main database from external storage, quickly restore radio station data</string>
+    <string name="database_not_updated">Database Not Updated Yet</string>
+    <string name="last_update">Last Update: %1$s, Station Count: %2$d</string>
+    <string name="get_status_failed">Failed to Get Status: %1$s</string>
+    <string name="save_file_failed">Failed to Save File: %1$s</string>
+    <string name="db_status_summary">Last update: %1$s, Station count: %2$d</string>
+    <string name="db_status_never_updated">Database not updated yet</string>
+    <string name="db_status_error">Failed to get status: %1$s</string>
+    <string name="import_failed_invalid_format">Please select an M3U format playlist file</string>
+    <string name="import_failed_parse">Import Failed: Unable to Parse File</string>
+    <string name="database_status_updated">Database Status Updated: %1$s</string>
+    <string name="database_status_update_failed">Database Status Update Failed: %1$s</string>
+    <string name="database_status_from_fields">Database Status Updated from Database Fields: %1$s</string>
+    
+    <string name="empty_database_message">Local database is empty, please update the local database in settings first</string>
+    <string name="empty_database_title">Local Database is Empty</string>
+    <string name="empty_database_button">Update Local Database</string>
+    <string name="empty_database_icon_desc">Empty database icon</string>
+    <string name="error_checking_database">Error checking local database: %1$s</string>
+    <string name="no_recently_updated_stations">No recently updated stations found</string>
+    <string name="db_update_incomplete_hint">Database update may be incomplete, please try updating the local database in settings</string>
+    <string name="error_repository_not_initialized">Repository not initialized, please restart the app</string>
+    <string name="error_adapter_not_initialized">Adapter not initialized, please restart the app</string>
+    <string name="error_context_not_available">Application context not available, please restart the app</string>
+    <string name="error_displaying_data">Error displaying data, please try again</string>
+    <string name="error_search_keyword_required">Please enter a search keyword</string>
+    <string name="error_during_search">Error during search: %1$s</string>
+    <string name="error_processing_search_results">Error processing search results: %1$s</string>
+    <string name="error_no_valid_top_click_data">No valid top click data found</string>
+    <string name="error_no_top_click_data">No top click data found</string>
+    <string name="error_no_valid_top_vote_data">No valid top vote data found</string>
+    <string name="error_no_top_vote_data">No top vote data found</string>
+    <string name="content_desc_pause_station">Pause playing %1$s station</string>
+    <string name="content_desc_pause">Pause</string>
+    <string name="content_desc_play_station">Play %1$s station</string>
+    <string name="content_desc_play">Play station</string>
+    <string name="content_desc_station_format">%1$s station</string>
+    <string name="content_desc_no_station_selected">No station selected</string>
+    <string name="content_desc_listening_station">Listening to %1$s station</string>
+    <string name="no_results_message">No %s categories found, database update may be incomplete, please try updating the local database in settings</string>
     <string name="settings_theme_selection_title">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="theme_auto">Auto</string>
     <string name="settings_circular_icons">Use circular icons</string>
     <string name="settings_compact_style">Compact mode</string>
     <string name="settings_compact_style_desc_off">Large icon adopted with station details</string>
     <string name="settings_compact_style_desc_on">Small icon adopted without station details</string>
     <string name="settings_bottom_navigation">Bottom navigation</string>
+    <string name="settings_toolbar_buttons_category">Toolbar buttons</string>
+    <string name="settings_toolbar_show_search">Search</string>
+    <string name="settings_toolbar_show_sort">Sort</string>
+    <string name="settings_toolbar_show_sleep_timer">Sleep timer</string>
+    <string name="settings_toolbar_show_random_play">Random play</string>
+    <string name="settings_toolbar_show_toggle_view">Toggle view</string>
+    <string name="settings_toolbar_show_cast">Cast</string>
 
     <string name="settings_interaction">Interaction</string>
     <string name="settings_single_use_tags">Show rarely-used tags</string>
@@ -117,10 +316,11 @@
     <string name="startup_show_favorites">Show favorites</string>
     <string name="startup_show_history">Show history</string>
     <string name="startup_show_last_view">Last view</string>
+    <string name="startup_show_player">Show track history</string>
 
     <string name="settings_load_icons">Show station icons</string>
-    <string name="settings_load_icons_on">Icons will be downloaded</string>
-    <string name="settings_load_icons_off">Icons will not be downloaded</string>
+    <string name="settings_load_icons_on">Download and display station icons</string>
+    <string name="settings_load_icons_off">No icons downloaded, saves storage space</string>
 
     <string name="settings_auto_favorite">Auto-favorites</string>
     <string name="settings_auto_favorite_on">Add stations automatically to favorites when playing</string>
@@ -141,6 +341,7 @@
     <string name="settings_alarm_audio_player">Audio player</string>
     <string name="settings_alarm_sleep_timer">Sleep timer</string>
     <string name="settings_alarm_sleep_timer_desc">Stop playing after %1$s minutes</string>
+    <string name="settings_alarm_sleep_timer_desc_not_set">Tap to set sleep timer</string>
     <string name="settings_play">Player</string>
     <string name="settings_auto_play_on_startup">Auto-play</string>
     <string name="settings_auto_play_on_startup_on">Play last station on startup</string>
@@ -154,6 +355,9 @@
     <string name="settings_play_external_desc_on">Play stations with external player</string>
     <string name="settings_play_external_desc_off">Play stations with RadioDroid</string>
     <string name="settings_equalizer">Equalizer</string>
+    <string name="settings_enable_volume_mapping">Volume mapping boost</string>
+    <string name="settings_enable_volume_mapping_summary_on">On: automatically optimize low and high volume based on system volume</string>
+    <string name="settings_enable_volume_mapping_summary_off">Off: use plain linear volume control</string>
 
     <string name="settings_connectivity">Connectivity</string>
     <string name="settings_connect_timeout">Connection timeout</string>
@@ -172,15 +376,31 @@
     <string name="settings_seconds_format">%d seconds</string>
     <string name="settings_milliseconds_format">%d milliseconds</string>
 
-    <string name="settings_pause_when_noisy">Pause on headset disconnect</string>
+    <string name="settings_pause_when_noisy">Pause on wired headset disconnect</string>
+    <string name="settings_close_when_noisy">Close app on wired headset disconnect</string>
+    <string name="settings_close_when_noisy_summary">Automatically close the app when wired headset is disconnected (requires pause on disconnect)</string>
+    <string name="settings_bluetooth_connect_permission">Nearby devices permission</string>
+    <string name="settings_bluetooth_connect_permission_summary">Required on Android 12+ to detect Bluetooth audio device connections. This permission belongs to the \"Nearby devices\" category. Without it, Bluetooth disconnect/connect features will not work.</string>
+    <string name="settings_bluetooth_connect_permission_not_needed">Not required on this Android version</string>
+    <string name="settings_bluetooth_connect_permission_denied">Permission denied. Bluetooth disconnect/connect features are unavailable.</string>
+    <string name="settings_pause_on_bluetooth_disconnect">Pause on Bluetooth disconnect</string>
+    <string name="settings_pause_on_bluetooth_disconnect_summary">Automatically pause playback when Bluetooth audio device disconnects</string>
+    <string name="settings_close_on_bluetooth_disconnect">Close app on Bluetooth disconnect</string>
+    <string name="settings_close_on_bluetooth_disconnect_summary">Automatically close the app when Bluetooth audio device disconnects (requires pause on disconnect)</string>
 
     <string name="settings_auto_resume_do_not_resume">Do not resume</string>
 
-    <string name="settings_auto_resume_on_wired_headset_connected">Resume on wired connection</string>
+    <string name="settings_auto_resume_on_wired_headset_connected">Resume on wired headset connection</string>
     <string name="settings_auto_resume_on_wired_headset_connected_on">Resume playback on wired headset plug-in</string>
 
     <string name="settings_auto_resume_on_bluetooth_a2dp_connected">Resume on Bluetooth connection</string>
-    <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Resume playback on Bluetooth A2DP device connection</string>
+    <string name="settings_auto_resume_on_bluetooth_a2dp_connected_on">Resume playback on Bluetooth device connection</string>
+    <string name="settings_pause_on_wired_headset_zero_volume">Pause on wired headset zero volume</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_on">On: automatically pause when wired headset volume reaches 0</string>
+    <string name="settings_pause_on_wired_headset_zero_volume_summary_off">Off: do not auto-pause when volume reaches 0</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume">Pause on Bluetooth headset zero volume</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_on">On: automatically pause when Bluetooth headset volume reaches 0</string>
+    <string name="settings_pause_on_bluetooth_headset_zero_volume_summary_off">Off: do not auto-pause when volume reaches 0</string>
 
     <string name="settings_warn_no_wifi">Off-Wi-Fi warning</string>
     <string name="settings_warn_no_wifi_on">Warn when playing without Wi-Fi connection</string>
@@ -189,15 +409,30 @@
     <string name="settings_recordings">Recordings</string>
     <string name="settings_record_name_formatting">Name format</string>
 
-    <string name="settings_record_name_formatting_default" translatable="false">${station}_${artist}_${track}_${date}_${time}</string>
-    <string name="settings_record_name_formatting_1" translatable="false">${station}_${artist}_${track}</string>
-    <string name="settings_record_name_formatting_2" translatable="false">${station}_${date}_${time}</string>
-    <string name="settings_record_name_formatting_3" translatable="false">${index}_${station}_${date}</string>
+    <string name="settings_record_name_formatting_default" translatable="false">${station} - ${artist} - ${track} - ${date} ${time}</string>
+    <string name="settings_record_name_formatting_1" translatable="false">${station} - ${artist} - ${track}</string>
+    <string name="settings_record_name_formatting_2" translatable="false">${station} - ${date} ${time}</string>
+    <string name="settings_record_name_formatting_3" translatable="false">${index} - ${station} - ${date}</string>
+    <string name="settings_record_name_formatting_music" translatable="false">${artist} - ${track}</string>
 
-    <string name="settings_record_name_formatting_default_display">station_artist_track_\u200bdate_\u200btime</string>
-    <string name="settings_record_name_formatting_1_display">station_artist_\u200btrack</string>
-    <string name="settings_record_name_formatting_2_display">station_date_\u200btime</string>
-    <string name="settings_record_name_formatting_3_display">index_station_\u200bdate</string>
+    <string name="settings_record_name_formatting_default_display">station - artist - track - date time</string>
+    <string name="settings_record_name_formatting_1_display">station - artist - track</string>
+    <string name="settings_record_name_formatting_2_display">station - date time</string>
+    <string name="settings_record_name_formatting_3_display">index - station - date</string>
+    <string name="settings_record_name_formatting_music_display">artist - track</string>
+
+    <string name="settings_recording_split_by_track">Split recordings by track</string>
+    <string name="settings_recording_split_by_track_desc">Automatically start a new recording file when track metadata changes</string>
+    <string name="settings_recording_separate_folders">Separate folder per station</string>
+    <string name="settings_recording_separate_folders_desc">Store recordings in subfolders named after the radio station</string>
+
+    <string name="settings_recording_name_components_title">Recording filename components</string>
+    <string name="settings_recording_name_station">Station name</string>
+    <string name="settings_recording_name_artist">Artist</string>
+    <string name="settings_recording_name_track">Track title</string>
+    <string name="settings_recording_name_date">Date</string>
+    <string name="settings_recording_name_time">Time</string>
+    <string name="recording_fallback_name">RadioDroid Recording</string>
 
     <string name="notify_pre_play">Connecting</string>
     <string name="notify_play">Playing</string>
@@ -235,6 +470,8 @@
     <string name="alert_alarm_working">Alarm time now</string>
     <string name="alert_alarm_not_working">No enough info for alarm</string>
     <string name="alert_select_external_alarm_app">Choose audio player</string>
+    <string name="no_audio_apps_found">No audio player apps found on this device</string>
+    <string name="settings_alarm_audio_player_not_selected">Not selected</string>
 
     <string name="alert_press_back_to_exit">Press back once more to exit</string>
 
@@ -249,6 +486,44 @@
     <string name="error_grant_audiofocus">Request for audio focus was not granted by the system</string>
 
     <string name="error_no_equalizer_found">No equalizer app found</string>
+    <string name="equalizer_enabled">Enable Equalizer</string>
+    <string name="equalizer_bass_boost">Bass Boost</string>
+    <string name="equalizer_bass_boost_strength">Strength</string>
+    <string name="equalizer_preset">Preset</string>
+    <string name="equalizer_custom">Custom</string>
+    <string name="equalizer_preset_voice">Voice</string>
+    <string name="equalizer_preset_music">Music</string>
+    <string name="eq_preset_normal">Normal</string>
+    <string name="eq_preset_classical">Classical</string>
+    <string name="eq_preset_dance">Dance</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_folk">Folk</string>
+    <string name="eq_preset_heavy_metal">Heavy Metal</string>
+    <string name="eq_preset_hip_hop">Hip Hop</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_preset_pop">Pop</string>
+    <string name="eq_preset_rock">Rock</string>
+    <string name="eq_preset_unknown">Preset %d</string>
+    <string name="eq_preset_latin">Latin</string>
+    <string name="eq_preset_blues">Blues</string>
+    <string name="eq_preset_electronic">Electronic</string>
+    <string name="eq_preset_rnb">R&amp;B</string>
+    <string name="eq_preset_country">Country</string>
+    <string name="equalizer_bands">Frequency Bands</string>
+    <string name="equalizer_not_playing">Start playing a station first to use the equalizer</string>
+    <string name="equalizer_settings_saved_hint">Settings will take effect when playback starts</string>
+    <string name="equalizer_init_failed">Failed to initialize equalizer. Your device may not support this feature.</string>
+    <string name="equalizer_open_external">Open System Equalizer</string>
+    <string name="equalizer_open_external_summary">Open your device\'s built-in audio effect panel (if available)</string>
+    <string name="equalizer_use_builtin">Use Built-in Equalizer</string>
+    <string name="equalizer_no_external">No system equalizer found. Using built-in equalizer.</string>
+    <string name="sort_by_name">Sort by Name</string>
+    <string name="sort_by_click_count">Sort by Popularity</string>
+    <string name="sort_by_votes">Sort by Votes</string>
+    <string name="sort_by_recent">Sort by Recent</string>
+    <string name="action_sort">Sort</string>
+    <string name="sort_ascending">Ascending ↑</string>
+    <string name="sort_descending">Descending ↓</string>
 
     <string name="player_info_status">Status:&#160;</string>
     <string name="player_info_status_stopped">stopped</string>
@@ -261,8 +536,14 @@
 
     <string name="tab_player_art">Album art</string>
     <string name="tab_player_info">Info</string>
-    <string name="tab_player_history">Track history</string>
-    <string name="tab_player_recordings">Recordings</string>
+    <string name="player_status_playing">PLAYING</string>
+    <string name="player_status_recording">RECORDING</string>
+    <string name="settings_display_time_mode">Display playback time as</string>
+    <string name="settings_display_time_mode_station">Station duration</string>
+    <string name="settings_display_time_mode_track">Track duration</string>
+    <string name="tab_player_history">TRACK HISTORY</string>
+    <string name="tab_player_recordings">RECORDINGS</string>
+    <string name="context_menu_station_actions">Station Actions</string>
 
     <string name="station_detail_bitrate">%1$1d kbps</string>
     <string name="station_detail_broken">BROKEN</string>
@@ -277,6 +558,7 @@
     <string name="image_button_less">Less</string>
     <string name="image_button_repeat">Repeat</string>
     <string name="image_button_dont_repeat">Do not repeat</string>
+    <string name="alarm_repeat">Repeat</string>
     <string name="icon_click_trend_decreasing">Popularity decreasing</string>
     <string name="icon_click_trend_increasing">Popularity increasing</string>
     <string name="icon_click_trend_stable">Popularity stable</string>
@@ -302,6 +584,11 @@
 
     <string name="settings_lastfm_api_key">Last.fm API key</string>
     <string name="settings_lastfm_api_key_desc">Input an API key to enable album art in full screen player</string>
+    <string name="settings_album_art_source_title">Album art source</string>
+    <string name="settings_album_art_source_desc">Select provider for fetching track album covers</string>
+    <string name="settings_album_art_source_both">Both (Last.fm &amp; MusicBrainz)</string>
+    <string name="settings_album_art_source_lastfm">Last.fm only</string>
+    <string name="settings_album_art_source_musicbrainz">MusicBrainz only</string>
     <string name="settings_disable_battery_optimization">Battery optimization</string>
     <string name="settings_ignore_battery_optimization_summary_on">Battery optimization is ignored, RadioDroid should always be able to re-gain focus after focus loss.</string>
     <string name="settings_ignore_battery_optimization_summary_off">Battery optimization is activated, RadioDroid will not be able to re-gain focus after focus loss if in background.</string>
@@ -350,4 +637,167 @@
     <string name="context_menu_add_alarm">@string/action_alarm</string>
     <string name="context_menu_create_shortcut">@string/detail_create_shortcut</string>
     <string name="context_menu_delete">@string/action_delete</string>
+    <string name="context_menu_refresh_icon">Refresh icon</string>
+    <string name="settings_clear_icon_cache">Clear icon cache</string>
+    <string name="settings_clear_icon_cache_summary">Delete all cached station icons. Icons will be re-downloaded when needed.</string>
+    <string name="icon_cache_cleared">Icon cache cleared</string>
+    
+    <string name="export_success_title">Export Successful</string>
+    <string name="export_success_message">Main database has been successfully exported to:\n%s</string>
+    <string name="export_failed_title">Export Failed</string>
+    <string name="export_failed_message">Error exporting main database: %s</string>
+    <string name="progress_exporting_database">Exporting main database, please wait…</string>
+    <string name="progress_importing_database">Importing main database, please wait…</string>
+    <string name="import_success_title">Import Successful</string>
+    <string name="import_success_message">Main database has been successfully imported, containing %d stations.\n\nThe app will automatically restart to load the new database.</string>
+    <string name="import_failed_title">Import Failed</string>
+    <string name="import_failed_message">Error importing main database: %s</string>
+    <string name="import_failed_empty">The imported database file is empty or copy failed</string>
+    <string name="import_failed_invalid">Please select a valid database file</string>
+    <string name="error_cannot_delete_old_db">Cannot delete old database file</string>
+    <string name="error_target_file_not_exist">Target file does not exist, copy failed</string>
+    <string name="error_database_corrupted">The imported database cannot be accessed properly, the file may be corrupted</string>
+    
+    <string name="progress_preparing_update">Preparing update…</string>
+    <string name="progress_resuming_update">Resuming update…</string>
+    <string name="progress_downloading_stations">Downloading station data</string>
+    <string name="progress_updating_database">Updating database</string>
+    <string name="progress_completing_update">Completing update</string>
+    <string name="update_failed">Update Failed</string>
+    <string name="update_failed_toast">Database update failed. Check your connection and try again.</string>
+    <string name="update_failed_message">Update failed: %s</string>
+    <string name="update_failed_db_migration">Update failed: Database version incompatible. The local database will be rebuilt on next update.</string>
+    <string name="update_failed_network">Update failed: Network connection error. Please check your network and try again.</string>
+    <string name="update_failed_storage">Update failed: Insufficient storage space. Please free up space and try again.</string>
+    <string name="progress_stalled">Update progress stalled, trying to recover…</string>
+    <string name="progress_downloading_data">Downloading station data</string>
+    <string name="progress_system_paused"> (may be paused by system)</string>
+    <string name="update_dialog_title">Update Radio Database</string>
+    <string name="update_cancelled">Update Cancelled</string>
+    <string name="update_network_unavailable_warning">Unable to connect to radio browser server. Please check your network connection and try again later.</string>
+    <string name="update_network_unstable_title">Network Unstable</string>
+    <string name="update_network_unstable_warning">Network connection is slow (fastest response: %1$dms). The update may fail repeatedly. It is recommended to switch to a more stable network or try again later.</string>
+    <string name="update_network_continue_anyway">Continue Anyway</string>
+    <string name="update_network_cancel">Cancel</string>
+    <string name="update_network_error_warning">Network check failed: %1$s\n\nThe update may fail. Do you want to continue?</string>
+    <string name="update_system_paused">Update paused by system, waiting to resume…</string>
+    <string name="update_interrupted_message">Database update was interrupted. Please try again or check your network connection.</string>
+    <string name="update_preparing">Preparing…</string>
+    <string name="update_confirm_cancel_title">Cancel Update</string>
+    <string name="update_confirm_cancel_message">Are you sure you want to cancel the database update?</string>
+    <string name="update_confirm_cancel_positive">Confirm</string>
+    <string name="update_notification_channel_name">Database Update</string>
+    <string name="update_notification_channel_description">Shows database update progress</string>
+    
+    <string name="progress_checking_network">Checking network connection</string>
+    <string name="progress_getting_station_count">Getting station count</string>
+    <string name="progress_found_stations">Found %d stations in network database</string>
+    <string name="progress_starting_temp_db_update">Starting temporary database update</string>
+    <string name="progress_resuming_download">Resuming download progress</string>
+    <string name="progress_processing_data">Processing downloaded data…</string>
+    <string name="progress_reading_temp_db">Reading temporary database…</string>
+    <string name="progress_validating_data">Validating data integrity…</string>
+    <string name="progress_writing_main_db">Writing to main database…</string>
+    <string name="progress_switching_db">Switching to new database…</string>
+    <string name="update_completed">Update completed, synchronized %d stations, switched to new data</string>
+    <string name="update_confirm_replace_message">New data (%1$d stations) has fewer stations than existing data (%2$d stations), do you want to replace?</string>
+    <string name="update_completed_keep_existing">Update completed, but user chose to keep existing data</string>
+    <string name="progress_system_paused_suffix"> (may be paused by system)</string>
+    
+    <!-- Database update progress messages -->
+    <string name="progress_checking_network_speed">Checking network connection speed</string>
+    <string name="warning_low_battery">Low battery (%1$d%%), please connect charger before updating database</string>
+    <string name="error_low_battery">Very low battery (%1$d%%), please connect charger before updating database</string>
+    <string name="progress_cannot_check_battery">Cannot check battery level, continuing update</string>
+    <string name="error_insufficient_storage">Insufficient internal storage, at least 50MB required</string>
+    <string name="warning_low_external_storage">Low external storage, please free up some space to ensure the update completes smoothly</string>
+    <string name="progress_cannot_check_storage">Cannot check storage space, continuing update</string>
+    
+    <!-- Notification messages -->
+    <string name="notification_channel_name">Database Update</string>
+    <string name="notification_channel_description">Shows database update progress</string>
+    <string name="notification_title">Radio Database Update</string>
+    <string name="notification_text">Updating radio database in background, you can continue using other features</string>
+    
+    <!-- File operations messages -->
+    <string name="error_save_file_failed">Failed to save file: %1$s</string>
+    <string name="error_invalid_file_format">Please select an M3U format playlist file</string>
+    <string name="error_import_failed_parse">Import failed: Unable to parse file</string>
+    <string name="error_import_failed">Import failed: %1$s</string>
+    <string name="success_imported_stations">Imported %1$d stations from %2$s</string>
+    
+    <!-- Error messages -->
+    <string name="error_network_unavailable">Network connection unavailable, please check network settings</string>
+    <string name="error_server_stats_failed">Failed to get server statistics</string>
+    <string name="error_stats_parse_failed">Failed to parse statistics</string>
+    <string name="error_no_stations_found">No radio stations found</string>
+    <string name="error_sync_failed">Synchronization failed</string>
+    <string name="error_network_check_failed">Network check failed</string>
+    <string name="error_no_servers_available">No servers available</string>
+    
+    <!-- Network check UI labels -->
+    <string name="network_check_server_label">Server %1$d</string>
+    <string name="network_check_fastest_label">Fastest Connection</string>
+
+    <string name="recording_delete_title">Delete Recording</string>
+    <string name="recording_delete_confirm">Are you sure you want to delete \"%s\"?</string>
+    <string name="recording_deleted">Recording deleted</string>
+    <string name="recording_delete_failed">Failed to delete recording</string>
+    <string name="recording_file_not_found">Recording file not found</string>
+    <string name="recording_play_error">Unable to play recording</string>
+    <string name="recording_details">Details</string>
+    <string name="recording_detail_name">File name:</string>
+    <string name="recording_detail_path">File path:</string>
+    <string name="recording_detail_size">File size:</string>
+    <string name="recording_detail_duration">Duration (est.):</string>
+    <string name="recording_detail_modified">Modified:</string>
+    <string name="recording_player_title">Play Recording</string>
+    <string name="recording_play">Play</string>
+    <string name="recording_pause">Pause</string>
+    <string name="recording_play_external">Play with external player</string>
+    <string name="recording_empty_file">Recording file is empty</string>
+
+    <!-- Buffer settings -->
+    <string name="detail_buffer_settings">Buffer strategy</string>
+    <string name="detail_equalizer_settings">Equalizer settings</string>
+    <string name="buffer_settings_title">Playback Buffer</string>
+    <string name="buffer_settings_min">0.5s</string>
+    <string name="buffer_settings_max">30s</string>
+    <string name="buffer_settings_default">Default</string>
+    <string name="buffer_settings_reset">Reset</string>
+    <string name="buffer_settings_apply">Apply</string>
+    <string name="buffer_settings_seconds">%1$.1f seconds</string>
+    <string name="buffer_settings_default_desc">Default (2.5s)</string>
+    <string name="buffer_settings_custom_desc">Custom (%1$.1fs)</string>
+
+    <!-- Buffer strategy -->
+    <string name="buffer_strategy_title">Buffer Strategy</string>
+    <string name="buffer_strategy_light">Light Buffer</string>
+    <string name="buffer_strategy_light_desc">Plays after 2.5s buffering, suitable for stable networks, default option</string>
+    <string name="buffer_strategy_enhanced">Enhanced Buffer</string>
+    <string name="buffer_strategy_enhanced_desc">Plays after 10s buffering, suitable for occasionally unstable networks</string>
+    <string name="buffer_strategy_extreme">Extreme Buffer</string>
+    <string name="buffer_strategy_extreme_desc">Plays after 30s buffering, suitable for moderately unstable networks; if still interrupted, consider using a proxy</string>
+    <string name="buffer_strategy_apply_to_all">Apply to all stations</string>
+
+    <!-- Player full screen labels -->
+    <string name="player_total_play_time">Total: %1$s</string>
+    <string name="player_current_play_time">Current: %1$s</string>
+    <string name="player_network_usage">Data: %1$s</string>
+    <string name="player_buffer_time">Buffered: %1$s</string>
+
+    <string name="action_volume">Volume</string>
+    <string name="action_cast">Cast</string>
+    <string name="action_collapse">Collapse</string>
+    <string name="action_more">More</string>
+    <string name="label_cover_source">Cover source: %1$s</string>
+    <string name="label_filter_show_all">Show all</string>
+    <string name="label_filter_only_recordings">Only recordings</string>
+    <string name="label_track_display">%1$s - %2$s</string>
+    <string name="label_header_radio">Now playing</string>
+    <string name="action_search_track">Search track</string>
+    <string name="action_search_spotify">Search on Spotify</string>
+    <string name="action_search_youtube">Search on YouTube</string>
+    <string name="settings_preview_rds">Preview track information</string>
+    <string name="settings_preview_rds_desc">Automatically fetch what is playing for non-active stations</string>
 </resources>

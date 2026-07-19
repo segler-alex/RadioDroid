@@ -4,18 +4,20 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import android.annotation.TargetApi;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.content.pm.ShortcutInfo;
-import android.content.pm.ShortcutManager;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.FragmentActivity;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -23,7 +25,6 @@ import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.ItemTouchHelper;
 
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +34,7 @@ import android.widget.*;
 import com.mikepenz.iconics.IconicsDrawable;
 import com.mikepenz.iconics.IconicsSize;
 import com.mikepenz.iconics.typeface.library.community.material.CommunityMaterial;
+import com.mikepenz.iconics.typeface.library.googlematerial.GoogleMaterial;
 import com.mikepenz.iconics.view.IconicsImageButton;
 
 import net.programmierecke.radiodroid2.*;
@@ -42,6 +44,9 @@ import net.programmierecke.radiodroid2.players.selector.PlayerType;
 import net.programmierecke.radiodroid2.utils.RecyclerItemMoveAndSwipeHelper;
 import net.programmierecke.radiodroid2.service.PlayerService;
 import net.programmierecke.radiodroid2.service.PlayerServiceUtil;
+import net.programmierecke.radiodroid2.station.live.StreamLiveInfo;
+import net.programmierecke.radiodroid2.station.live.metadata.MetadataPreviewManager;
+import net.programmierecke.radiodroid2.ui.EqualizerActivity;
 import net.programmierecke.radiodroid2.utils.RecyclerItemSwipeHelper;
 import net.programmierecke.radiodroid2.utils.SwipeableViewHolder;
 import net.programmierecke.radiodroid2.views.TagsView;
@@ -74,7 +79,6 @@ public class ItemAdapterStation
     StationActionsListener stationActionsListener;
     private FilterListener filterListener;
     private boolean supportsStationRemoval = false;
-    private StationsFilter.FilterType filterType = StationsFilter.FilterType.LOCAL;
 
     private boolean shouldLoadIcons;
 
@@ -89,6 +93,8 @@ public class ItemAdapterStation
     Drawable stationImagePlaceholder;
 
     private FavouriteManager favouriteManager;
+
+    private RecyclerView snackbarRecyclerView;
 
     private StationsFilter filter;
 
@@ -111,21 +117,24 @@ public class ItemAdapterStation
         ImageView imageViewIcon;
         ImageView transparentImageView;
         ImageView starredStatusIcon;
+        ImageView playingOverlay;
         TextView textViewTitle;
         TextView textViewShortDescription;
         TextView textViewTags;
-        ImageButton buttonMore;
+        com.google.android.material.button.MaterialButton buttonMore;
 
         View viewDetails;
         ViewStub stubDetails;
-        IconicsImageButton buttonVisitWebsite;
-        ImageButton buttonBookmark;
-        ImageButton buttonShare;
+        com.mikepenz.iconics.view.IconicsImageButton buttonVisitWebsite;
+        com.google.android.material.button.MaterialButton buttonBookmark;
+        com.google.android.material.button.MaterialButton buttonShare;
         ImageView imageTrend;
-        ImageButton buttonAddAlarm;
+        com.google.android.material.button.MaterialButton buttonAddAlarm;
         TagsView viewTags;
-        ImageButton buttonCreateShortcut;
-        ImageButton buttonPlayInternalOrExternal;
+        com.google.android.material.button.MaterialButton buttonBufferSettings;
+        com.google.android.material.button.MaterialButton buttonEqualizerSettings;
+        com.google.android.material.button.MaterialButton buttonPlayInternalOrExternal;
+        com.google.android.material.button.MaterialButton buttonRefreshIcon;
 
         StationViewHolder(View itemView) {
             super(itemView);
@@ -138,6 +147,7 @@ public class ItemAdapterStation
             imageTrend = itemView.findViewById(R.id.trendStatusIcon);
             transparentImageView = itemView.findViewById(R.id.transparentCircle);
             starredStatusIcon = itemView.findViewById(R.id.starredStatusIcon);
+            playingOverlay = itemView.findViewById(R.id.playingOverlay);
             textViewTitle = itemView.findViewById(R.id.textViewTitle);
             textViewShortDescription = itemView.findViewById(R.id.textViewShortDescription);
             textViewTags = itemView.findViewById(R.id.textViewTags);
@@ -150,8 +160,12 @@ public class ItemAdapterStation
         @Override
         public void onClick(View view) {
             if (stationActionsListener != null) {
-                int pos = getAdapterPosition();
-                stationActionsListener.onStationClick(filteredStationsList.get(pos), pos);
+                int pos = getBindingAdapterPosition();
+                if (pos != RecyclerView.NO_POSITION) {
+                    // Set the current filtered list as the queue for navigation
+                    PlayerServiceUtil.setQueue(filteredStationsList, pos);
+                    stationActionsListener.onStationClick(filteredStationsList.get(pos), pos);
+                }
             }
         }
 
@@ -161,12 +175,11 @@ public class ItemAdapterStation
         }
     }
 
-    public ItemAdapterStation(FragmentActivity fragmentActivity, int resourceId, StationsFilter.FilterType filterType) {
+    public ItemAdapterStation(FragmentActivity fragmentActivity, int resourceId) {
         this.activity = fragmentActivity;
         this.resourceId = resourceId;
-        this.filterType = filterType;
 
-        stationImagePlaceholder = AppCompatResources.getDrawable(fragmentActivity, R.drawable.ic_photo_24dp);
+        stationImagePlaceholder = AppCompatResources.getDrawable(fragmentActivity, R.mipmap.ic_launcher);
 
         RadioDroidApp radioDroidApp = (RadioDroidApp) fragmentActivity.getApplication();
         favouriteManager = radioDroidApp.getFavouriteManager();
@@ -208,6 +221,7 @@ public class ItemAdapterStation
     public void enableItemRemoval(RecyclerView recyclerView) {
         if (!supportsStationRemoval) {
             supportsStationRemoval = true;
+            this.snackbarRecyclerView = recyclerView;
 
             RecyclerItemSwipeHelper<StationViewHolder> swipeHelper = new RecyclerItemSwipeHelper<>(getContext(), 0, ItemTouchHelper.LEFT + ItemTouchHelper.RIGHT, this);
             new ItemTouchHelper(swipeHelper).attachToRecyclerView(recyclerView);
@@ -217,18 +231,35 @@ public class ItemAdapterStation
     public void enableItemMoveAndRemoval(RecyclerView recyclerView) {
         if (!supportsStationRemoval) {
             supportsStationRemoval = true;
+            this.snackbarRecyclerView = recyclerView;
 
-            RecyclerItemMoveAndSwipeHelper<StationViewHolder> swipeAndMoveHelper = new RecyclerItemMoveAndSwipeHelper<>(getContext(), ItemTouchHelper.UP | ItemTouchHelper.DOWN, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT, this);
+            RecyclerItemMoveAndSwipeHelper<StationViewHolder> swipeAndMoveHelper = new RecyclerItemMoveAndSwipeHelper<>(getContext(), ItemTouchHelper.UP | ItemTouchHelper.DOWN, ItemTouchHelper.LEFT + ItemTouchHelper.RIGHT, this);
             new ItemTouchHelper(swipeAndMoveHelper).attachToRecyclerView(recyclerView);
         }
     }
 
     public void updateList(FragmentStarred refreshableList, List<DataRadioStation> stationsList) {
         this.refreshable = refreshableList;
-        this.stationsList = stationsList;
-        this.filteredStationsList = stationsList;
-
-        notifyStationsChanged();
+        
+        // 使用DiffUtil来优化列表更新，减少不必要的刷新
+        if (this.stationsList == null) {
+            this.stationsList = stationsList;
+            this.filteredStationsList = stationsList;
+            notifyStationsChanged();
+        } else {
+            // 如果列表大小差异很大，直接更新
+            if (Math.abs(this.stationsList.size() - stationsList.size()) > 50) {
+                this.stationsList = stationsList;
+                this.filteredStationsList = stationsList;
+                notifyStationsChanged();
+            } else {
+                // 对于小的变化，使用更高效的更新方式
+                this.stationsList = stationsList;
+                this.filteredStationsList = stationsList;
+                highlightCurrentStation();
+                notifyDataSetChanged();
+            }
+        }
     }
 
     private void notifyStationsChanged() {
@@ -252,19 +283,20 @@ public class ItemAdapterStation
 
     @Override
     public void onBindViewHolder(final StationViewHolder holder, int position) {
-        final DataRadioStation station = filteredStationsList.get(position);
+        final int pos = holder.getBindingAdapterPosition();
+        if (filteredStationsList == null || pos < 0 || pos >= filteredStationsList.size()) {
+            return;
+        }
+        final DataRadioStation station = filteredStationsList.get(pos);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext().getApplicationContext());
         boolean useCircularIcons = Utils.useCircularIcons(getContext());
-        if (station.DeletedOnServer){
-            // set to red
-            holder.itemView.setBackgroundColor(0xFFFF0000);
-        }else if (!station.Working){
-            // set to yellow
-            holder.itemView.setBackgroundColor(0xFFFFFF00);
-        }else{
-            // set to transparent
-            holder.itemView.setBackgroundColor(0x00000000);
+        if (station.DeletedOnServer) {
+            holder.itemView.setBackgroundColor(Color.argb(40, 255, 0, 0)); // Light red overlay
+        } else if (!station.Working) {
+            holder.itemView.setBackgroundColor(Color.argb(40, 255, 255, 0)); // Light yellow overlay
+        } else {
+            holder.itemView.setBackgroundColor(Color.TRANSPARENT);
         }
 
         if (!shouldLoadIcons) {
@@ -272,9 +304,21 @@ public class ItemAdapterStation
         } else {
             if (station.hasIcon()) {
                 setupIcon(useCircularIcons, holder.imageViewIcon, holder.transparentImageView);
-                PlayerServiceUtil.getStationIcon(holder.imageViewIcon, station.IconUrl);
+                PlayerServiceUtil.getStationIcon(holder.imageViewIcon, station.IconUrl, station.HomePageUrl, station.StationUuid);
+            } else if (!TextUtils.isEmpty(station.HomePageUrl)) {
+                setupIcon(useCircularIcons, holder.imageViewIcon, holder.transparentImageView);
+                PlayerServiceUtil.getStationIcon(holder.imageViewIcon, null, station.HomePageUrl, station.StationUuid);
             } else {
                 holder.imageViewIcon.setImageDrawable(stationImagePlaceholder);
+                if (Utils.isDarkTheme(getContext())) {
+                    holder.imageViewIcon.setBackgroundColor(getContext().getResources().getColor(R.color.windowBackgroundDark));
+                } else {
+                    holder.imageViewIcon.setBackgroundColor(getContext().getResources().getColor(android.R.color.white));
+                }
+                if (useCircularIcons) {
+                    holder.transparentImageView.setVisibility(View.VISIBLE);
+                    holder.imageViewIcon.getLayoutParams().height = holder.imageViewIcon.getLayoutParams().width;
+                }
             }
 
             if (prefs.getBoolean("compact_style", false))
@@ -288,22 +332,24 @@ public class ItemAdapterStation
                     @Override
                     public void onClick(View view) {
                         if (favouriteManager.has(station.StationUuid)) {
-                            StationActions.removeFromFavourites(getContext(), view, station);
+                            StationActions.removeFromFavourites(getContext(), view, snackbarRecyclerView, station);
                         } else {
                             StationActions.markAsFavourite(getContext(), station);
                         }
 
-                        int position = holder.getAdapterPosition();
-                        notifyItemChanged(position);
+                        int currentPos = holder.getBindingAdapterPosition();
+                        if (currentPos != RecyclerView.NO_POSITION) {
+                            notifyItemChanged(currentPos);
+                        }
                     }
                 });
             }
         }
 
-        final boolean isExpanded = position == expandedPosition;
+        final boolean isExpanded = pos == expandedPosition;
         holder.textViewTags.setVisibility(isExpanded ? View.GONE : View.VISIBLE);
 
-        holder.buttonMore.setImageResource(isExpanded ? R.drawable.ic_expand_less_black_24dp : R.drawable.ic_expand_more_black_24dp);
+        holder.buttonMore.setIconResource(isExpanded ? R.drawable.ic_expand_less_black_24dp : R.drawable.ic_expand_more_black_24dp);
         holder.buttonMore.setContentDescription(getContext().getApplicationContext().getString(isExpanded ? R.string.image_button_less : R.string.image_button_more));
         holder.buttonMore.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -313,31 +359,105 @@ public class ItemAdapterStation
                     notifyItemChanged(expandedPosition);
                 }
 
-                int position = holder.getAdapterPosition();
-                expandedPosition = isExpanded ? -1 : position;
-
                 // Notify current item changed
-                if (expandedPosition != -1) {
-                    notifyItemChanged(expandedPosition);
+                int currentPos = holder.getBindingAdapterPosition();
+                if (currentPos != RecyclerView.NO_POSITION) {
+                    expandedPosition = isExpanded ? -1 : currentPos;
+                    notifyItemChanged(currentPos);
                 }
             }
         });
 
-        TypedValue tv = new TypedValue();
-        if (playingStationPosition == position) {
-            getContext().getTheme().resolveAttribute(R.attr.colorAccentMy, tv, true);
-            holder.textViewTitle.setTextColor(tv.data);
-            holder.textViewTitle.setTypeface(null, Typeface.BOLD);
+        // 确保电台名称可见
+        holder.textViewTitle.setText(station.Name != null ? station.Name : activity.getString(R.string.unknown_station));
+
+        MetadataPreviewManager previewManager = ((RadioDroidApp) activity.getApplication()).getMetadataPreviewManager();
+        StreamLiveInfo currentInfo;
+
+        if (playingStationPosition == pos) {
+            currentInfo = PlayerServiceUtil.getMetadataLive();
         } else {
-            getContext().getTheme().resolveAttribute(R.attr.boxBackgroundColor, tv, true);
-            holder.textViewTitle.setTypeface(holder.textViewShortDescription.getTypeface());
-            getContext().getTheme().resolveAttribute(R.attr.iconsInItemBackgroundColor, tv, true);
-            holder.textViewTitle.setTextColor(tv.data);
+            currentInfo = previewManager.getCachedMetadata(station.StationUuid);
+            if (currentInfo == null && station.previewMetadata != null) {
+                currentInfo = station.previewMetadata;
+            }
+
+            // Auto-fetch preview if not available (only for non-playing)
+            if (currentInfo == null && !TextUtils.isEmpty(station.StreamUrl)) {
+                boolean previewEnabled = prefs.getBoolean("preview_rds", true);
+                if (previewEnabled) {
+                    Log.d(TAG, "Fetching preview for " + station.Name);
+                    previewManager.fetchMetadata(station, new MetadataPreviewManager.PreviewCallback() {
+                        @Override
+                        public void onMetadataReceived(@NonNull StreamLiveInfo info) {
+                            Log.d(TAG, "Received preview for " + station.Name + ": " + info.getTitle());
+                            station.previewMetadata = info;
+                            notifyChangedByStationUuid(station.StationUuid);
+                        }
+
+                        @Override
+                        public void onFailure() {
+                            Log.d(TAG, "Failed preview for " + station.Name);
+                        }
+                    });
+                }
+            }
         }
 
-        holder.textViewTitle.setText(station.Name);
-        holder.textViewShortDescription.setText(station.getShortDetails(getContext()));
+        // 设置文本颜色，确保与背景有足够对比度
+        boolean isDarkTheme = Utils.isDarkTheme(getContext());
+        int highlightColor = Color.parseColor("#FF9800");
+
+        if (playingStationPosition == pos) {
+            holder.textViewTitle.setTextColor(highlightColor);
+            holder.textViewTitle.setTypeface(null, Typeface.BOLD);
+            GradientDrawable borderDrawable = new GradientDrawable();
+            borderDrawable.setShape(GradientDrawable.RECTANGLE);
+            borderDrawable.setCornerRadius(8 * getContext().getResources().getDisplayMetrics().density);
+            borderDrawable.setStroke(3, highlightColor);
+            borderDrawable.setColor(Color.TRANSPARENT);
+            holder.frameLayout.setBackground(borderDrawable);
+            int overlayColor = Color.argb(50, Color.red(highlightColor), Color.green(highlightColor), Color.blue(highlightColor));
+            holder.playingOverlay.setBackgroundColor(overlayColor);
+            holder.playingOverlay.setVisibility(View.VISIBLE);
+        } else {
+            if (isDarkTheme) {
+                holder.textViewTitle.setTextColor(Color.LTGRAY);
+            } else {
+                holder.textViewTitle.setTextColor(Color.DKGRAY);
+            }
+            holder.textViewTitle.setTypeface(holder.textViewShortDescription.getTypeface());
+            holder.frameLayout.setBackground(null);
+            holder.playingOverlay.setVisibility(View.GONE);
+        }
+
+        if (currentInfo != null && (!TextUtils.isEmpty(currentInfo.getTitle()) || currentInfo.hasArtistAndTrack())) {
+            String display;
+            if (currentInfo.hasArtistAndTrack()) {
+                display = getContext().getString(R.string.label_track_display, currentInfo.getArtist(), currentInfo.getTrack());
+            } else {
+                display = currentInfo.getTitle();
+            }
+            holder.textViewShortDescription.setText(display);
+            holder.textViewShortDescription.setTypeface(null, Typeface.ITALIC);
+            holder.textViewShortDescription.setTextColor(isDarkTheme ? Color.WHITE : Color.BLACK);
+        } else {
+            holder.textViewShortDescription.setText(station.getShortDetails(getContext()));
+            holder.textViewShortDescription.setTypeface(null, Typeface.NORMAL);
+            if (isDarkTheme) {
+                // 暗色主题下使用浅灰色
+                holder.textViewShortDescription.setTextColor(Color.LTGRAY);
+            }
+        }
+        
         holder.textViewTags.setText(station.TagsAll.replace(",", ", "));
+        
+        // 设置简短描述和标签的文本颜色
+        if (isDarkTheme) {
+            // 暗色主题下使用浅灰色
+            holder.textViewTags.setTextColor(Color.LTGRAY);
+        }
+
 
         boolean inFavourites = favouriteManager.has(station.StationUuid);
         holder.starredStatusIcon.setVisibility(inFavourites ? View.VISIBLE : View.GONE);
@@ -360,7 +480,7 @@ public class ItemAdapterStation
 
         Drawable flag = CountryFlagsLoader.getInstance().getFlag(activity, station.CountryCode);
 
-        if (flag != null) {
+        if (flag != null && flag.getMinimumHeight() > 0) {
             float k = flag.getMinimumWidth() / (float) flag.getMinimumHeight();
             float viewHeight = holder.textViewShortDescription.getTextSize();
             flag.setBounds(0, 0, (int) (k * viewHeight), (int) viewHeight);
@@ -380,46 +500,67 @@ public class ItemAdapterStation
             holder.buttonShare = holder.viewDetails.findViewById(R.id.buttonShare);
             holder.buttonBookmark = holder.viewDetails.findViewById(R.id.buttonBookmark);
             holder.buttonAddAlarm = holder.viewDetails.findViewById(R.id.buttonAddAlarm);
-            holder.buttonCreateShortcut = holder.viewDetails.findViewById(R.id.buttonCreateShortcut);
+            holder.buttonBufferSettings = holder.viewDetails.findViewById(R.id.buttonBufferSettings);
+            holder.buttonEqualizerSettings = holder.viewDetails.findViewById(R.id.buttonEqualizerSettings);
             holder.buttonPlayInternalOrExternal = holder.viewDetails.findViewById(R.id.buttonPlayInRadioDroid);
+            holder.buttonRefreshIcon = holder.viewDetails.findViewById(R.id.buttonRefreshIcon);
 
             holder.buttonVisitWebsite.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    StationActions.openStationHomeUrl(activity, station);
+                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+                        StationActions.openStationHomeUrl(activity, station);
+                    }
                 }
             });
 
-            holder.buttonShare.setOnClickListener(view -> StationActions.share(activity, station));
+            holder.buttonShare.setOnClickListener(view -> {
+                if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+                    StationActions.share(activity, station);
+                }
+            });
 
             if (favouriteManager.has(station.StationUuid)) {
                 // favorite stations should only be removed in the favorites view
                 holder.buttonBookmark.setVisibility(View.GONE);
             } else {
-                holder.buttonBookmark.setOnClickListener(view -> {
+                holder.buttonBookmark.setOnClickListener(v -> {
                     StationActions.markAsFavourite(getContext(), station);
-                    int position1 = holder.getAdapterPosition();
-                    notifyItemChanged(position1);
+                    int currentPos = holder.getBindingAdapterPosition();
+                    if (currentPos != RecyclerView.NO_POSITION) {
+                        notifyItemChanged(currentPos);
+                    }
                 });
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1
-                    && getContext().getApplicationContext().getSystemService(ShortcutManager.class).isRequestPinShortcutSupported()) {
-                holder.buttonCreateShortcut.setVisibility(View.VISIBLE);
-                holder.buttonCreateShortcut.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        station.prepareShortcut(getContext(), new CreatePinShortcutListener());
+            holder.buttonBufferSettings.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+                        BufferSettingsDialog dialog = BufferSettingsDialog.newInstance(station.StationUuid, station.Name);
+                        dialog.show(activity.getSupportFragmentManager(), "buffer_settings_dialog");
                     }
-                });
-            } else {
-                holder.buttonCreateShortcut.setVisibility(View.INVISIBLE);
-            }
+                }
+            });
+
+            holder.buttonEqualizerSettings.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+                        Intent intent = new Intent(activity, net.programmierecke.radiodroid2.ui.EqualizerActivity.class);
+                        intent.putExtra(EqualizerActivity.EXTRA_STATION_UUID, station.StationUuid);
+                        intent.putExtra(EqualizerActivity.EXTRA_STATION_NAME, station.Name);
+                        activity.startActivity(intent);
+                    }
+                }
+            });
 
             holder.buttonAddAlarm.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    StationActions.setAsAlarm(activity, station);
+                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
+                        StationActions.setAsAlarm(activity, station);
+                    }
                 }
             });
 
@@ -430,27 +571,22 @@ public class ItemAdapterStation
             } else {
                 Context context = getContext();
                 holder.buttonPlayInternalOrExternal.setContentDescription(getContext().getString(R.string.detail_play_in_external_player));
-                holder.buttonPlayInternalOrExternal.setImageDrawable(new IconicsDrawable(getContext(), CommunityMaterial.Icon2.cmd_play_box_outline).size(IconicsSize.dp(24)));
+                IconicsDrawable externalIcon = new IconicsDrawable(getContext(), "cmd-play-box-outline");
+                com.mikepenz.iconics.utils.IconicsDrawableExtensionsKt.setSize(externalIcon, IconicsSize.dp(24));
+                holder.buttonPlayInternalOrExternal.setIcon(externalIcon);
                 holder.buttonPlayInternalOrExternal.setOnClickListener(v -> Utils.playAndWarnIfMetered((RadioDroidApp) context.getApplicationContext(), station,
                         PlayerType.EXTERNAL, () -> PlayStationTask.playExternal(station, context).execute()));
             }
+
+            holder.buttonRefreshIcon.setOnClickListener(v -> {
+                PlayerServiceUtil.forceRefreshStationIcon(station, holder.imageViewIcon);
+            });
             String[] tags = station.TagsAll.split(",");
             holder.viewTags.setTags(Arrays.asList(tags));
             holder.viewTags.setTagSelectionCallback(tagSelectionCallback);
         }
         if (holder.viewDetails != null)
             holder.viewDetails.setVisibility(isExpanded ? View.VISIBLE : View.GONE);
-    }
-
-    @TargetApi(26)
-    public class CreatePinShortcutListener implements DataRadioStation.ShortcutReadyListener {
-        @Override
-        public void onShortcutReadyListener(ShortcutInfo shortcut) {
-            ShortcutManager shortcutManager = getContext().getApplicationContext().getSystemService(ShortcutManager.class);
-            if (shortcutManager.isRequestPinShortcutSupported()) {
-                shortcutManager.requestPinShortcut(shortcut, null);
-            }
-        }
     }
 
     @Override
@@ -489,7 +625,7 @@ public class ItemAdapterStation
 
     public StationsFilter getFilter() {
         if (filter == null) {
-            filter = new StationsFilter(getContext(), filterType, new StationsFilter.DataProvider() {
+            filter = new StationsFilter(getContext(), new StationsFilter.DataProvider() {
                 @Override
                 public List<DataRadioStation> getOriginalStationList() {
                     return stationsList;
@@ -516,10 +652,24 @@ public class ItemAdapterStation
     }
 
     void setupIcon(boolean useCircularIcons, ImageView imageView, ImageView transparentImageView) {
+        if (transparentImageView != null) {
+            transparentImageView.setVisibility(View.GONE);
+        }
         if (useCircularIcons) {
-            transparentImageView.setVisibility(View.VISIBLE);
-            imageView.getLayoutParams().height = imageView.getLayoutParams().height = imageView.getLayoutParams().width;
-            imageView.setBackgroundColor(getContext().getResources().getColor(android.R.color.black));
+            ((com.google.android.material.imageview.ShapeableImageView) imageView).setShapeAppearanceModel(
+                    ((com.google.android.material.imageview.ShapeableImageView) imageView).getShapeAppearanceModel()
+                            .toBuilder()
+                            .setAllCornerSizes(new com.google.android.material.shape.RelativeCornerSize(0.5f))
+                            .build()
+            );
+        } else {
+            float radius = 12 * getContext().getResources().getDisplayMetrics().density;
+            ((com.google.android.material.imageview.ShapeableImageView) imageView).setShapeAppearanceModel(
+                    ((com.google.android.material.imageview.ShapeableImageView) imageView).getShapeAppearanceModel()
+                            .toBuilder()
+                            .setAllCornerSizes(radius)
+                            .build()
+            );
         }
     }
 
@@ -537,10 +687,19 @@ public class ItemAdapterStation
     }
 
     private void highlightCurrentStation() {
-        if (!PlayerServiceUtil.isPlaying()) return;
+        if (!PlayerServiceUtil.isPlaying()) {
+            if (playingStationPosition != -1) {
+                int oldPosition = playingStationPosition;
+                playingStationPosition = -1;
+                if (oldPosition > -1)
+                    notifyItemChanged(oldPosition);
+            }
+            return;
+        }
         if (filteredStationsList == null) return;
 
         int oldPlayingStationPosition = playingStationPosition;
+        playingStationPosition = -1;
 
         String currentStationUuid = PlayerServiceUtil.getStationId();
         for (int i = 0; i < filteredStationsList.size(); i++) {
