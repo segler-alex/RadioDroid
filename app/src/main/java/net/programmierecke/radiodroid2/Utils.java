@@ -441,6 +441,7 @@ public class Utils {
     };
 
     public static boolean verifyStoragePermissions(Activity activity, int request_id) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) { return true; }
         // Check if we have write permission
         int permission = ContextCompat.checkSelfPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
@@ -458,6 +459,7 @@ public class Utils {
     }
 
     public static boolean verifyStoragePermissions(Fragment fragment, int request_id) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) { return true; }
         // Check if we have write permission
         int permission = ContextCompat.checkSelfPermission(fragment.requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE);
 

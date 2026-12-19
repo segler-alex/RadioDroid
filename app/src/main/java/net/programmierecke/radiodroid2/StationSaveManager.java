@@ -344,8 +344,18 @@ public class StationSaveManager extends Observable {
         editor.commit();
     }
 
+    private static android.content.Context appContext;
+
+    public static void init(android.content.Context ctx) { appContext = ctx.getApplicationContext(); }
+
     public static String getSaveDir() {
-        String path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) + "";
+        String path;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q && appContext != null) {
+            File baseDir = appContext.getExternalFilesDir(Environment.DIRECTORY_MUSIC);
+            path = baseDir != null ? baseDir.getAbsolutePath() : appContext.getFilesDir().getAbsolutePath();
+        } else {
+            path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) + "";
+        }
         File folder = new File(path);
         if (!folder.exists()) {
             if (!folder.mkdirs()) {
