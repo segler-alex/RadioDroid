@@ -162,8 +162,18 @@ public class RecordingsManager {
         return savedRecordingsObservable;
     }
 
+    private static android.content.Context appContext;
+
+    public static void init(android.content.Context ctx) { appContext = ctx.getApplicationContext(); }
+
     public static String getRecordDir() {
-        String pathRecordings = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) + "/Recordings";
+        String pathRecordings;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q && appContext != null) {
+            File baseDir = appContext.getExternalFilesDir(Environment.DIRECTORY_MUSIC);
+            pathRecordings = (baseDir != null ? baseDir.getAbsolutePath() : appContext.getFilesDir().getAbsolutePath()) + "/Recordings";
+        } else {
+            pathRecordings = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC) + "/Recordings";
+        }
         File folder = new File(pathRecordings);
         if (!folder.exists()) {
             if (!folder.mkdirs()) {

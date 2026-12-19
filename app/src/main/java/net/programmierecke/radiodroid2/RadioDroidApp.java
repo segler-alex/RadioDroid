@@ -97,6 +97,8 @@ public class RadioDroidApp extends MultiDexApplication {
         historyManager = new HistoryManager(this);
         favouriteManager = new FavouriteManager(this);
         fallbackStationsManager = new FallbackStationsManager(this);
+        RecordingsManager.init(getApplicationContext());
+        StationSaveManager.init(getApplicationContext());
         recordingsManager = new RecordingsManager();
         alarmManager = new RadioAlarmManager(this);
 
