@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+
+## [0.87] - 2026-12-28
 ### Fixed
 - Connection to the radio browser servers on Android before 7.1.1. These versions do not know the root certificate of the servers, so they use http instead of https now.
 - Recording on Android 13 and newer. The write permission can not be granted there anymore and is not needed.
