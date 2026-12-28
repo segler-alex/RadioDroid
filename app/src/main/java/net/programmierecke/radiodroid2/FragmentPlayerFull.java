@@ -329,7 +329,8 @@ public class FragmentPlayerFull extends Fragment {
                 if (PlayerServiceUtil.isRecording()) {
                     PlayerServiceUtil.stopRecording();
                 } else {
-                    if (Utils.verifyStoragePermissions(FragmentPlayerFull.this, PERM_REQ_STORAGE_RECORD)) {
+                    // Android 13 and newer never grant the write permission. An app may write its own files to Music/ without it.
+                    if (Build.VERSION.SDK_INT >= 33 || Utils.verifyStoragePermissions(FragmentPlayerFull.this, PERM_REQ_STORAGE_RECORD)) {
                         PlayerServiceUtil.startRecording();
                     }
                 }
