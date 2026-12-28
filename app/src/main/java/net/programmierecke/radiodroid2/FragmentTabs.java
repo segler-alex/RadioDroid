@@ -31,7 +31,7 @@ public class FragmentTabs extends Fragment implements IFragmentRefreshable, IFra
     private String itsAdressWWWTopVote = "json/stations/topvote/100";
     private String itsAdressWWWChangedLately = "json/stations/lastchange/100";
     private String itsAdressWWWCurrentlyHeard = "json/stations/lastclick/100";
-    private String itsAdressWWWTags = "json/tags";
+    private String itsAdressWWWTags = "json/tags?limit=100000";
     private String itsAdressWWWCountries = "json/countrycodes";
     private String itsAdressWWWLanguages = "json/languages";
 

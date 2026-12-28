@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Recording on Android 13 and newer. The write permission can not be granted there anymore and is not needed.
 - Building works again. Two libraries could not be downloaded anymore.
 - Requests to the radio browser servers send `hidebroken` and `reverse` as json booleans, not as text.
+- The list of tags is complete again. The servers send only 1000 entries if no limit is asked for, so most tags were missing.
 
 ## [0.86] - 2023-09-28
 ### Added
