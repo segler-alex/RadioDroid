@@ -97,10 +97,10 @@ public class StationsFilter extends CustomFilter {
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(this.context);
         final boolean show_broken = sharedPref.getBoolean("show_broken", false);
 
-        HashMap<String, String> p = new HashMap<String, String>();
+        HashMap<String, Object> p = new HashMap<String, Object>();
         p.put("order", "clickcount");
-        p.put("reverse", "true");
-        p.put("hidebroken", ""+(!show_broken));
+        p.put("reverse", true);
+        p.put("hidebroken", !show_broken);
 
         try {
             String queryEncoded = URLEncoder.encode(query, "utf-8");

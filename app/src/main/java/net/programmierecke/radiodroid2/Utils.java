@@ -147,7 +147,7 @@ public class Utils {
         }
     }
 
-    private static String downloadFeed(OkHttpClient httpClient, Context ctx, String theURI, boolean forceUpdate, Map<String, String> dictParams) {
+    private static String downloadFeed(OkHttpClient httpClient, Context ctx, String theURI, boolean forceUpdate, Map<String, ?> dictParams) {
         Log.i("DOWN", "Url=" + theURI);
         if (!forceUpdate) {
             String cache = getCacheFile(ctx, theURI);
@@ -196,7 +196,7 @@ public class Utils {
         return null;
     }
 
-    public static String downloadFeedRelative(OkHttpClient httpClient, Context ctx, String theRelativeUri, boolean forceUpdate, Map<String, String> dictParams) {
+    public static String downloadFeedRelative(OkHttpClient httpClient, Context ctx, String theRelativeUri, boolean forceUpdate, Map<String, ?> dictParams) {
         // try current server for download
         String currentServer = RadioBrowserServerManager.getCurrentServer();
         if (currentServer == null) {

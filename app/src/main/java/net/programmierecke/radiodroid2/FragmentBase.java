@@ -109,8 +109,8 @@ public class FragmentBase extends Fragment {
                 task = new AsyncTask<Void, Void, String>() {
                     @Override
                     protected String doInBackground(Void... params) {
-                        HashMap<String, String> p = new HashMap<String, String>();
-                        p.put("hidebroken", ""+(!show_broken));
+                        HashMap<String, Object> p = new HashMap<String, Object>();
+                        p.put("hidebroken", !show_broken);
                         return Utils.downloadFeedRelative(httpClient, getActivity(), relativeUrl, forceUpdate, p);
                     }
 

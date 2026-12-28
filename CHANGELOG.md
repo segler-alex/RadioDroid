@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Connection to the radio browser servers on Android before 7.1.1. These versions do not know the root certificate of the servers, so they use http instead of https now.
 - Recording on Android 13 and newer. The write permission can not be granted there anymore and is not needed.
 - Building works again. Two libraries could not be downloaded anymore.
+- Requests to the radio browser servers send `hidebroken` and `reverse` as json booleans, not as text.
 
 ## [0.86] - 2023-09-28
 ### Added
