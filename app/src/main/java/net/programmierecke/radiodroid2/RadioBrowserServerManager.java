@@ -1,5 +1,6 @@
 package net.programmierecke.radiodroid2;
 
+import android.os.Build;
 import android.util.Log;
 
 import java.net.InetAddress;
@@ -85,6 +86,8 @@ public class RadioBrowserServerManager {
      * Construct full url from server and path
      */
     public static String constructEndpoint(String server, String path){
-        return "https://" + server + "/" + path;
+        // Android before 7.1.1 does not know the root certificate of the servers (ISRG Root X1)
+        boolean rootMissing = Build.VERSION.SDK_INT < 25 || "7.1".equals(Build.VERSION.RELEASE);
+        return (rootMissing ? "http://" : "https://") + server + "/" + path;
     }
 }
