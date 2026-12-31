@@ -61,6 +61,27 @@ public final class FavouriteStation {
         return json.get("url").getAsString();
     }
 
+    /**
+     * Whether the uuid has the form of a "stationuuid". A program takes only such a station
+     * into its favourites: the uuid becomes a part of requests to the servers, and what is in
+     * a list was written by whoever has its link.
+     */
+    public boolean hasStationUuid() {
+        return getUuid().matches("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}");
+    }
+
+    /**
+     * The stream url if it is one of the web (http or https), otherwise empty. For a station
+     * that the servers do not know any more this is the only url there is, and it was written
+     * by whoever has the link of the list: nothing else than the web may be opened because of it.
+     */
+    public String getWebUrl() {
+        String url = getUrl();
+        String start = url.length() < 8 ? url : url.substring(0, 8);
+        start = start.toLowerCase(java.util.Locale.ROOT);
+        return start.startsWith("http://") || start.startsWith("https://") ? url : "";
+    }
+
     JsonObject toJson() {
         return json.deepCopy();
     }

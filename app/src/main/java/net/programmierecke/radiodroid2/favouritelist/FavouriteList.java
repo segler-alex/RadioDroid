@@ -12,6 +12,7 @@ import java.math.BigInteger;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -165,6 +166,27 @@ public final class FavouriteList {
     /** Replaces the stations of this device. The servers get them with the next sync. */
     public void setStations(List<FavouriteStation> stations) {
         this.stations = new ArrayList<>(stations);
+    }
+
+    /**
+     * Sets the stations of this device from the favourites of a program that keeps its own
+     * data of a station. Only the uuids and their order count: a station that the list has
+     * already stays as it is in the list, with its name, its url and what another program
+     * wrote into it. So a station that was only renamed in the database is no change.
+     */
+    public void setStationsByUuid(List<FavouriteStation> favourites) {
+        Map<String, FavouriteStation> known = new HashMap<>();
+        for (FavouriteStation station : stations) {
+            if (!known.containsKey(station.getUuid())) {
+                known.put(station.getUuid(), station);
+            }
+        }
+        List<FavouriteStation> next = new ArrayList<>();
+        for (FavouriteStation favourite : favourites) {
+            FavouriteStation station = known.get(favourite.getUuid());
+            next.add(station != null ? station : favourite);
+        }
+        stations = next;
     }
 
     /** Whether this device has changed the stations since the last sync. */

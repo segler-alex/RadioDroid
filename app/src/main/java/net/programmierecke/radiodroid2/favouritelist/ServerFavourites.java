@@ -1,0 +1,307 @@
+package net.programmierecke.radiodroid2.favouritelist;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.AsyncTask;
+import android.preference.PreferenceManager;
+
+import net.programmierecke.radiodroid2.FavouriteManager;
+import net.programmierecke.radiodroid2.RadioBrowserServerManager;
+import net.programmierecke.radiodroid2.RadioDroidApp;
+import net.programmierecke.radiodroid2.Utils;
+import net.programmierecke.radiodroid2.station.DataRadioStation;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * The favourites of the app and their list on the Radio Browser servers: where the list is
+ * stored on the phone, and the exchange in the background.
+ * <p>
+ * The stored list holds the secret of the list. It is never written into a log.
+ */
+public final class ServerFavourites {
+    /** the list, as {@link FavouriteList#save} gives it */
+    private static final String KEY_LIST = "favourite_list";
+    /** the favourites of the phone as they were before a version of the servers replaced them */
+    private static final String KEY_BEFORE = "favourites_before_server_version";
+    /** where {@link FavouriteManager} stores the favourites */
+    private static final String KEY_FAVOURITES = "favourites";
+
+    public enum State {
+        /** the favourites are only on the phone */
+        OFF,
+        ON,
+        /** the list was ended on another device */
+        ENDED
+    }
+
+    /** What an exchange did */
+    public static final class Report {
+        /** null when it did not work, then {@link #error} says why */
+        public final FavouriteListSync.Outcome outcome;
+        public final FavouriteListException error;
+        /**
+         * The favourites were changed on the phone while the servers were asked, and the
+         * servers have another version: nothing was taken. The next exchange asks which one
+         * shall stay.
+         */
+        public final boolean changedMeanwhile;
+        /** for a conflict: how many favourites the version of the servers has */
+        public final int serverCount;
+
+        private final FavouriteList list;
+        private final FavouriteListSync.Conflict conflict;
+        private final Map<String, DataRadioStation> details;
+
+        private Report(FavouriteListSync.Outcome outcome, FavouriteListException error, boolean changedMeanwhile, FavouriteList list,
+                       FavouriteListSync.Conflict conflict, Map<String, DataRadioStation> details) {
+            this.outcome = outcome;
+            this.error = error;
+            this.changedMeanwhile = changedMeanwhile;
+            this.list = list;
+            this.conflict = conflict;
+            this.details = details;
+            this.serverCount = conflict == null ? 0 : conflict.getStations().size();
+        }
+    }
+
+    public interface Callback {
+        /** On the main thread, when the exchange is over */
+        void onReport(Report report);
+    }
+
+    private ServerFavourites() {
+    }
+
+    public static State state(Context context) {
+        FavouriteList list = load(context);
+        return list == null ? State.OFF : list.isEnded() ? State.ENDED : State.ON;
+    }
+
+    /**
+     * The link of the list, or null as long as no server has it. <b>The link is the secret of
+     * the list.</b>
+     */
+    public static String link(Context context) {
+        FavouriteList list = load(context);
+        return list == null || list.isEnded() || list.counter == 0 ? null : list.link();
+    }
+
+    /**
+     * Brings the favourites of the phone and the list on the servers in step, in the
+     * background. Without a list, or with one that was ended, a new list is made. Call it on
+     * the main thread.
+     */
+    public static void sync(final RadioDroidApp app, final Callback callback) {
+        final FavouriteManager favourites = app.getFavouriteManager();
+        FavouriteList stored = load(app);
+        if (stored == null || stored.isEnded()) {
+            stored = FavouriteList.create();
+            // stored before anything is sent: if the answer to the first write gets lost,
+            // the next try is for the same list and not for one more
+            save(app, stored);
+        }
+        final FavouriteList list = stored;
+        final List<String> before = uuids(favourites.getList());
+        list.setStationsByUuid(fromFavourites(favourites.getList()));
+
+        new AsyncTask<Void, Void, Report>() {
+            @Override
+            protected Report doInBackground(Void... params) {
+                try {
+                    FavouriteListSync sync = new FavouriteListSync(new OkHttpTransport(app.getHttpClient()), servers());
+                    FavouriteListSync.Result result = sync.sync(list);
+                    Map<String, DataRadioStation> details = new HashMap<>();
+                    if (result.outcome == FavouriteListSync.Outcome.DOWNLOADED) {
+                        details = details(app, favourites, list.getStations());
+                    } else if (result.outcome == FavouriteListSync.Outcome.CONFLICT) {
+                        details = details(app, favourites, result.conflict.getStations());
+                    }
+                    return new Report(result.outcome, null, false, list, result.conflict, details);
+                } catch (FavouriteListException e) {
+                    return new Report(null, e, false, list, null, null);
+                } catch (RuntimeException e) {
+                    return new Report(null, new FavouriteListException(FavouriteListException.Reason.UNREACHABLE, e.toString()), false, list, null, null);
+                }
+            }
+
+            @Override
+            protected void onPostExecute(Report report) {
+                if (report.outcome == FavouriteListSync.Outcome.DOWNLOADED) {
+                    if (!before.equals(uuids(favourites.getList()))) {
+                        // Not stored: for the next exchange the servers still have a version
+                        // that this phone does not know, and with the change here it is a
+                        // conflict that the user decides.
+                        report = new Report(null, null, true, list, null, null);
+                    } else {
+                        // first the favourites, then the list: if the app ends in between, the
+                        // next exchange asks instead of writing the old favourites to the servers
+                        take(app, list, report.details);
+                        save(app, list);
+                    }
+                } else if (report.outcome != null && report.outcome != FavouriteListSync.Outcome.CONFLICT) {
+                    save(app, list);
+                }
+                callback.onReport(report);
+            }
+        }.execute();
+    }
+
+    /**
+     * Decides a conflict. The version of the servers: the favourites of the phone are
+     * replaced by it. The version of the phone: it is written to the servers, for all devices.
+     */
+    public static void resolve(RadioDroidApp app, Report report, boolean keepServer, Callback callback) {
+        if (keepServer) {
+            report.conflict.keepServer(report.list);
+            take(app, report.list, report.details);
+            save(app, report.list);
+            callback.onReport(new Report(FavouriteListSync.Outcome.DOWNLOADED, null, false, report.list, null, null));
+        } else {
+            report.conflict.keepMine(report.list);
+            save(app, report.list);
+            sync(app, callback);
+        }
+    }
+
+    private static FavouriteList load(Context context) {
+        String text = PreferenceManager.getDefaultSharedPreferences(context).getString(KEY_LIST, null);
+        if (text == null) {
+            return null;
+        }
+        try {
+            return FavouriteList.load(text);
+        } catch (FavouriteListException e) {
+            return null;
+        }
+    }
+
+    private static void save(Context context, FavouriteList list) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putString(KEY_LIST, list.save()).commit();
+    }
+
+    /** The urls of the servers, the one the app uses at the moment first. Blocking. */
+    private static List<String> servers() {
+        List<String> servers = new ArrayList<>();
+        String current = RadioBrowserServerManager.getCurrentServer();
+        if (current != null) {
+            servers.add(url(current));
+        }
+        for (String server : RadioBrowserServerManager.getServerList(false)) {
+            if (!servers.contains(url(server))) {
+                servers.add(url(server));
+            }
+        }
+        return servers;
+    }
+
+    private static String url(String server) {
+        String url = RadioBrowserServerManager.constructEndpoint(server, "");
+        return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
+    }
+
+    private static List<String> uuids(List<DataRadioStation> stations) {
+        List<String> uuids = new ArrayList<>();
+        for (DataRadioStation station : stations) {
+            uuids.add(station.StationUuid);
+        }
+        return uuids;
+    }
+
+    /** The favourites of the phone as stations of a list. A favourite without a uuid can not be in a list. */
+    private static List<FavouriteStation> fromFavourites(List<DataRadioStation> stations) {
+        List<FavouriteStation> list = new ArrayList<>();
+        for (DataRadioStation station : stations) {
+            if (station.hasValidUuid()) {
+                list.add(new FavouriteStation(station.StationUuid, station.Name, station.StreamUrl));
+            }
+        }
+        return list;
+    }
+
+    /**
+     * Asks a server for the stations of a list that are not among the favourites of the phone.
+     * Blocking. A station the servers do not know is not in the answer.
+     */
+    private static Map<String, DataRadioStation> details(RadioDroidApp app, FavouriteManager favourites, List<FavouriteStation> stations) {
+        // by the uuid in lower case: a list may spell it in another way than the servers
+        Map<String, String> wanted = new HashMap<>();
+        for (FavouriteStation station : stations) {
+            if (station.hasStationUuid() && !favourites.has(station.getUuid())) {
+                wanted.put(station.getUuid().toLowerCase(Locale.ROOT), station.getUuid());
+            }
+        }
+        Map<String, DataRadioStation> details = new HashMap<>();
+        if (wanted.isEmpty()) {
+            return details;
+        }
+        List<DataRadioStation> found = Utils.getStationsByUuid(app.getHttpClient(), app, wanted.keySet());
+        if (found != null) {
+            for (DataRadioStation station : found) {
+                String asked = station.StationUuid == null ? null : wanted.get(station.StationUuid.toLowerCase(Locale.ROOT));
+                if (asked != null) {
+                    details.put(asked, station);
+                }
+            }
+        }
+        return details;
+    }
+
+    /**
+     * The stations of the list become the favourites of the phone. What the phone had is kept
+     * under its own key before.
+     * <p>
+     * Everything about a station comes from the phone or from the database of the servers.
+     * Only for a station that the servers do not know any more the name and the url of the
+     * list are used, the url only if it is one of the web.
+     */
+    private static void take(RadioDroidApp app, FavouriteList list, Map<String, DataRadioStation> details) {
+        FavouriteManager favourites = app.getFavouriteManager();
+        List<DataRadioStation> next = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        for (FavouriteStation favourite : list.getStations()) {
+            String uuid = favourite.getUuid();
+            if (!favourite.hasStationUuid() || !seen.add(uuid)) {
+                continue;
+            }
+            DataRadioStation station = favourites.getById(uuid);
+            if (station == null && details != null) {
+                station = details.get(uuid);
+            }
+            if (station == null) {
+                station = new DataRadioStation();
+                station.StationUuid = uuid;
+                station.Name = favourite.getName();
+                station.StreamUrl = favourite.getWebUrl();
+                station.HomePageUrl = "";
+                station.IconUrl = "";
+                station.Country = "";
+                station.CountryCode = "";
+                station.State = "";
+                station.TagsAll = "";
+                station.Language = "";
+                station.Codec = "";
+                station.DeletedOnServer = true;
+            }
+            next.add(station);
+        }
+        for (DataRadioStation station : favourites.getList()) {
+            if (!station.hasValidUuid()) {
+                next.add(station);
+            }
+        }
+
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(app);
+        String old = preferences.getString(KEY_FAVOURITES, null);
+        if (old != null) {
+            preferences.edit().putString(KEY_BEFORE, old).commit();
+        }
+        favourites.replaceAll(next);
+    }
+}

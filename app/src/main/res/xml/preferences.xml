@@ -263,6 +263,18 @@
             android:title="@string/settings_proxy" />
     </PreferenceScreen>
 
+    <PreferenceScreen android:title="@string/settings_favourite_list"
+        search:ignore="true"
+        android:key="pref_category_favourite_list">
+        <Preference
+            android:key="favourite_list_sync"
+            android:title="@string/settings_favourite_list_sync" />
+        <Preference
+            android:key="favourite_list_link"
+            android:summary="@string/settings_favourite_list_link_desc"
+            android:title="@string/settings_favourite_list_link" />
+    </PreferenceScreen>
+
     <PreferenceScreen android:title="@string/settings_other"
         search:ignore="true"
         android:key="pref_category_other">

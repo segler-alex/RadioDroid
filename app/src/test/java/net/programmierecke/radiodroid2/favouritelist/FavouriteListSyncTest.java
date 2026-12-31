@@ -581,6 +581,60 @@ public class FavouriteListSyncTest {
     }
 
     @Test
+    public void onlyUuidsAndTheirOrderAreAChangeOfAProgramWithItsOwnData() throws Exception {
+        Servers servers = new Servers(A);
+        FavouriteListSync sync = servers.client(A);
+        FavouriteList phone = FavouriteList.create();
+        sync.sync(phone);
+        // another device wrote the list, with a member this program does not know
+        String json = "{\"stations\":[{\"uuid\":\"u1\",\"name\":\"One\",\"url\":\"https://one.example\",\"note\":\"mine\"},"
+                + "{\"uuid\":\"u2\",\"name\":\"Two\",\"url\":\"https://two.example\"}]}";
+        servers.lists.get(A).put(phone.address(), FavouriteListFormat.listEnvelope(phone.seed, json.getBytes(UTF8), 2, FavouriteListFormat.today()));
+        assertEquals(Outcome.DOWNLOADED, sync.sync(phone).outcome);
+
+        // the program knows the stations under other names and urls: that is no change
+        phone.setStationsByUuid(Arrays.asList(new FavouriteStation("u1", "One FM (renamed)", "https://other.example/1"),
+                new FavouriteStation("u2", "Two", "")));
+        assertFalse(phone.hasChanges());
+        assertEquals("One", phone.getStations().get(0).getName());
+        assertEquals(Outcome.UNCHANGED, sync.sync(phone).outcome);
+        assertEquals(1, servers.writes());
+
+        // another order, a station more, a station less: each is a change
+        phone.setStationsByUuid(Arrays.asList(new FavouriteStation("u2", "x", ""), new FavouriteStation("u1", "x", "")));
+        assertTrue(phone.hasChanges());
+        phone.setStationsByUuid(Arrays.asList(new FavouriteStation("u1", "x", ""), new FavouriteStation("u2", "x", ""),
+                new FavouriteStation("u3", "Three", "https://three.example")));
+        assertTrue(phone.hasChanges());
+        assertEquals(Outcome.UPLOADED, sync.sync(phone).outcome);
+        String written = new String(FavouriteListFormat.openEnvelope(phone.seed, servers.lists.get(A).get(phone.address())).plainText, UTF8);
+        assertTrue(written, written.contains("\"note\":\"mine\""));
+        assertTrue(written, written.contains("\"name\":\"One\""));
+        assertTrue(written, written.contains("\"name\":\"Three\""));
+        phone.setStationsByUuid(Collections.singletonList(new FavouriteStation("u2", "x", "")));
+        assertTrue(phone.hasChanges());
+        assertEquals(Collections.singletonList("Two"), names(phone.getStations()));
+    }
+
+    @Test
+    public void whatAListSaysAboutAStationIsNotTrusted() {
+        assertTrue(new FavouriteStation("960c7c81-0601-11e8-ae97-52543be04c81", "", "").hasStationUuid());
+        assertTrue(new FavouriteStation("960C7C81-0601-11E8-AE97-52543BE04C81", "", "").hasStationUuid());
+        for (String uuid : new String[]{"", "u1", "960c7c81-0601-11e8-ae97-52543be04c8", "960c7c81-0601-11e8-ae97-52543be04c811",
+                "../../json/vote/960c7c81-0601-11e8-ae97-52543be04c81", "960c7c81-0601-11e8-ae97-52543be04c81?x=1",
+                "960c7c81-0601-11e8-ae97-52543be04c81\n", "960c7c81/0601-11e8-ae97-52543be04c81", "960c7c81-0601-11e8-ae97-52543be04c8g"}) {
+            assertFalse(uuid, new FavouriteStation(uuid, "", "").hasStationUuid());
+        }
+        for (String url : new String[]{"http://a.example/s.mp3", "https://a.example/s", "HTTPS://a.example", "http://"}) {
+            assertEquals(url, new FavouriteStation("u", "", url).getWebUrl());
+        }
+        for (String url : new String[]{"", "file:///sdcard/x.mp3", "content://media/1", "rtsp://a.example", "javascript:alert(1)",
+                " http://a.example", "httpx://a.example", "http:/a.example", "https", null}) {
+            assertEquals("", new FavouriteStation("u", "", url).getWebUrl());
+        }
+    }
+
+    @Test
     public void whatAnotherProgramWroteIsKept() throws Exception {
         Servers servers = new Servers(A);
         FavouriteListSync sync = servers.client(A);

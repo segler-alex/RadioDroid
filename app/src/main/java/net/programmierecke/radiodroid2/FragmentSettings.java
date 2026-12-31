@@ -1,5 +1,7 @@
 package net.programmierecke.radiodroid2;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -8,6 +10,7 @@ import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
@@ -26,6 +29,8 @@ import com.mikepenz.iconics.typeface.library.googlematerial.GoogleMaterial;
 import com.bytehamster.lib.preferencesearch.SearchConfiguration;
 import com.bytehamster.lib.preferencesearch.SearchPreference;
 
+import net.programmierecke.radiodroid2.favouritelist.FavouriteListSync;
+import net.programmierecke.radiodroid2.favouritelist.ServerFavourites;
 import net.programmierecke.radiodroid2.interfaces.IApplicationSelected;
 import net.programmierecke.radiodroid2.proxy.ProxySettingsDialog;
 
@@ -64,6 +69,7 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         findPreference("pref_category_connectivity").setIcon(Utils.IconicsIcon(getContext(), GoogleMaterial.Icon.gmd_import_export));
         findPreference("pref_category_recordings").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_record_rec));
         findPreference("pref_category_mpd").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_speaker_wireless));
+        findPreference("pref_category_favourite_list").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon.cmd_cloud_sync));
         findPreference("pref_category_other").setIcon(Utils.IconicsIcon(getContext(), CommunityMaterial.Icon2.cmd_information_outline));
     }
 
@@ -142,6 +148,25 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                     return false;
                 }
             });
+        } else if (s.equals("pref_category_favourite_list")) {
+            findPreference("favourite_list_sync").setOnPreferenceClickListener(preference -> {
+                if (ServerFavourites.state(requireContext()) == ServerFavourites.State.ON) {
+                    syncFavouriteList();
+                } else {
+                    new AlertDialog.Builder(requireContext())
+                            .setTitle(R.string.settings_favourite_list)
+                            .setMessage(R.string.favourite_list_explain)
+                            .setPositiveButton(R.string.favourite_list_switch_on, (dialog, which) -> syncFavouriteList())
+                            .setNegativeButton(R.string.action_cancel, null)
+                            .show();
+                }
+                return true;
+            });
+            findPreference("favourite_list_link").setOnPreferenceClickListener(preference -> {
+                showFavouriteListLink();
+                return true;
+            });
+            refreshFavouriteList(null);
         } else if (s.equals("pref_category_other")) {
             findPreference("show_statistics").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
@@ -180,6 +205,104 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 batPref.getParent().removePreference(batPref);
             }
         }
+    }
+
+    /**
+     * The entries of "Favourites on the servers" say what is the case.
+     * @param message what the last sync did, or null
+     */
+    private void refreshFavouriteList(String message) {
+        Preference sync = findPreference("favourite_list_sync");
+        Preference link = findPreference("favourite_list_link");
+        if (sync == null || link == null || getContext() == null) {
+            return;
+        }
+        ServerFavourites.State state = ServerFavourites.state(getContext());
+        if (message != null) {
+            sync.setSummary(message);
+        } else if (state == ServerFavourites.State.ON) {
+            sync.setSummary(R.string.settings_favourite_list_on);
+        } else if (state == ServerFavourites.State.ENDED) {
+            sync.setSummary(R.string.favourite_list_ended);
+        } else {
+            sync.setSummary(R.string.settings_favourite_list_off);
+        }
+        sync.setEnabled(true);
+        link.setEnabled(ServerFavourites.link(getContext()) != null);
+    }
+
+    private void syncFavouriteList() {
+        Preference sync = findPreference("favourite_list_sync");
+        sync.setEnabled(false);
+        sync.setSummary(R.string.settings_favourite_list_running);
+        ServerFavourites.sync((RadioDroidApp) requireActivity().getApplication(), this::onFavouriteListReport);
+    }
+
+    private void onFavouriteListReport(ServerFavourites.Report report) {
+        if (!isAdded()) {
+            return;
+        }
+        if (report.outcome == FavouriteListSync.Outcome.CONFLICT) {
+            refreshFavouriteList(getString(R.string.favourite_list_conflict_title));
+            final RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.favourite_list_conflict_title)
+                    .setMessage(getString(R.string.favourite_list_conflict, radioDroidApp.getFavouriteManager().size(), report.serverCount))
+                    .setPositiveButton(R.string.favourite_list_keep_phone, (dialog, which) -> {
+                        findPreference("favourite_list_sync").setEnabled(false);
+                        ServerFavourites.resolve(radioDroidApp, report, false, this::onFavouriteListReport);
+                    })
+                    .setNegativeButton(R.string.favourite_list_keep_server, (dialog, which) ->
+                            ServerFavourites.resolve(radioDroidApp, report, true, this::onFavouriteListReport))
+                    .setNeutralButton(R.string.action_cancel, null)
+                    .show();
+            return;
+        }
+
+        int text;
+        if (report.changedMeanwhile) {
+            text = R.string.favourite_list_changed_meanwhile;
+        } else if (report.error != null) {
+            switch (report.error.reason) {
+                case NOT_AVAILABLE: text = R.string.favourite_list_error_not_available; break;
+                case TOO_LARGE: text = R.string.favourite_list_error_too_large; break;
+                case LIMIT: text = R.string.favourite_list_error_limit; break;
+                case FULL: text = R.string.favourite_list_error_full; break;
+                case REFUSED: text = R.string.favourite_list_error_refused; break;
+                case BUSY: text = R.string.favourite_list_error_busy; break;
+                case UNREADABLE: text = R.string.favourite_list_error_unreadable; break;
+                case NOT_FOUND: text = R.string.favourite_list_error_not_found; break;
+                default: text = R.string.favourite_list_error_unreachable; break;
+            }
+        } else {
+            switch (report.outcome) {
+                case UPLOADED: text = R.string.favourite_list_uploaded; break;
+                case DOWNLOADED: text = R.string.favourite_list_downloaded; break;
+                case ENDED: text = R.string.favourite_list_ended; break;
+                default: text = R.string.favourite_list_unchanged; break;
+            }
+        }
+        refreshFavouriteList(getString(text));
+        Toast.makeText(getContext(), text, Toast.LENGTH_LONG).show();
+    }
+
+    private void showFavouriteListLink() {
+        final String link = ServerFavourites.link(requireContext());
+        if (link == null) {
+            return;
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.settings_favourite_list_link)
+                .setMessage(getString(R.string.favourite_list_link_warning) + "\n\n" + link)
+                .setPositiveButton(R.string.favourite_list_link_copy, (dialog, which) -> {
+                    ClipboardManager clipboard = (ClipboardManager) requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (clipboard != null) {
+                        clipboard.setPrimaryClip(ClipData.newPlainText("RadioDroid", link));
+                        Toast.makeText(getContext(), R.string.favourite_list_link_copied, Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
     }
 
     /*

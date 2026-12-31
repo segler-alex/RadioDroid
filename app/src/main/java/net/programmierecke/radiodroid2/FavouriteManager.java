@@ -12,6 +12,7 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static java.lang.Math.min;
 
@@ -43,6 +44,32 @@ public class FavouriteManager extends StationSaveManager {
     public void restore(DataRadioStation station, int pos) {
         if (!has(station.StationUuid)) {
             super.restore(station, pos);
+        }
+    }
+
+    /**
+     * Replaces all favourites, for a list that comes from somewhere else.
+     */
+    public void replaceAll(List<DataRadioStation> stations) {
+        List<DataRadioStation> oldStations = listStations;
+        listStations = new ArrayList<>();
+        for (DataRadioStation station : stations) {
+            station.queue = this;
+            listStations.add(station);
+        }
+        Save();
+
+        notifyObservers();
+
+        if (stationStatusListener != null) {
+            for (DataRadioStation station : oldStations) {
+                if (!has(station.StationUuid)) {
+                    stationStatusListener.onStationStatusChanged(station, false);
+                }
+            }
+            for (DataRadioStation station : listStations) {
+                stationStatusListener.onStationStatusChanged(station, true);
+            }
         }
     }
 
