@@ -217,6 +217,54 @@ public final class FavouriteListSync {
         throw new FavouriteListException(Reason.BUSY);
     }
 
+    /**
+     * Ends the list <b>for all devices</b>: the servers replace it by a signed note that it
+     * was ended, and every other device stops using it at its next sync. This can not be
+     * taken back. Every device keeps the stations it has. Ask the user before.
+     * <p>
+     * A program that only wants to stop using the list itself does not call this: it
+     * forgets its stored text.
+     */
+    public void end(FavouriteList list) throws FavouriteListException {
+        if (list.ended) {
+            return;
+        }
+        if (list.counter == 0) {
+            if (list.fromLink) {
+                // never read: it is not known whether there is such a list
+                throw new FavouriteListException(Reason.NOT_FOUND);
+            }
+            // never written: there is nothing to end on a server
+            list.ended = true;
+            return;
+        }
+        String server = knownServer(list.server);
+        if (server == null) {
+            server = serverWithFavouriteLists();
+        }
+        long counter = next(list.counter);
+        for (int round = 0; round < ROUNDS; round++) {
+            byte[] envelope = FavouriteListFormat.deleteEnvelope(list.seed, counter, FavouriteListFormat.today());
+            Answer answer;
+            try {
+                answer = transport.request(server, "/favourites/" + list.address(), envelope);
+            } catch (IOException e) {
+                throw new FavouriteListException(Reason.UNREACHABLE, e.getMessage());
+            }
+            Long known = numberOf(answer, "counter");
+            if (answer.status == 200 || answer.status == 201) {
+                list.ended = true;
+                return;
+            } else if (answer.status == 409 && known != null) {
+                // another device has written since: the end needs a higher counter
+                counter = next(FavouriteListFormat.compareCounters(known, counter) > 0 ? known : counter);
+            } else {
+                throw refusal(answer);
+            }
+        }
+        throw new FavouriteListException(Reason.BUSY);
+    }
+
     /** The counter after this one. The highest one there is stays: a counter is unsigned and must not start again. */
     private static long next(long counter) {
         return counter == -1 ? counter : counter + 1;

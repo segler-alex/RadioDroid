@@ -380,4 +380,14 @@
     <string name="favourite_list_error_busy">Another device changed the list at the same time. Try again.</string>
     <string name="favourite_list_error_unreadable">What the server answered is not this list. Nothing was changed.</string>
     <string name="favourite_list_error_not_found">No server knows this list.</string>
+    <string name="settings_favourite_list_switch_off">Switch off on this phone</string>
+    <string name="settings_favourite_list_switch_off_desc">The list stays on the servers for your other devices</string>
+    <string name="settings_favourite_list_end">End the list for all devices</string>
+    <string name="settings_favourite_list_end_desc">The servers delete the list</string>
+    <string name="favourite_list_switch_off_explain">This phone forgets the list and does not sync any more. The favourites stay on this phone. The list stays on the servers for your other devices.\n\nWithout the link nobody can reach the list any more. If no other device has it and you want to use the list again, copy the link before.</string>
+    <string name="favourite_list_switch_off">Switch off</string>
+    <string name="favourite_list_switched_off">Switched off on this phone.</string>
+    <string name="favourite_list_end_explain">The servers delete the list. Every other device stops syncing and keeps the favourites it has. The favourites on this phone stay too.\n\nThis can not be taken back.</string>
+    <string name="favourite_list_end">End the list</string>
+    <string name="favourite_list_ended_here">The list was ended.</string>
 </resources>

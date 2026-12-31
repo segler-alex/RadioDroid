@@ -409,6 +409,74 @@ public class FavouriteListSyncTest {
     }
 
     @Test
+    public void aListIsEndedForAllDevices() throws Exception {
+        Servers servers = new Servers(A, B);
+        FavouriteListSync sync = servers.client(A, B);
+        FavouriteList phone = FavouriteList.create();
+        phone.setStations(Collections.singletonList(station("one")));
+        sync.sync(phone);
+        FavouriteList tablet = FavouriteList.fromLink(phone.link());
+        sync.sync(tablet);
+        // the tablet has written twice since the phone looked the last time
+        tablet.setStations(Arrays.asList(station("one"), station("two")));
+        sync.sync(tablet);
+        tablet.setStations(Collections.singletonList(station("two")));
+        sync.sync(tablet);
+        assertEquals(3, tablet.counter);
+        assertEquals(1, phone.counter);
+
+        // while the server does not answer the list is not ended
+        servers.down.add(A);
+        try {
+            sync.end(phone);
+            fail("ended without a server");
+        } catch (FavouriteListException e) {
+            assertEquals(Reason.UNREACHABLE, e.reason);
+        }
+        assertFalse(phone.isEnded());
+        servers.down.clear();
+
+        // the end gets a counter above the one of the server, and it goes to the server that has the list
+        sync.end(phone);
+        assertTrue(phone.isEnded());
+        Envelope envelope = FavouriteListFormat.readEnvelope(servers.lists.get(A).get(phone.address()));
+        assertEquals(FavouriteListFormat.TYPE_DELETE, envelope.type);
+        assertEquals(4, envelope.counter);
+        assertTrue(servers.lists.get(B).isEmpty());
+
+        // the other device learns it and keeps its stations
+        assertEquals(Outcome.ENDED, sync.sync(tablet).outcome);
+        assertEquals(Collections.singletonList("two"), names(tablet.getStations()));
+
+        // nothing is sent for a list that is ended, that was never written, or that is only a link
+        servers.requests.clear();
+        sync.end(phone);
+        FavouriteList fresh = FavouriteList.create();
+        sync.end(fresh);
+        assertTrue(fresh.isEnded());
+        try {
+            sync.end(FavouriteList.fromLink(FavouriteList.create().link()));
+            fail("ended a list that was never read");
+        } catch (FavouriteListException e) {
+            assertEquals(Reason.NOT_FOUND, e.reason);
+        }
+        assertTrue(servers.requests.toString(), servers.requests.isEmpty());
+
+        // what a server refuses is told, and the list is not ended
+        FavouriteList other = FavouriteList.create();
+        sync.sync(other);
+        servers.writeStatus = 429;
+        servers.writeBody = "{\"ok\":false,\"message\":\"too many writes today\"}";
+        try {
+            sync.end(other);
+            fail("ended although the server refused");
+        } catch (FavouriteListException e) {
+            assertEquals(Reason.LIMIT, e.reason);
+        }
+        assertFalse(other.isEnded());
+    }
+
+    @Test
     public void aListInUseIsKeptAlive() throws Exception {
         Servers servers = new Servers(A);
         FavouriteListSync sync = servers.client(A);

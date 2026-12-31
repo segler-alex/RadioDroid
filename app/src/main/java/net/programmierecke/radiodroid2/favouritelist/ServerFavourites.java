@@ -259,6 +259,78 @@ public final class ServerFavourites {
         }.execute();
     }
 
+    public interface EndCallback {
+        /** On the main thread. @param error null when the list is ended */
+        void onEnded(FavouriteListException error);
+    }
+
+    /**
+     * This phone forgets the list and exchanges nothing any more. The favourites stay, and
+     * the list stays on the servers for the other devices. Without the link nobody reaches
+     * it any more. Call it on the main thread.
+     */
+    public static void forget(final RadioDroidApp app, final Runnable done) {
+        if (running) {
+            waiting.add(report -> forget(app, done));
+            return;
+        }
+        if (afterChange != null) {
+            handler.removeCallbacks(afterChange);
+            afterChange = null;
+        }
+        openConflict = null;
+        PreferenceManager.getDefaultSharedPreferences(app).edit().remove(KEY_LIST).commit();
+        done.run();
+    }
+
+    /**
+     * Ends the list for all devices, in the background, and forgets it on this phone when
+     * that worked. The favourites stay on every device. It can not be taken back. Call it
+     * on the main thread.
+     */
+    public static void end(final RadioDroidApp app, final EndCallback callback) {
+        if (running) {
+            waiting.add(report -> end(app, callback));
+            return;
+        }
+        final FavouriteList list = load(app);
+        if (list == null) {
+            callback.onEnded(null);
+            return;
+        }
+        running = true;
+        new AsyncTask<Void, Void, FavouriteListException>() {
+            @Override
+            protected FavouriteListException doInBackground(Void... params) {
+                try {
+                    new FavouriteListSync(new OkHttpTransport(app.getHttpClient()), servers()).end(list);
+                    return null;
+                } catch (FavouriteListException e) {
+                    return e;
+                } catch (RuntimeException e) {
+                    return new FavouriteListException(FavouriteListException.Reason.UNREACHABLE, e.toString());
+                }
+            }
+
+            @Override
+            protected void onPostExecute(final FavouriteListException error) {
+                running = false;
+                List<Callback> callbacks = new ArrayList<>(waiting);
+                waiting.clear();
+                if (error == null) {
+                    forget(app, () -> callback.onEnded(null));
+                } else {
+                    callback.onEnded(error);
+                }
+                for (Callback one : callbacks) {
+                    // who asked for an exchange meanwhile: there was none
+                    one.onReport(new Report(null, error != null ? error : new FavouriteListException(FavouriteListException.Reason.NOT_FOUND),
+                            false, list, null, null));
+                }
+            }
+        }.execute();
+    }
+
     /**
      * Decides a conflict. The version of the servers: the favourites of the phone are
      * replaced by it. The version of the phone: it is written to the servers, for all devices.

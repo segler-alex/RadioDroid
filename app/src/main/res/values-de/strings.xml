@@ -273,4 +273,14 @@
     <string name="favourite_list_error_busy">Ein anderes Gerät hat die Liste gleichzeitig geändert. Bitte noch einmal versuchen.</string>
     <string name="favourite_list_error_unreadable">Die Antwort des Servers ist nicht diese Liste. Es wurde nichts geändert.</string>
     <string name="favourite_list_error_not_found">Kein Server kennt diese Liste.</string>
+    <string name="settings_favourite_list_switch_off">Auf diesem Handy ausschalten</string>
+    <string name="settings_favourite_list_switch_off_desc">Die Liste bleibt auf den Servern für deine anderen Geräte</string>
+    <string name="settings_favourite_list_end">Liste für alle Geräte beenden</string>
+    <string name="settings_favourite_list_end_desc">Die Server löschen die Liste</string>
+    <string name="favourite_list_switch_off_explain">Dieses Handy vergisst die Liste und gleicht nicht mehr ab. Die Favoriten bleiben auf diesem Handy. Die Liste bleibt auf den Servern für deine anderen Geräte.\n\nOhne den Link kommt niemand mehr an die Liste. Wenn kein anderes Gerät sie hat und du sie wieder benutzen willst, kopiere vorher den Link.</string>
+    <string name="favourite_list_switch_off">Ausschalten</string>
+    <string name="favourite_list_switched_off">Auf diesem Handy ausgeschaltet.</string>
+    <string name="favourite_list_end_explain">Die Server löschen die Liste. Jedes andere Gerät hört auf abzugleichen und behält die Favoriten, die es hat. Auch die Favoriten auf diesem Handy bleiben.\n\nDas lässt sich nicht zurücknehmen.</string>
+    <string name="favourite_list_end">Liste beenden</string>
+    <string name="favourite_list_ended_here">Die Liste wurde beendet.</string>
 </resources>

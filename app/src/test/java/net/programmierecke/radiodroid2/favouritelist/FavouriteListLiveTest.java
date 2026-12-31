@@ -118,10 +118,19 @@ public class FavouriteListLiveTest {
         }
         assertEquals(4, large.counter);
 
-        // another device ends the list
-        Answer ended = transport.request(server, "/favourites/" + phone.address(),
-                FavouriteListFormat.deleteEnvelope(phone.seed, 5, FavouriteListFormat.today()));
+        // the tablet writes once more and then ends the list, with a counter that is too old for the server
+        phone.setStations(stations(5, "phone"));
+        assertEquals(Outcome.UPLOADED, sync.sync(phone).outcome);
+        assertEquals(5, phone.counter);
+        assertEquals(4, tablet.counter);
+        sync.end(tablet);
+        assertTrue(tablet.isEnded());
+        Answer ended = transport.request(server, "/favourites/" + phone.address(), null);
         assertEquals(200, ended.status);
+        Envelope delete = FavouriteListFormat.openEnvelope(phone.seed, ended.body);
+        assertEquals(FavouriteListFormat.TYPE_DELETE, delete.type);
+        assertEquals(6, delete.counter);
+        phone.setStations(stations(4, "phone"));
         assertEquals(Outcome.ENDED, sync.sync(phone).outcome);
         assertTrue(phone.isEnded());
         assertEquals(4, phone.getStations().size());

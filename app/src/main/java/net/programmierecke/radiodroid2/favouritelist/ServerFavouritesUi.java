@@ -68,26 +68,7 @@ public final class ServerFavouritesUi {
             return R.string.favourite_list_changed_meanwhile;
         }
         if (report.error != null) {
-            switch (report.error.reason) {
-                case NOT_AVAILABLE:
-                    return R.string.favourite_list_error_not_available;
-                case TOO_LARGE:
-                    return R.string.favourite_list_error_too_large;
-                case LIMIT:
-                    return R.string.favourite_list_error_limit;
-                case FULL:
-                    return R.string.favourite_list_error_full;
-                case REFUSED:
-                    return R.string.favourite_list_error_refused;
-                case BUSY:
-                    return R.string.favourite_list_error_busy;
-                case UNREADABLE:
-                    return R.string.favourite_list_error_unreadable;
-                case NOT_FOUND:
-                    return R.string.favourite_list_error_not_found;
-                default:
-                    return R.string.favourite_list_error_unreachable;
-            }
+            return message(report.error);
         }
         switch (report.outcome) {
             case UPLOADED:
@@ -98,6 +79,30 @@ public final class ServerFavouritesUi {
                 return R.string.favourite_list_ended;
             default:
                 return R.string.favourite_list_unchanged;
+        }
+    }
+
+    /** The text that tells why something did not work. */
+    public static int message(FavouriteListException error) {
+        switch (error.reason) {
+            case NOT_AVAILABLE:
+                return R.string.favourite_list_error_not_available;
+            case TOO_LARGE:
+                return R.string.favourite_list_error_too_large;
+            case LIMIT:
+                return R.string.favourite_list_error_limit;
+            case FULL:
+                return R.string.favourite_list_error_full;
+            case REFUSED:
+                return R.string.favourite_list_error_refused;
+            case BUSY:
+                return R.string.favourite_list_error_busy;
+            case UNREADABLE:
+                return R.string.favourite_list_error_unreadable;
+            case NOT_FOUND:
+                return R.string.favourite_list_error_not_found;
+            default:
+                return R.string.favourite_list_error_unreachable;
         }
     }
 }

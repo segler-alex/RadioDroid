@@ -167,6 +167,33 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 showFavouriteListLink();
                 return true;
             });
+            findPreference("favourite_list_off").setOnPreferenceClickListener(preference -> {
+                final RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.settings_favourite_list_switch_off)
+                        .setMessage(R.string.favourite_list_switch_off_explain)
+                        .setPositiveButton(R.string.favourite_list_switch_off, (dialog, which) -> {
+                            setFavouriteListBusy();
+                            ServerFavourites.forget(radioDroidApp, () -> onFavouriteListDone(R.string.favourite_list_switched_off));
+                        })
+                        .setNegativeButton(R.string.action_cancel, null)
+                        .show();
+                return true;
+            });
+            findPreference("favourite_list_end").setOnPreferenceClickListener(preference -> {
+                final RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
+                new AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.settings_favourite_list_end)
+                        .setMessage(R.string.favourite_list_end_explain)
+                        .setPositiveButton(R.string.favourite_list_end, (dialog, which) -> {
+                            setFavouriteListBusy();
+                            ServerFavourites.end(radioDroidApp, error ->
+                                    onFavouriteListDone(error == null ? R.string.favourite_list_ended_here : ServerFavouritesUi.message(error)));
+                        })
+                        .setNegativeButton(R.string.action_cancel, null)
+                        .show();
+                return true;
+            });
             refreshFavouriteList(null);
         } else if (s.equals("pref_category_other")) {
             findPreference("show_statistics").setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
@@ -215,7 +242,9 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     private void refreshFavouriteList(String message) {
         Preference sync = findPreference("favourite_list_sync");
         Preference link = findPreference("favourite_list_link");
-        if (sync == null || link == null || getContext() == null) {
+        Preference off = findPreference("favourite_list_off");
+        Preference end = findPreference("favourite_list_end");
+        if (sync == null || link == null || off == null || end == null || getContext() == null) {
             return;
         }
         ServerFavourites.State state = ServerFavourites.state(getContext());
@@ -230,12 +259,28 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         }
         sync.setEnabled(true);
         link.setEnabled(ServerFavourites.link(getContext()) != null);
+        off.setEnabled(state == ServerFavourites.State.ON);
+        end.setEnabled(state == ServerFavourites.State.ON);
+    }
+
+    /** While the servers are asked, nothing else can be started. */
+    private void setFavouriteListBusy() {
+        for (String key : new String[]{"favourite_list_sync", "favourite_list_link", "favourite_list_off", "favourite_list_end"}) {
+            findPreference(key).setEnabled(false);
+        }
+        findPreference("favourite_list_sync").setSummary(R.string.settings_favourite_list_running);
+    }
+
+    private void onFavouriteListDone(int text) {
+        if (!isAdded()) {
+            return;
+        }
+        refreshFavouriteList(null);
+        Toast.makeText(getContext(), text, Toast.LENGTH_LONG).show();
     }
 
     private void syncFavouriteList() {
-        Preference sync = findPreference("favourite_list_sync");
-        sync.setEnabled(false);
-        sync.setSummary(R.string.settings_favourite_list_running);
+        setFavouriteListBusy();
         ServerFavourites.sync((RadioDroidApp) requireActivity().getApplication(), this::onFavouriteListReport);
     }
 
