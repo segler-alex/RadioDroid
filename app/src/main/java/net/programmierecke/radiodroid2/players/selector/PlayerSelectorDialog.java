@@ -8,6 +8,9 @@ import android.content.IntentFilter;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import androidx.core.content.ContextCompat;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -40,6 +43,7 @@ public class PlayerSelectorDialog extends BottomSheetDialogFragment {
     public static final String FRAGMENT_TAG = "mpd_servers_dialog_fragment";
 
     private MPDClient mpdClient;
+    private boolean askedForLocalNetwork = false;
     private DataRadioStation stationToPlay;
 
     private BroadcastReceiver updateUIReceiver;
@@ -98,6 +102,7 @@ public class PlayerSelectorDialog extends BottomSheetDialogFragment {
             mpdClient.setMPDEnabled(mpdEnabled);
 
             if (mpdEnabled) {
+                requestLocalNetworkPermission();
                 mpdClient.enableAutoUpdate();
             } else {
                 mpdClient.disableAutoUpdate();
@@ -125,11 +130,26 @@ public class PlayerSelectorDialog extends BottomSheetDialogFragment {
     }
 
 
+    // Android 17 and newer ask the user before an app may connect to devices in the local
+    // network, which is where MPD servers are.
+    private void requestLocalNetworkPermission() {
+        final String permission = "android.permission.ACCESS_LOCAL_NETWORK";
+        askedForLocalNetwork = true;
+        if (Build.VERSION.SDK_INT >= 37
+                && ContextCompat.checkSelfPermission(requireContext(), permission) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{permission}, 0);
+        }
+    }
+
     @Override
     public void onResume() {
         super.onResume();
 
         if (mpdClient.isMpdEnabled()) {
+            // only once per dialog: the question of the system pauses and resumes the dialog
+            if (!askedForLocalNetwork) {
+                requestLocalNetworkPermission();
+            }
             mpdClient.enableAutoUpdate();
         }
 

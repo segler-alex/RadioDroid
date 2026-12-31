@@ -25,7 +25,7 @@ android {
 
     flavorDimensions "one"
 
-    compileSdkVersion 33
+    compileSdkVersion "android-37.0"
 
 
     compileOptions {
@@ -48,7 +48,7 @@ android {
     defaultConfig {
         applicationId "net.programmierecke.radiodroid2"
         minSdkVersion 16
-        targetSdkVersion 33
+        targetSdkVersion 37
 
         versionCode 97
         versionName "0.87"

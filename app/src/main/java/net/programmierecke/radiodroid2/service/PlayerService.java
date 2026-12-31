@@ -153,6 +153,8 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
     private long lastPlayStartTime = 0;
 
     private boolean notificationIsActive = false;
+    // true while the service must stay in the foreground although the player does not play yet
+    private boolean keepForeground = false;
 
     final int pendingIntentFlag =  Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0;
 
@@ -618,7 +620,9 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
             downloadRadioIcon();
 
         int result = acquireAudioFocus();
-        if (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
+        // An alarm plays without the audio focus too: Android 17 and newer refuse the focus to a
+        // service that was started by an alarm.
+        if (result == AudioManager.AUDIOFOCUS_REQUEST_GRANTED || isAlarm) {
             // Start playback.
             enableMediaSession();
 
@@ -825,6 +829,20 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
     private int acquireAudioFocus() {
         if (BuildConfig.DEBUG) Log.d(TAG, "acquiring audio focus.");
 
+        // Android 15 and newer give the audio focus only to the app on top and to a running
+        // foreground service, so the service goes to the foreground before it asks.
+        boolean wentToForeground = false;
+        if (Build.VERSION.SDK_INT >= 35 && currentStation != null) {
+            keepForeground = true;
+            try {
+                updateNotification(PlayState.PrePlaying);
+                wentToForeground = true;
+            } catch (RuntimeException e) {
+                Log.e(TAG, "could not go to the foreground before asking for the audio focus", e);
+            }
+            keepForeground = false;
+        }
+
         int result = audioManager.requestAudioFocus(afChangeListener,
                 // Use the music stream.
                 AudioManager.STREAM_MUSIC,
@@ -833,6 +851,10 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
         if (result != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
             Log.e(TAG, "acquiring audio focus failed!");
             toastOnUi(R.string.error_grant_audiofocus);
+            if (wentToForeground && !radioPlayer.isPlaying()) {
+                stopForeground(false);
+                updateNotification();
+            }
         }
 
         return result;
@@ -967,7 +989,7 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
         startForeground(NOTIFY_ID, notification);
         notificationIsActive = true;
 
-        if (currentPlayerState == PlayState.Paused || currentPlayerState == PlayState.Idle) {
+        if (!keepForeground && (currentPlayerState == PlayState.Paused || currentPlayerState == PlayState.Idle)) {
             stopForeground(false); // necessary to make notification dismissible
         }
     }
