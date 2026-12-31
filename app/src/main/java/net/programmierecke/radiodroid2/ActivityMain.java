@@ -869,6 +869,11 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 recreate();
                 return true;
             case R.id.action_add_alarm:
+                RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+                if (radioDroidApp.getHistoryManager().isEmpty()) {
+                    Toast.makeText(this, R.string.notify_alarm_play_station_first, Toast.LENGTH_LONG).show();
+                    return true;
+                }
                 TimePickerFragment newFragment = new TimePickerFragment();
                 newFragment.setCallback(this);
                 newFragment.show(getSupportFragmentManager(), "timePicker");

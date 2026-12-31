@@ -209,6 +209,7 @@
     <string name="notify_unstarred">Station has been removed from favorites</string>
     <string name="notify_deleted_favorites">The favorites have been deleted</string>
     <string name="notify_deleted_history">The history has been deleted</string>
+    <string name="notify_alarm_play_station_first">Play a station first to use it for your alarm.</string>
 
     <string name="notify_open_link_failure">No application found to open the link</string>
 
