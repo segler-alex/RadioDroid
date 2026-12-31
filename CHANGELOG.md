@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Changed
+- The build uses Gradle 8.14 and the Android Gradle plugin 8.13 and runs with Java 17 and 21. Before it needed Java 11, which the build server of F-Droid does not have anymore. Nothing changes in the app: the same Android versions are supported.
 
 ## [0.87] - 2026-12-28
 ### Fixed
