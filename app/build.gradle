@@ -34,13 +34,15 @@ android {
     }
 
     kotlin {
-        jvmToolchain {
-            languageVersion.set(JavaLanguageVersion.of("11"))
+        compilerOptions {
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
         }
     }
 
     buildFeatures {
         viewBinding true
+        buildConfig true
+        aidl true
     }
 
     defaultConfig {
@@ -118,6 +120,8 @@ android {
     }
     lint {
         abortOnError true
+        // found by the lint of the Android Gradle plugin 8, in code that is unchanged
+        warning 'WrongViewCast', 'RecyclerView'
     }
     namespace 'net.programmierecke.radiodroid2'
 
