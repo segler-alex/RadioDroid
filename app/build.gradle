@@ -157,6 +157,8 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:3.12.13'
 
     implementation 'com.google.code.gson:gson:2.9.1'
+    // cryptography of the favourite lists of the servers, the same on every version of Android
+    implementation 'org.bouncycastle:bcprov-jdk15to18:1.87'
     //noinspection GradleDependency 2.8 is newer than 2.71828'
     implementation 'com.squareup.picasso:picasso:2.8'
     //noinspection GradleDependency
