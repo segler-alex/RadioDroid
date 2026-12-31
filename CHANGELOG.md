@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
+### Added
+- Favourites on the servers (settings, "Favourites on the servers"). The favourites can be kept on the Radio Browser servers as a private list, so that they survive a new phone and can be shared with other devices and with the website www.radio-browser.info. The list is encrypted on the phone, the servers can not read it. Once switched on, the app syncs when it is opened and a minute after the favourites were changed. If two devices have changed the list, the app asks which favourites shall stay, nothing is mixed. A second device takes over the list with its link. The link is the secret of the list: who has it can read and change the list. It can be switched off for one phone, or the list can be ended for all devices. It is off until it is switched on.
+
 ### Changed
 - The app targets Android 17 (API level 37, before 13). A current phone does not warn at the install anymore that the app was built for an older version of Android. The oldest supported version is still Android 4.1.
 - On Android 17 and newer the app asks for the access to the local network when MPD is switched on. Without it Android does not let the app reach an MPD server.
