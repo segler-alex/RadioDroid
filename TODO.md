@@ -51,7 +51,9 @@ Work packages for RadioDroid. This file is always written in English.
        (`favouritelist/ServerFavourites.java`, `FragmentSettings.java`). Of a list only
        the uuids are taken; the data of a station comes from the phone or from the
        database of the servers.
-     - 3b, on its own. **Built** (2026-12-31), not tried on a phone yet: the exchange when
+     - 3b, on its own. **Built** (2026-12-31), tried on a phone (Android 17, all four
+       cases: at the start, after a change, a change of the website, the question): the
+       exchange when
        the main screen comes to the front (at most every 15 minutes) and one minute after
        the last change of the favourites. What does not work is not told. A conflict is
        asked by the main screen, also when it was found while the app was not in front
