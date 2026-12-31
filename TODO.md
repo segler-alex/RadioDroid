@@ -14,8 +14,8 @@ Work packages for RadioDroid. This file is always written in English.
 
 ### WP-001: Favourite lists of the servers
 
-- **Status:** open
-- **Branch:** –
+- **Status:** in progress
+- **Branch:** `wp-001-favourite-format` (piece 1, not merged)
 - **Goal:** The favourites of the app can be kept on the Radio Browser servers as a private,
   encrypted list, so that they survive a new phone and can be shared with the website and with
   other devices.
@@ -27,6 +27,8 @@ Work packages for RadioDroid. This file is always written in English.
   1. The format in Java without any screen: the keys from the seed, the envelope, encryption
      and decryption. Checked against the test vectors of the server
      (`docs/favourite-lists-vectors.json`).
+     **Built** (2026-12-31): `favouritelist/FavouriteListFormat.java` with 12 tests that run
+     with `./gradlew testFreeDebugUnitTest`. Nothing in the app uses it yet.
   2. The calls to a server: read, write, and the rule for a conflict (the version of the
      server wins or the user is asked, nothing is merged). Tried against a local server with a
      throwaway database, never against the public servers.
@@ -35,8 +37,10 @@ Work packages for RadioDroid. This file is always written in English.
      before a version of a server replaces them.
   4. A second device: take over a list from a link or a QR code.
 - **Out of scope:** public lists; the pairing of the website (later, as its own package).
-- **Open questions:** which library does the cryptography on old versions of Android; from
-  which version of Android on the feature is offered.
+- **Decided** (2026-12-31): the cryptography comes from BouncyCastle
+  (`bcprov-jdk15to18`), not from the platform, so that it is the same on every version of
+  Android and can be tested without a phone. The release APK grows by 2.3 MB (10.4 to
+  12.7 MB). The feature is offered on every version the app supports.
 - **Acceptance:** a list made on the phone can be read on the website with its link and the
   other way round; a change on one device arrives on the other; a conflict loses no
   favourites without a question.
