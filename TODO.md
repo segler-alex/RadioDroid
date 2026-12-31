@@ -1,0 +1,94 @@
+# TODO
+
+Work packages for RadioDroid. This file is always written in English.
+
+## How to use this file
+
+- A feature is written down here as a work package **before** any code is written.
+- A work package gets the next free number (`WP-001`, `WP-002`, ...). Numbers are never reused.
+- Status is one of: `open`, `in progress`, `done`, `dropped`.
+- Finished packages move to the "Done" section at the bottom. What users see of a change is
+  written into `CHANGELOG.md`.
+
+## Open
+
+### WP-001: Favourite lists of the servers
+
+- **Status:** open
+- **Branch:** –
+- **Goal:** The favourites of the app can be kept on the Radio Browser servers as a private,
+  encrypted list, so that they survive a new phone and can be shared with the website and with
+  other devices.
+- **Background:** The format is the one of the servers, version 1
+  (`docs/favourite-lists.md` in `radiobrowser-api-rust`). The stations are encrypted on the
+  phone, a server stores bytes it can not read. The website and the Rust library
+  `radiobrowser` already use it.
+- **Scope**, proposal (Claude, 2026-12-31), in pieces that are finished one after the other:
+  1. The format in Java without any screen: the keys from the seed, the envelope, encryption
+     and decryption. Checked against the test vectors of the server
+     (`docs/favourite-lists-vectors.json`).
+  2. The calls to a server: read, write, and the rule for a conflict (the version of the
+     server wins or the user is asked, nothing is merged). Tried against a local server with a
+     throwaway database, never against the public servers.
+  3. In the app: switching it on, the exchange when the favourites change and at the start,
+     the question when two devices have changed the list. The local favourites are saved
+     before a version of a server replaces them.
+  4. A second device: take over a list from a link or a QR code.
+- **Out of scope:** public lists; the pairing of the website (later, as its own package).
+- **Open questions:** which library does the cryptography on old versions of Android; from
+  which version of Android on the feature is offered.
+- **Acceptance:** a list made on the phone can be read on the website with its link and the
+  other way round; a change on one device arrives on the other; a conflict loses no
+  favourites without a question.
+
+### WP-002: Streams and devices in the local network on Android 17
+
+- **Status:** open
+- **Branch:** –
+- **Goal:** A station whose stream is in the local network plays on Android 17 and newer.
+- **Background:** Since the app targets Android 17, a connection into the local network needs
+  the permission `ACCESS_LOCAL_NETWORK`. The app asks for it only when MPD is switched on.
+- **Scope:** ask for the permission when a stream in the local network is played; look at
+  Cast in the `play` flavor for the same rule.
+
+### WP-003: Start playing when a Bluetooth headset connects
+
+- **Status:** open
+- **Branch:** –
+- **Goal:** Find out whether this still works on Android 12 and newer, and repair it if not.
+- **Background:** Read in the code, not tried: the broadcasts about Bluetooth connections
+  need the permission `BLUETOOTH_CONNECT` since Android 12, and the app does not ask for it.
+
+### WP-004: The unit tests do not run
+
+- **Status:** open
+- **Branch:** –
+- **Goal:** `./gradlew test` runs the tests in `app/src/test`.
+- **Background:** The tests are written for JUnit 5, the build says `useJUnit()`, so the test
+  tasks find no test.
+
+### WP-005: A finished recording is missing in the list until a reload
+
+- **Status:** open
+- **Branch:** –
+- **Goal:** A recording shows up in the list of the player as soon as it has ended.
+- **Background:** Seen on Android 17. The list is read again when the recording ends, and
+  the new file is not in it yet.
+
+### WP-006: Try the build on an old phone
+
+- **Status:** open
+- **Branch:** –
+- **Goal:** Know that the app still starts and plays on an old version of Android after the
+  change to Gradle 8 and to target 37.
+- **Background:** Tried so far on Android 17 only.
+
+## Done
+
+### Build with Gradle 8 and target Android 17
+
+- **Status:** done (2026-12-31)
+- **Branch:** `gradle-8`, `target-37`, both merged into `master`
+- Gradle 8.14, Android Gradle plugin 8.13, the build runs with Java 17 and 21. Target API
+  level 37, so that Google Play Protect does not warn at the install on a current phone.
+  Tried on a phone with Android 17: install, look, notification, alarm, recording.
