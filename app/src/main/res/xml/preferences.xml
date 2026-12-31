@@ -263,6 +263,30 @@
             android:title="@string/settings_proxy" />
     </PreferenceScreen>
 
+    <PreferenceScreen android:title="@string/settings_favourite_list"
+        search:ignore="true"
+        android:key="pref_category_favourite_list">
+        <Preference
+            android:key="favourite_list_sync"
+            android:title="@string/settings_favourite_list_sync" />
+        <Preference
+            android:key="favourite_list_link"
+            android:summary="@string/settings_favourite_list_link_desc"
+            android:title="@string/settings_favourite_list_link" />
+        <Preference
+            android:key="favourite_list_adopt"
+            android:summary="@string/settings_favourite_list_adopt_desc"
+            android:title="@string/settings_favourite_list_adopt" />
+        <Preference
+            android:key="favourite_list_off"
+            android:summary="@string/settings_favourite_list_switch_off_desc"
+            android:title="@string/settings_favourite_list_switch_off" />
+        <Preference
+            android:key="favourite_list_end"
+            android:summary="@string/settings_favourite_list_end_desc"
+            android:title="@string/settings_favourite_list_end" />
+    </PreferenceScreen>
+
     <PreferenceScreen android:title="@string/settings_other"
         search:ignore="true"
         android:key="pref_category_other">
