@@ -15,7 +15,7 @@ Work packages for RadioDroid. This file is always written in English.
 ### WP-001: Favourite lists of the servers
 
 - **Status:** in progress
-- **Branch:** `wp-001-favourite-format` (pieces 1, 2, 3a and 3b, not merged)
+- **Branch:** `wp-001-favourite-format` (pieces 1, 2, 3a, 3b and 3c, not merged)
 - **Goal:** The favourites of the app can be kept on the Radio Browser servers as a private,
   encrypted list, so that they survive a new phone and can be shared with the website and with
   other devices.
@@ -58,9 +58,11 @@ Work packages for RadioDroid. This file is always written in English.
        the last change of the favourites. What does not work is not told. A conflict is
        asked by the main screen, also when it was found while the app was not in front
        (decided 2026-12-31).
-     - Open for piece 3: there is no way yet to switch it off or to end the list from the
-       app, and no way to get back the favourites that were saved before a version of a
-       server replaced them (they are kept in the preferences under
+     - 3c, switching it off. **Built** (2026-12-31), not tried on a phone yet: "Switch off
+       on this phone" (the phone forgets the list, the list stays on the servers) and "End
+       the list for all devices" (`FavouriteListSync.end()`, tried against a local server).
+     - Open for piece 3: no way to get back the favourites that were saved before a
+       version of a server replaced them (they are kept in the preferences under
        `favourites_before_server_version`).
   4. A second device: take over a list from a link or a QR code.
 - **Out of scope:** public lists; the pairing of the website (later, as its own package).
