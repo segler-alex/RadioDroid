@@ -274,6 +274,10 @@
             android:summary="@string/settings_favourite_list_link_desc"
             android:title="@string/settings_favourite_list_link" />
         <Preference
+            android:key="favourite_list_adopt"
+            android:summary="@string/settings_favourite_list_adopt_desc"
+            android:title="@string/settings_favourite_list_adopt" />
+        <Preference
             android:key="favourite_list_off"
             android:summary="@string/settings_favourite_list_switch_off_desc"
             android:title="@string/settings_favourite_list_switch_off" />

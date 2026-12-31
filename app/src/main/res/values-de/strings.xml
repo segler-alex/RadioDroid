@@ -283,4 +283,11 @@
     <string name="favourite_list_end_explain">Die Server löschen die Liste. Jedes andere Gerät hört auf abzugleichen und behält die Favoriten, die es hat. Auch die Favoriten auf diesem Handy bleiben.\n\nDas lässt sich nicht zurücknehmen.</string>
     <string name="favourite_list_end">Liste beenden</string>
     <string name="favourite_list_ended_here">Die Liste wurde beendet.</string>
+    <string name="settings_favourite_list_adopt">Liste eines anderen Geräts benutzen</string>
+    <string name="settings_favourite_list_adopt_desc">Mit dem Link dieser Liste</string>
+    <string name="favourite_list_adopt_explain">Füge den Link ein, den das andere Gerät oder die Webseite für seine Liste zeigt.\n\nDie Favoriten dieses Handys und die der Liste werden nicht gemischt. Wenn dieses Handy Favoriten hat, wirst du gefragt, welche bleiben sollen.\n\nBenutze nur einen Link von deinen eigenen Geräten oder von Menschen, denen du vertraust: wer den Link hat, kann diese Favoriten sehen und ändern.</string>
+    <string name="favourite_list_adopt_hint">Link der Liste</string>
+    <string name="favourite_list_adopt">Liste benutzen</string>
+    <string name="favourite_list_paste">Einfügen</string>
+    <string name="favourite_list_error_invalid_link">Das ist nicht der Link einer Liste.</string>
 </resources>

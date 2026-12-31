@@ -370,6 +370,41 @@ public class FavouriteListSyncTest {
     }
 
     @Test
+    public void aListOfALinkMeetsFavouritesOfTheDevice() throws Exception {
+        Servers servers = new Servers(A);
+        FavouriteListSync sync = servers.client(A);
+        FavouriteList phone = FavouriteList.create();
+        phone.setStations(Arrays.asList(station("one"), station("two")));
+        sync.sync(phone);
+
+        // a device without favourites takes the ones of the list
+        FavouriteList empty = FavouriteList.fromLink(phone.link());
+        empty.setStationsByUuid(Collections.<FavouriteStation>emptyList());
+        assertEquals(Outcome.DOWNLOADED, sync.sync(empty).outcome);
+        assertEquals(Arrays.asList("one", "two"), names(empty.getStations()));
+
+        // a device with other favourites: nothing is mixed and nothing is written, the user decides
+        FavouriteList other = FavouriteList.fromLink(phone.link());
+        other.setStationsByUuid(Collections.singletonList(station("three")));
+        int writes = servers.writes();
+        Result result = sync.sync(other);
+        assertEquals(Outcome.CONFLICT, result.outcome);
+        assertEquals(Arrays.asList("one", "two"), names(result.conflict.getStations()));
+        assertEquals(Collections.singletonList("three"), names(other.getStations()));
+        assertEquals(writes, servers.writes());
+        // also after it was stored and loaded, as long as it is not decided
+        other = FavouriteList.load(other.save());
+        assertEquals(Outcome.CONFLICT, sync.sync(other).outcome);
+        assertEquals(writes, servers.writes());
+
+        // a device that has the same favourites already has nothing to decide
+        FavouriteList same = FavouriteList.fromLink(phone.link());
+        same.setStationsByUuid(Arrays.asList(station("one"), station("two")));
+        assertEquals(Outcome.UNCHANGED, sync.sync(same).outcome);
+        assertEquals(writes, servers.writes());
+    }
+
+    @Test
     public void nothingGoesToAServerThatOnlyALinkNames() throws Exception {
         Servers servers = new Servers(A, "https://evil.example");
         FavouriteList phone = FavouriteList.create();

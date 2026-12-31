@@ -233,6 +233,15 @@ public final class ServerFavourites {
 
             @Override
             protected void onPostExecute(Report report) {
+                if (report.outcome == FavouriteListSync.Outcome.CONFLICT
+                        && listUuids(report.conflict.getStations()).equals(listUuids(list.getStations()))) {
+                    // The same stations in the same order, only written in another way (a
+                    // name that was changed in the database): for the app that is no
+                    // conflict. The entries of the servers stay.
+                    report.conflict.keepServer(list);
+                    save(app, list);
+                    report = new Report(FavouriteListSync.Outcome.UNCHANGED, null, false, list, null, null);
+                }
                 if (report.outcome == FavouriteListSync.Outcome.DOWNLOADED) {
                     if (!before.equals(uuids(favourites.getList()))) {
                         // Not stored: for the next exchange the servers still have a version
@@ -257,6 +266,38 @@ public final class ServerFavourites {
                 }
             }
         }.execute();
+    }
+
+    /**
+     * Takes the list of another device, from the link it shows, and exchanges at once. If
+     * the phone has no favourites, the ones of the list become its favourites. If it has
+     * some, the report is a conflict that the user decides: nothing is mixed. When the list
+     * can not be read from a server, the phone forgets it again. Call it on the main thread,
+     * and only when no list is switched on.
+     */
+    public static void adopt(final RadioDroidApp app, final String link, final Callback callback) {
+        if (running) {
+            waiting.add(report -> adopt(app, link, callback));
+            return;
+        }
+        FavouriteList list;
+        try {
+            if (state(app) == State.ON) {
+                throw new FavouriteListException(FavouriteListException.Reason.REFUSED, "a list is switched on already");
+            }
+            list = FavouriteList.fromLink(link);
+        } catch (FavouriteListException e) {
+            callback.onReport(new Report(null, e, false, null, null, null));
+            return;
+        }
+        save(app, list);
+        sync(app, report -> {
+            if (report.error != null) {
+                forget(app, () -> callback.onReport(report));
+            } else {
+                callback.onReport(report);
+            }
+        });
     }
 
     public interface EndCallback {
@@ -388,6 +429,14 @@ public final class ServerFavourites {
         List<String> uuids = new ArrayList<>();
         for (DataRadioStation station : stations) {
             uuids.add(station.StationUuid);
+        }
+        return uuids;
+    }
+
+    private static List<String> listUuids(List<FavouriteStation> stations) {
+        List<String> uuids = new ArrayList<>();
+        for (FavouriteStation station : stations) {
+            uuids.add(station.getUuid());
         }
         return uuids;
     }

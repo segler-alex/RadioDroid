@@ -390,4 +390,11 @@
     <string name="favourite_list_end_explain">The servers delete the list. Every other device stops syncing and keeps the favourites it has. The favourites on this phone stay too.\n\nThis can not be taken back.</string>
     <string name="favourite_list_end">End the list</string>
     <string name="favourite_list_ended_here">The list was ended.</string>
+    <string name="settings_favourite_list_adopt">Use the list of another device</string>
+    <string name="settings_favourite_list_adopt_desc">With the link of that list</string>
+    <string name="favourite_list_adopt_explain">Paste the link that the other device or the website shows for its list.\n\nThe favourites of this phone and the ones of the list are not mixed. If this phone has favourites, you are asked which ones shall stay.\n\nUse only a link of your own devices or of people you trust: who has the link can see and change these favourites.</string>
+    <string name="favourite_list_adopt_hint">Link of the list</string>
+    <string name="favourite_list_adopt">Use the list</string>
+    <string name="favourite_list_paste">Paste</string>
+    <string name="favourite_list_error_invalid_link">This is not the link of a list.</string>
 </resources>

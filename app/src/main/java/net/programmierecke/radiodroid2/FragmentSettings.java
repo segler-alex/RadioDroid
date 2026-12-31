@@ -21,7 +21,10 @@ import androidx.preference.PreferenceScreen;
 
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.text.InputType;
 import android.util.Log;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import com.mikepenz.iconics.typeface.library.community.material.CommunityMaterial;
@@ -167,6 +170,10 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 showFavouriteListLink();
                 return true;
             });
+            findPreference("favourite_list_adopt").setOnPreferenceClickListener(preference -> {
+                askFavouriteListLink();
+                return true;
+            });
             findPreference("favourite_list_off").setOnPreferenceClickListener(preference -> {
                 final RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
                 new AlertDialog.Builder(requireContext())
@@ -242,9 +249,10 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
     private void refreshFavouriteList(String message) {
         Preference sync = findPreference("favourite_list_sync");
         Preference link = findPreference("favourite_list_link");
+        Preference adopt = findPreference("favourite_list_adopt");
         Preference off = findPreference("favourite_list_off");
         Preference end = findPreference("favourite_list_end");
-        if (sync == null || link == null || off == null || end == null || getContext() == null) {
+        if (sync == null || link == null || adopt == null || off == null || end == null || getContext() == null) {
             return;
         }
         ServerFavourites.State state = ServerFavourites.state(getContext());
@@ -259,13 +267,14 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         }
         sync.setEnabled(true);
         link.setEnabled(ServerFavourites.link(getContext()) != null);
+        adopt.setEnabled(state != ServerFavourites.State.ON);
         off.setEnabled(state == ServerFavourites.State.ON);
         end.setEnabled(state == ServerFavourites.State.ON);
     }
 
     /** While the servers are asked, nothing else can be started. */
     private void setFavouriteListBusy() {
-        for (String key : new String[]{"favourite_list_sync", "favourite_list_link", "favourite_list_off", "favourite_list_end"}) {
+        for (String key : new String[]{"favourite_list_sync", "favourite_list_link", "favourite_list_adopt", "favourite_list_off", "favourite_list_end"}) {
             findPreference(key).setEnabled(false);
         }
         findPreference("favourite_list_sync").setSummary(R.string.settings_favourite_list_running);
@@ -297,6 +306,40 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         int text = ServerFavouritesUi.message(report);
         refreshFavouriteList(getString(text));
         Toast.makeText(getContext(), text, Toast.LENGTH_LONG).show();
+    }
+
+    /** Asks for the link of the list of another device and takes that list. */
+    private void askFavouriteListLink() {
+        final Context context = requireContext();
+        final EditText input = new EditText(context);
+        // the link is a secret: the keyboard shall not learn it or suggest it
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setHint(R.string.favourite_list_adopt_hint);
+        FrameLayout frame = new FrameLayout(context);
+        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        frame.setPadding(padding, 0, padding, 0);
+        frame.addView(input);
+
+        AlertDialog dialog = new AlertDialog.Builder(context)
+                .setTitle(R.string.settings_favourite_list_adopt)
+                .setMessage(R.string.favourite_list_adopt_explain)
+                .setView(frame)
+                .setPositiveButton(R.string.favourite_list_adopt, (d, which) -> {
+                    setFavouriteListBusy();
+                    ServerFavourites.adopt((RadioDroidApp) requireActivity().getApplication(), input.getText().toString(), this::onFavouriteListReport);
+                })
+                .setNeutralButton(R.string.favourite_list_paste, null)
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+        // set here and not in the builder: the dialog stays open
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(view -> {
+            ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = clipboard == null ? null : clipboard.getPrimaryClip();
+            if (clip != null && clip.getItemCount() > 0) {
+                CharSequence text = clip.getItemAt(0).coerceToText(context);
+                input.setText(text == null ? "" : text.toString().trim());
+            }
+        });
     }
 
     private void showFavouriteListLink() {

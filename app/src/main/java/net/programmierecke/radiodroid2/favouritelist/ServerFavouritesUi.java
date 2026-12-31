@@ -101,6 +101,8 @@ public final class ServerFavouritesUi {
                 return R.string.favourite_list_error_unreadable;
             case NOT_FOUND:
                 return R.string.favourite_list_error_not_found;
+            case INVALID_LINK:
+                return R.string.favourite_list_error_invalid_link;
             default:
                 return R.string.favourite_list_error_unreachable;
         }
