@@ -41,7 +41,9 @@ Work packages for RadioDroid. This file is always written in English.
   3. In the app: switching it on, the exchange when the favourites change and at the start,
      the question when two devices have changed the list. The local favourites are saved
      before a version of a server replaces them. In two pieces:
-     - 3a, by hand. **Built** (2026-12-31), not tried on a phone yet: the entry "Favourites
+     - 3a, by hand. **Built** (2026-12-31). Tried on a phone (Android 17): making the list
+       and opening its link in a browser on the phone, the website shows the favourites.
+       Not tried yet: taking a change of another device, the question. The entry "Favourites
        on the servers" in the settings with "Sync favourites now" (makes the list at the
        first time, asks when two devices have changed it) and "Link of the list"
        (`favouritelist/ServerFavourites.java`, `FragmentSettings.java`). Of a list only
