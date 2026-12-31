@@ -15,7 +15,7 @@ Work packages for RadioDroid. This file is always written in English.
 ### WP-001: Favourite lists of the servers
 
 - **Status:** in progress
-- **Branch:** `wp-001-favourite-format` (pieces 1 and 2, not merged)
+- **Branch:** `wp-001-favourite-format` (pieces 1, 2 and 3a, not merged)
 - **Goal:** The favourites of the app can be kept on the Radio Browser servers as a private,
   encrypted list, so that they survive a new phone and can be shared with the website and with
   other devices.
@@ -40,7 +40,18 @@ Work packages for RadioDroid. This file is always written in English.
      `RADIODROID_FAVOURITES_TEST_SERVER` names one). Nothing in the app uses it yet.
   3. In the app: switching it on, the exchange when the favourites change and at the start,
      the question when two devices have changed the list. The local favourites are saved
-     before a version of a server replaces them.
+     before a version of a server replaces them. In two pieces:
+     - 3a, by hand. **Built** (2026-12-31), not tried on a phone yet: the entry "Favourites
+       on the servers" in the settings with "Sync favourites now" (makes the list at the
+       first time, asks when two devices have changed it) and "Link of the list"
+       (`favouritelist/ServerFavourites.java`, `FragmentSettings.java`). Of a list only
+       the uuids are taken; the data of a station comes from the phone or from the
+       database of the servers.
+     - 3b, on its own: the exchange at the start of the app and when the favourites change.
+     - Open for piece 3: there is no way yet to switch it off or to end the list from the
+       app, and no way to get back the favourites that were saved before a version of a
+       server replaced them (they are kept in the preferences under
+       `favourites_before_server_version`).
   4. A second device: take over a list from a link or a QR code.
 - **Out of scope:** public lists; the pairing of the website (later, as its own package).
 - **Decided** (2026-12-31): the cryptography comes from BouncyCastle
