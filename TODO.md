@@ -66,7 +66,7 @@ Work packages for RadioDroid. This file is always written in English.
        version of a server replaced them (they are kept in the preferences under
        `favourites_before_server_version`).
   4. A second device: take over a list from a link.
-     **Built** (2026-12-31), not tried on a phone yet: "Use the list of another device" in
+     **Built** (2026-12-31), works on a phone (Android 17): "Use the list of another device" in
      the settings, the link is pasted. A phone with favourites gets the question which ones
      shall stay. No QR scanner (decided 2026-12-31): it would need the camera permission
      and a scanner library, and the camera app of a phone reads the QR code of the website
