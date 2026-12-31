@@ -31,6 +31,7 @@ import com.bytehamster.lib.preferencesearch.SearchPreference;
 
 import net.programmierecke.radiodroid2.favouritelist.FavouriteListSync;
 import net.programmierecke.radiodroid2.favouritelist.ServerFavourites;
+import net.programmierecke.radiodroid2.favouritelist.ServerFavouritesUi;
 import net.programmierecke.radiodroid2.interfaces.IApplicationSelected;
 import net.programmierecke.radiodroid2.proxy.ProxySettingsDialog;
 
@@ -244,44 +245,11 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
         }
         if (report.outcome == FavouriteListSync.Outcome.CONFLICT) {
             refreshFavouriteList(getString(R.string.favourite_list_conflict_title));
-            final RadioDroidApp radioDroidApp = (RadioDroidApp) requireActivity().getApplication();
-            new AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.favourite_list_conflict_title)
-                    .setMessage(getString(R.string.favourite_list_conflict, radioDroidApp.getFavouriteManager().size(), report.serverCount))
-                    .setPositiveButton(R.string.favourite_list_keep_phone, (dialog, which) -> {
-                        findPreference("favourite_list_sync").setEnabled(false);
-                        ServerFavourites.resolve(radioDroidApp, report, false, this::onFavouriteListReport);
-                    })
-                    .setNegativeButton(R.string.favourite_list_keep_server, (dialog, which) ->
-                            ServerFavourites.resolve(radioDroidApp, report, true, this::onFavouriteListReport))
-                    .setNeutralButton(R.string.action_cancel, null)
-                    .show();
+            ServerFavouritesUi.askConflict(requireContext(), (RadioDroidApp) requireActivity().getApplication(), report, this::onFavouriteListReport);
             return;
         }
 
-        int text;
-        if (report.changedMeanwhile) {
-            text = R.string.favourite_list_changed_meanwhile;
-        } else if (report.error != null) {
-            switch (report.error.reason) {
-                case NOT_AVAILABLE: text = R.string.favourite_list_error_not_available; break;
-                case TOO_LARGE: text = R.string.favourite_list_error_too_large; break;
-                case LIMIT: text = R.string.favourite_list_error_limit; break;
-                case FULL: text = R.string.favourite_list_error_full; break;
-                case REFUSED: text = R.string.favourite_list_error_refused; break;
-                case BUSY: text = R.string.favourite_list_error_busy; break;
-                case UNREADABLE: text = R.string.favourite_list_error_unreadable; break;
-                case NOT_FOUND: text = R.string.favourite_list_error_not_found; break;
-                default: text = R.string.favourite_list_error_unreachable; break;
-            }
-        } else {
-            switch (report.outcome) {
-                case UPLOADED: text = R.string.favourite_list_uploaded; break;
-                case DOWNLOADED: text = R.string.favourite_list_downloaded; break;
-                case ENDED: text = R.string.favourite_list_ended; break;
-                default: text = R.string.favourite_list_unchanged; break;
-            }
-        }
+        int text = ServerFavouritesUi.message(report);
         refreshFavouriteList(getString(text));
         Toast.makeText(getContext(), text, Toast.LENGTH_LONG).show();
     }

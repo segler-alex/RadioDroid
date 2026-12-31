@@ -65,6 +65,9 @@ import com.rustamg.filedialogs.SaveFileDialog;
 import net.programmierecke.radiodroid2.alarm.FragmentAlarm;
 import net.programmierecke.radiodroid2.alarm.TimePickerFragment;
 import net.programmierecke.radiodroid2.cast.CastAwareActivity;
+import net.programmierecke.radiodroid2.favouritelist.FavouriteListSync;
+import net.programmierecke.radiodroid2.favouritelist.ServerFavourites;
+import net.programmierecke.radiodroid2.favouritelist.ServerFavouritesUi;
 import net.programmierecke.radiodroid2.interfaces.IFragmentSearchable;
 import net.programmierecke.radiodroid2.players.PlayState;
 import net.programmierecke.radiodroid2.players.PlayStationTask;
@@ -510,6 +513,23 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
     }
 
+    /** What an exchange of the favourite list of the servers shows when nobody asked for it */
+    private final ServerFavourites.Foreground favouriteListScreen = new ServerFavourites.Foreground() {
+        @Override
+        public void onConflict(ServerFavourites.Report report) {
+            ServerFavouritesUi.askConflict(ActivityMain.this, (RadioDroidApp) getApplication(), report, this::onTaken);
+        }
+
+        @Override
+        public void onTaken(ServerFavourites.Report report) {
+            if (report.outcome == FavouriteListSync.Outcome.CONFLICT) {
+                onConflict(report);
+            } else {
+                Toast.makeText(getApplicationContext(), ServerFavouritesUi.message(report), Toast.LENGTH_LONG).show();
+            }
+        }
+    };
+
     @Override
     protected void onPause() {
         SharedPreferences.Editor ed = sharedPref.edit();
@@ -521,6 +541,9 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
 
         LocalBroadcastManager.getInstance(this).unregisterReceiver(broadcastReceiver);
+
+        ServerFavouritesUi.onPause();
+        ServerFavourites.onBackground();
 
         super.onPause();
 
@@ -593,6 +616,8 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         CastHandler castHandler = ((RadioDroidApp) getApplication()).getCastHandler();
         castHandler.onResume();
         castHandler.setActivity(this);
+
+        ServerFavourites.onForeground((RadioDroidApp) getApplication(), favouriteListScreen);
 
         if (playerBottomSheet.getState() == BottomSheetBehavior.STATE_EXPANDED) {
             appBarLayout.setExpanded(false);

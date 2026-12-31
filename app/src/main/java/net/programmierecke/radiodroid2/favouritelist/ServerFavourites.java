@@ -3,6 +3,9 @@ package net.programmierecke.radiodroid2.favouritelist;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.preference.PreferenceManager;
 
 import net.programmierecke.radiodroid2.FavouriteManager;
@@ -76,7 +79,94 @@ public final class ServerFavourites {
         void onReport(Report report);
     }
 
+    /** The main screen of the app, while it is in front */
+    public interface Foreground {
+        /** An exchange that nobody asked for found a conflict: the user has to decide it. */
+        void onConflict(Report report);
+
+        /** An exchange that nobody asked for has changed the favourites, or found the list ended. */
+        void onTaken(Report report);
+    }
+
+    /** an exchange on its own, when the app comes to the front: not more often than this */
+    private static final long FOREGROUND_INTERVAL_MS = 15 * 60 * 1000;
+    /**
+     * an exchange on its own, this long after the last change of the favourites: the servers
+     * take a limited number of writes of a list per day, and one change seldom comes alone
+     */
+    private static final long CHANGE_DELAY_MS = 60 * 1000;
+
+    // all of these are used on the main thread only
+    private static final Handler handler = new Handler(Looper.getMainLooper());
+    private static Runnable afterChange;
+    private static boolean running;
+    private static final List<Callback> waiting = new ArrayList<>();
+    private static boolean taking;
+    private static boolean observing;
+    private static long lastOnItsOwn;
+    private static Foreground foreground;
+    private static Report openConflict;
+
     private ServerFavourites() {
+    }
+
+    /**
+     * The main screen came to the front. From now on the favourites are exchanged on their
+     * own, if a list is switched on: now, when the last time is a while ago, and some time
+     * after every change of the favourites.
+     */
+    public static void onForeground(final RadioDroidApp app, Foreground screen) {
+        foreground = screen;
+        if (!observing) {
+            observing = true;
+            app.getFavouriteManager().addObserver((observable, arg) -> {
+                if (!taking) {
+                    if (afterChange != null) {
+                        handler.removeCallbacks(afterChange);
+                    }
+                    afterChange = () -> syncOnItsOwn(app);
+                    handler.postDelayed(afterChange, CHANGE_DELAY_MS);
+                }
+            });
+        }
+        if (openConflict != null) {
+            Report report = openConflict;
+            openConflict = null;
+            screen.onConflict(report);
+        } else if (lastOnItsOwn == 0 || SystemClock.elapsedRealtime() - lastOnItsOwn >= FOREGROUND_INTERVAL_MS) {
+            syncOnItsOwn(app);
+        }
+    }
+
+    /** The main screen is not in front any more. */
+    public static void onBackground() {
+        foreground = null;
+    }
+
+    /** A conflict that was not decided: the main screen asks again when it is in front the next time. */
+    public static void askAgain(Report report) {
+        openConflict = report;
+    }
+
+    /** An exchange that nobody asked for. It never makes a list, and what does not work is not told. */
+    private static void syncOnItsOwn(RadioDroidApp app) {
+        if (state(app) != State.ON || !Utils.hasAnyConnection(app)) {
+            return;
+        }
+        lastOnItsOwn = SystemClock.elapsedRealtime();
+        sync(app, report -> {
+            if (report.outcome == FavouriteListSync.Outcome.CONFLICT) {
+                if (foreground != null) {
+                    foreground.onConflict(report);
+                } else {
+                    openConflict = report;
+                }
+            } else if (report.outcome == FavouriteListSync.Outcome.DOWNLOADED || report.outcome == FavouriteListSync.Outcome.ENDED) {
+                if (foreground != null) {
+                    foreground.onTaken(report);
+                }
+            }
+        });
     }
 
     public static State state(Context context) {
@@ -99,6 +189,15 @@ public final class ServerFavourites {
      * the main thread.
      */
     public static void sync(final RadioDroidApp app, final Callback callback) {
+        if (running) {
+            // one at a time: who asks meanwhile gets what the running one finds
+            waiting.add(callback);
+            return;
+        }
+        if (afterChange != null) {
+            handler.removeCallbacks(afterChange);
+            afterChange = null;
+        }
         final FavouriteManager favourites = app.getFavouriteManager();
         FavouriteList stored = load(app);
         if (stored == null || stored.isEnded()) {
@@ -111,6 +210,7 @@ public final class ServerFavourites {
         final List<String> before = uuids(favourites.getList());
         list.setStationsByUuid(fromFavourites(favourites.getList()));
 
+        running = true;
         new AsyncTask<Void, Void, Report>() {
             @Override
             protected Report doInBackground(Void... params) {
@@ -148,7 +248,13 @@ public final class ServerFavourites {
                 } else if (report.outcome != null && report.outcome != FavouriteListSync.Outcome.CONFLICT) {
                     save(app, list);
                 }
-                callback.onReport(report);
+                running = false;
+                List<Callback> callbacks = new ArrayList<>(waiting);
+                waiting.clear();
+                callbacks.add(0, callback);
+                for (Callback one : callbacks) {
+                    one.onReport(report);
+                }
             }
         }.execute();
     }
@@ -302,6 +408,11 @@ public final class ServerFavourites {
         if (old != null) {
             preferences.edit().putString(KEY_BEFORE, old).commit();
         }
-        favourites.replaceAll(next);
+        taking = true;
+        try {
+            favourites.replaceAll(next);
+        } finally {
+            taking = false;
+        }
     }
 }
