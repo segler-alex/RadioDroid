@@ -15,7 +15,7 @@ Work packages for RadioDroid. This file is always written in English.
 ### WP-001: Favourite lists of the servers
 
 - **Status:** in progress
-- **Branch:** `wp-001-favourite-format` (pieces 1, 2, 3a, 3b and 3c, not merged)
+- **Branch:** `wp-001-favourite-format` (all pieces, with the changelog entry, not merged)
 - **Goal:** The favourites of the app can be kept on the Radio Browser servers as a private,
   encrypted list, so that they survive a new phone and can be shared with the website and with
   other devices.
@@ -65,7 +65,12 @@ Work packages for RadioDroid. This file is always written in English.
      - Open for piece 3: no way to get back the favourites that were saved before a
        version of a server replaced them (they are kept in the preferences under
        `favourites_before_server_version`).
-  4. A second device: take over a list from a link or a QR code.
+  4. A second device: take over a list from a link.
+     **Built** (2026-12-31), not tried on a phone yet: "Use the list of another device" in
+     the settings, the link is pasted. A phone with favourites gets the question which ones
+     shall stay. No QR scanner (decided 2026-12-31): it would need the camera permission
+     and a scanner library, and the camera app of a phone reads the QR code of the website
+     and gives the link.
 - **Out of scope:** public lists; the pairing of the website (later, as its own package).
 - **Decided** (2026-12-31): the cryptography comes from BouncyCastle
   (`bcprov-jdk15to18`), not from the platform, so that it is the same on every version of
