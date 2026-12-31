@@ -58,8 +58,9 @@ Work packages for RadioDroid. This file is always written in English.
        the last change of the favourites. What does not work is not told. A conflict is
        asked by the main screen, also when it was found while the app was not in front
        (decided 2026-12-31).
-     - 3c, switching it off. **Built** (2026-12-31), not tried on a phone yet: "Switch off
-       on this phone" (the phone forgets the list, the list stays on the servers) and "End
+     - 3c, switching it off. **Built** (2026-12-31). "Switch off on this phone" works on a
+       phone (Android 17), "End the list for all devices" is not tried there yet: "Switch
+       off on this phone" (the phone forgets the list, the list stays on the servers) and "End
        the list for all devices" (`FavouriteListSync.end()`, tried against a local server).
      - Open for piece 3: no way to get back the favourites that were saved before a
        version of a server replaced them (they are kept in the preferences under
