@@ -15,7 +15,7 @@ Work packages for RadioDroid. This file is always written in English.
 ### WP-001: Favourite lists of the servers
 
 - **Status:** in progress
-- **Branch:** `wp-001-favourite-format` (piece 1, not merged)
+- **Branch:** `wp-001-favourite-format` (pieces 1 and 2, not merged)
 - **Goal:** The favourites of the app can be kept on the Radio Browser servers as a private,
   encrypted list, so that they survive a new phone and can be shared with the website and with
   other devices.
@@ -32,6 +32,12 @@ Work packages for RadioDroid. This file is always written in English.
   2. The calls to a server: read, write, and the rule for a conflict (the version of the
      server wins or the user is asked, nothing is merged). Tried against a local server with a
      throwaway database, never against the public servers.
+     **Built** (2026-12-31): `FavouriteList` (the secret, the stations of the device and what
+     is known about the copy of the servers, stored as one text, the link),
+     `FavouriteListSync` (the exchange and its outcomes: unchanged, uploaded, downloaded,
+     conflict, ended) and `OkHttpTransport`. 23 tests against servers in memory, and
+     `FavouriteListLiveTest` against a local server (it runs only when
+     `RADIODROID_FAVOURITES_TEST_SERVER` names one). Nothing in the app uses it yet.
   3. In the app: switching it on, the exchange when the favourites change and at the start,
      the question when two devices have changed the list. The local favourites are saved
      before a version of a server replaces them.
