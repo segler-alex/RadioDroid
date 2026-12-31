@@ -18,6 +18,16 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.os.Build;
+import android.util.TypedValue;
+import android.view.Gravity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.TimePicker;
@@ -160,6 +170,27 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         }
         setTheme(Utils.getThemeResId(this));
         setContentView(R.layout.layout_main);
+
+        if (Build.VERSION.SDK_INT >= 35) {
+            // Android 15 and newer draw the app under the status bar and the navigation bar.
+            // The content stays between the bars and the bars look as before: the status bar in
+            // the color of the toolbar, the navigation bar black.
+            final View content = findViewById(R.id.main_content);
+            final TypedValue colorPrimary = new TypedValue();
+            getTheme().resolveAttribute(R.attr.colorPrimary, colorPrimary, true);
+            final LayerDrawable bars = new LayerDrawable(new Drawable[]{
+                    new ColorDrawable(colorPrimary.data), new ColorDrawable(Color.BLACK)});
+            bars.setLayerGravity(1, Gravity.BOTTOM);
+            bars.setLayerHeight(1, 0);
+            content.setBackground(bars);
+            ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
+                final Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                        | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
+                bars.setLayerHeight(1, insets.bottom);
+                view.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+                return WindowInsetsCompat.CONSUMED;
+            });
+        }
 
         Log.d(TAG, "FilesDir: "+getFilesDir().getAbsolutePath());
         Log.d(TAG, "CacheDir: "+getCacheDir().getAbsolutePath());

@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 ### Changed
+- The app targets Android 17 (API level 37, before 13). A current phone does not warn at the install anymore that the app was built for an older version of Android. The oldest supported version is still Android 4.1.
+- On Android 17 and newer the app asks for the access to the local network when MPD is switched on. Without it Android does not let the app reach an MPD server.
 - The build uses Gradle 8.14 and the Android Gradle plugin 8.13 and runs with Java 17 and 21. Before it needed Java 11, which the build server of F-Droid does not have anymore. Nothing changes in the app: the same Android versions are supported.
 
 ## [0.87] - 2026-12-28
