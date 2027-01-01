@@ -157,6 +157,21 @@ Work packages for RadioDroid. This file is always written in English.
 - **Proposal:** skip a station of the file whose uuid is in the list already (one check
   in the loop).
 
+### WP-022: An alarm is one hour off after a change of the clock
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #990 (2021, version 0.84). Read in the code, not tried.
+- `RadioAlarmManager` finds the next time of an alarm by adding `ONE_DAY_IN_MILLIS`
+  (24 hours) to a `Calendar`: once when the time of today has passed, and once per day
+  while it looks for the next chosen weekday. Across a change between summer and winter
+  time a day has 23 or 25 hours, so the alarm is set one hour late or early.
+- As read, this hits an alarm that is set before the change of the clock and rings after
+  it. The issue describes it as lasting. That was not confirmed.
+- Seen while reading, same place: the comment says "add 1 min, to ignore already fired
+  events", the code adds 60 milliseconds.
+- **Proposal:** `calendar.add(Calendar.DAY_OF_MONTH, 1)` in both places (two lines). It
+  can be tried by setting the clock of a phone to the evening before a change.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
