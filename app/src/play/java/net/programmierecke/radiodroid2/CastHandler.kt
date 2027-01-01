@@ -1,10 +1,15 @@
 package net.programmierecke.radiodroid2
 
+import android.app.Activity
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.android.gms.cast.MediaInfo
 import com.google.android.gms.cast.MediaMetadata
 import com.google.android.gms.cast.framework.*
@@ -124,6 +129,8 @@ public class CastHandler {
 
     companion object {
         private const val TAG = "CastHandler"
+        // not one of the request codes of ActivityMain: nothing is done with the answer
+        private const val PERM_REQ_LOCAL_NETWORK = 37
     }
 
     private var castState: CastState = CastUnavailable
@@ -158,9 +165,27 @@ public class CastHandler {
                 castState.sessionManager.addSessionManagerListener(castState.sessionManagerListener)
 
                 this.castState = castState
+
+                (context as? Activity)?.let { requestLocalNetworkPermission(it) }
             }
         } catch (e: Exception) {
             Log.e(TAG, e.toString())
+        }
+    }
+
+    // Android 17 and newer ask the user before an app may connect to devices in the local
+    // network. Cast devices are found there: without the permission none is found and the
+    // Cast button does not show. Asked once per start of the app.
+    private var askedForLocalNetwork = false
+
+    private fun requestLocalNetworkPermission(activity: Activity) {
+        val permission = "android.permission.ACCESS_LOCAL_NETWORK"
+        if (askedForLocalNetwork || Build.VERSION.SDK_INT < 37) {
+            return
+        }
+        askedForLocalNetwork = true
+        if (ContextCompat.checkSelfPermission(activity, permission) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(activity, arrayOf(permission), PERM_REQ_LOCAL_NETWORK)
         }
     }
 
