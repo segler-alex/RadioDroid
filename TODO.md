@@ -79,6 +79,21 @@ Work packages for RadioDroid. This file is always written in English.
 - **To decide before building:** what a second file with the same name is called (for
   example a number at the end), and whether the time in the name gets seconds.
 
+### WP-017: The names of the countries are English in every language
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #795 (2020). Read in the code, not tried.
+- `CountryCodeDictionary` reads `res/raw/countries.json`, one list with English names,
+  and `FragmentCategories` shows the name for the country code of an entry. The names are
+  not part of the translations in `values-<language>/`, so a device in another language
+  shows "Germany" and "Austria" too.
+- **Proposal:** take the name from Android for the language of the device
+  (`new Locale("", code).getDisplayCountry()`) and keep the list as the fallback for a
+  code that Android has no name for. Not tried: what old Android versions return for the
+  codes of the list.
+- **To decide before building:** nothing known yet. The list is sorted by the shown name,
+  so its order will differ between languages.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
