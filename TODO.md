@@ -14,13 +14,14 @@ Work packages for RadioDroid. This file is always written in English.
 
 ### WP-011: The rest of pull request #1174
 
-- **Status:** in progress
-- **Android Auto is removed** (decided by the maintainer, 2027-01-01: it can not be tried
-  here). Branch `wp-011-remove-android-auto` (from `master`): the entries in the manifest
-  that announce Android Auto, the media browser action of the player service,
+- **Status:** open, in pieces
+- **Done: Android Auto is removed** (decided by the maintainer, 2027-01-01: it can not be
+  tried here). Branch `wp-011-remove-android-auto`, merged into `master`: the entries in
+  the manifest that announce Android Auto, the media browser action of the player service,
   `RadioDroidBrowserService`, `RadioDroidBrowser`, `automotive_app_desc.xml`, the icon only
-  they used, and playing by media id. The media session (headset buttons, notification,
-  lock screen) is not touched.
+  they used, and playing by media id. Tried by the maintainer on a phone: pause and next
+  from the lock screen, from the notification and with the buttons of a Bluetooth headset
+  work as before.
 - Open, not decided: the voice search. The request switched on `MEDIA_PLAY_FROM_SEARCH`
   for the main activity, and a voice search without a match in favourites and history
   plays the best match of ten bundled stations (`res/raw/fallback_stations.json`, a
