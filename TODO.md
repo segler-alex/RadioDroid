@@ -12,6 +12,49 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
+### WP-009: Loading favourites from a file loads nothing
+
+- **Status:** open (found 2027-01-01 by reading the code, not tried on a phone)
+- **Goal:** "Load favourites" takes the stations of an M3U file again.
+- **Cause:** Since pull request #1174 (October 2023, first released with 0.88)
+  `StationSaveManager.LoadM3UReader` no longer collects the uuids of the file. It asks the
+  server for every station alone and puts the answer into a list that is `null`; the error
+  is caught and logged. The list of uuids stays empty, so the result is "0 stations
+  loaded". 0.87 collected the uuids and asked the server once for all of them.
+- **Scope (proposal, 2027-01-01):** the loop collects the uuids again, as in 0.87. A test
+  for `LoadM3UReader` with a small file.
+
+### WP-010: "Next" and "previous" can crash or jump between two stations
+
+- **Status:** open (found 2027-01-01 by reading the code, not tried on a phone)
+- **Background:** Since pull request #1174 the player service takes the next station from
+  the list the playing station came from (`DataRadioStation.queue`: favourites, history,
+  or the list of a tab), not always from the favourites.
+- **Problem 1:** `queue` is `null` for a station that comes from a search, an alarm or a
+  link and that is already in the history: the history keeps its own entry and the played
+  object gets no list. `PlayerService.next()` and `previous()` do not check that.
+- **Problem 2:** When the list is the history, playing the next station moves it to the
+  front of the history, and "next" then leads back to the station before.
+- **Scope (proposal, 2027-01-01):** without a list the favourites are used, as in 0.87;
+  what "next" shall do for a station of the history or of a search is to be decided.
+
+### WP-011: The rest of pull request #1174
+
+- **Status:** open (read 2027-01-01, nothing decided)
+- The request switched on, in the manifest, the entries that announce Android Auto and the
+  voice search (`MEDIA_PLAY_FROM_SEARCH`), while the media browser service stays commented
+  out: the player service is named for the media browser, but it is not one. To decide:
+  finish Android Auto or take the entries out again.
+- A voice search without a match in favourites and history plays the best match of ten
+  bundled stations (`res/raw/fallback_stations.json`, a snapshot of 2023).
+- The station name of the full player uses `android:autoSize…` instead of `app:autoSize…`:
+  the automatic text size works only from Android 8 on, the app supports Android 4.1.
+- Opening a recording shows a dialog "Loading..." with fixed English text that is closed
+  at once.
+- Small and fine as they are: the search starts at two letters instead of three, a null
+  check in the history screen, "Countries/Regions" as the name of the tab.
+- Fixed already: the click listener of "About RadioDroid" (WP-007).
+
 ### WP-002: Streams and devices in the local network on Android 17
 
 - **Status:** open
