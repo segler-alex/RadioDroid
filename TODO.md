@@ -12,18 +12,22 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
-### WP-012: The "+" of the alarm screen
-
-- **Status:** in progress
-- **Branch:** `alarm-add-hint` (from `master`)
-- **Found by:** pull request #1271: the "+" of the alarm screen asked for a time and then
-  added an alarm for the station played last; without a history it added nothing and said
-  nothing.
-- **Decided by the maintainer (2027-01-01):** the "+" adds no alarm anymore. It shows a
-  hint that an alarm is added with the alarm clock of a station. The hint is in English and
-  German; other languages show the English text until it is translated.
+Nothing at the moment.
 
 ## Done
+
+### WP-012: The "+" of the alarm screen
+
+- **Status:** done (2027-01-01)
+- **Branch:** `alarm-add-hint`, merged into `master`
+- Found by pull request #1271: the "+" of the alarm screen asked for a time and then added
+  an alarm for the station played last; without a history it added nothing and said
+  nothing.
+- Decided by the maintainer: the "+" adds no alarm anymore. It shows a hint that an alarm
+  is added with the alarm clock of a station. The hint is in English and German; other
+  languages show the English text until it is translated.
+- Tried by the maintainer on a phone: the hint shows, an alarm added at a station is in the
+  list, the time of an alarm can be changed as before.
 
 ### WP-011: The rest of pull request #1174
 
