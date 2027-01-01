@@ -172,6 +172,20 @@ Work packages for RadioDroid. This file is always written in English.
 - **Proposal:** `calendar.add(Calendar.DAY_OF_MONTH, 1)` in both places (two lines). It
   can be tried by setting the clock of a phone to the evening before a change.
 
+### WP-023: The "Lyrics" button asks for an app that is not in the stores anymore
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #995 (2021).
+- A tap on a track of the track history shows "Lyrics" and "Copy Info"
+  (`history/TrackHistoryInfoDialog.java`). "Lyrics" hands artist and title to the app
+  QuickLyric (`com.geecko.QuickLyric`). Without that app a dialog asks whether to get it
+  from the Google Play Store and opens its page there.
+- On 2027-01-01 the pages of QuickLyric at Google Play and at F-Droid both answered with
+  404 (only the status was read). So the button leads nowhere for everybody who does not
+  have that app already.
+- **To decide:** what happens with the button, for example to remove it with its dialog
+  and its texts.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
