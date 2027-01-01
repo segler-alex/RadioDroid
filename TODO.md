@@ -14,7 +14,8 @@ Work packages for RadioDroid. This file is always written in English.
 
 ### WP-010: "Next" and "previous" can crash or jump between two stations
 
-- **Status:** open (found 2027-01-01 by reading the code, not tried on a phone)
+- **Status:** in progress (found 2027-01-01 by reading the code, not tried on a phone)
+- **Branch:** `wp-010-next-previous` (from `master`)
 - **Background:** Since pull request #1174 the player service takes the next station from
   the list the playing station came from (`DataRadioStation.queue`: favourites, history,
   or the list of a tab), not always from the favourites.
@@ -23,8 +24,8 @@ Work packages for RadioDroid. This file is always written in English.
   object gets no list. `PlayerService.next()` and `previous()` do not check that.
 - **Problem 2:** When the list is the history, playing the next station moves it to the
   front of the history, and "next" then leads back to the station before.
-- **Scope (proposal, 2027-01-01):** without a list the favourites are used, as in 0.87;
-  what "next" shall do for a station of the history or of a search is to be decided.
+- **Scope:** without a list and for a station of the history the favourites are used, as
+  in 0.87. A station of the favourites or of a tab keeps its list.
 
 ### WP-011: The rest of pull request #1174
 
