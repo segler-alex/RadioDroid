@@ -43,6 +43,9 @@ Work packages for RadioDroid. This file is always written in English.
     added (issue #154), so its address can be outdated. Reading the station again by its
     uuid gives the current address without a click.
   - Whether the setting gets a section of its own in the settings, as the issue asks.
+- **Related:** issue #403. When no server answers, a station does not start, also a
+  favourite whose stream address the app has saved: there is no fallback to the saved
+  address. The answer to the first question above decides this case too.
 
 ## Done
 
