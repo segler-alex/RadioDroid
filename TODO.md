@@ -272,6 +272,20 @@ Work packages for RadioDroid. This file is always written in English.
   (one line). To try: open the row of a favourite in a long list, scroll on and open
   the rows of other stations.
 
+### WP-030: The country of the "Local" tab can not be chosen
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** the issues #1198 (the tab shows another country), #1207 and #1253 (the tab
+  is empty on a tablet and in a car). Read in the code, not tried.
+- `FragmentTabs.getCountryCode()` takes the country of the mobile network, then the one
+  of the SIM card, then the region of the language settings of the device. Without a
+  SIM the region setting decides. When none of the three gives a country, the tab asks
+  for `bycountrycodeexact/` without a code and stays empty.
+- **Proposal:** a setting for the country of the "Local" tab, with "automatic" as it is
+  today as the default.
+- **To decide:** where the country is chosen (the settings, or a button in the empty
+  tab) and what the empty tab says when no country is known.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
