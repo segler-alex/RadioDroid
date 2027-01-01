@@ -32,16 +32,6 @@ Work packages for RadioDroid. This file is always written in English.
 - Fixed already: the click listener of "About RadioDroid" (WP-007), loading favourites from
   a file (WP-009), "next" and "previous" (WP-010).
 
-### WP-002: Streams and devices in the local network on Android 17
-
-- **Status:** open
-- **Branch:** –
-- **Goal:** A station whose stream is in the local network plays on Android 17 and newer.
-- **Background:** Since the app targets Android 17, a connection into the local network needs
-  the permission `ACCESS_LOCAL_NETWORK`. The app asks for it only when MPD is switched on.
-- **Scope:** ask for the permission when a stream in the local network is played. Cast in
-  the `play` flavor is WP-008.
-
 ### WP-005: A finished recording is missing in the list until a reload
 
 - **Status:** open
@@ -51,6 +41,14 @@ Work packages for RadioDroid. This file is always written in English.
   the new file is not in it yet.
 
 ## Done
+
+### WP-002: Streams and devices in the local network on Android 17
+
+- **Status:** dropped (2027-01-01)
+- The package wanted the app to ask for the permission `ACCESS_LOCAL_NETWORK` when a stream
+  in the local network is played. Dropped: the app plays stations of the Radio Browser
+  servers only, and those are not in a private network. MPD asks for the permission
+  already, Cast since WP-008.
 
 ### WP-003: Start playing when a Bluetooth headset connects
 
