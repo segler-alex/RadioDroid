@@ -186,6 +186,19 @@ Work packages for RadioDroid. This file is always written in English.
 - **To decide:** what happens with the button, for example to remove it with its dialog
   and its texts.
 
+### WP-024: Station icons in the SVG format are not shown
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #1023 (2021), also seen in issue #951. Read in the code, not tried.
+- The app loads icons with Picasso 2.8 (`Picasso.get().load(station.IconUrl)`), which
+  reads PNG, JPEG, GIF and WebP. For an icon in the SVG format the row of the station
+  shows the placeholder. The website shows these icons.
+- Not counted: how many stations of the database have an SVG icon.
+- **To decide before building:** whether it is worth one more library. An SVG file is
+  XML from a foreign server, so the reader must be safe with a file made to harm:
+  references to other files or addresses inside it, a very large size, deep nesting.
+  Not looked up: which library works with `minSdk` 16.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
