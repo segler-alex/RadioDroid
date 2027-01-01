@@ -205,12 +205,13 @@ public class CastHandler {
 
     fun setActivity(activity: CastAwareActivity?) {
         // Called when the activity resumes, which it also does after the question of
-        // Android: if the permission is there now, Cast starts and the menu gets its button.
+        // Android: if the permission is there now, Cast starts and the activity is built
+        // again. Without that the Cast button stays away until the app comes to the
+        // foreground the next time (seen on Android 17).
         if (waitingForLocalNetwork && activity is Activity && hasLocalNetworkPermission(activity)) {
             onCreate(activity)
             if (castState is CastAvailable) {
-                castState.onResume()
-                activity.invalidateOptionsMenuForCast()
+                activity.recreate()
             }
         }
         castState.setActivity(activity)
