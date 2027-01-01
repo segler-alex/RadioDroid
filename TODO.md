@@ -64,11 +64,15 @@ Work packages for RadioDroid. This file is always written in English.
 
 ### WP-004: The unit tests do not run
 
-- **Status:** open
-- **Branch:** –
-- **Goal:** `./gradlew test` runs the tests in `app/src/test`.
-- **Background:** The tests are written for JUnit 5, the build says `useJUnit()`, so the test
-  tasks find no test.
+- **Status:** in progress
+- **Branch:** `wp-004-unit-tests` (from `master`)
+- **Goal:** `./gradlew test` runs all tests in `app/src/test`.
+- **Background:** The build says `useJUnit()`, which runs tests of JUnit 4 only. Two test
+  classes are written for JUnit 5 (`UtilsTest`, `IcyDataSourceTest`) and were never run;
+  the tests of the favourite lists are JUnit 4 and ran.
+- **Scope:** `useJUnitPlatform()` in `app/build.gradle`, one line. The engines for both
+  kinds are in the dependencies already. With it 46 tests run instead of 41, none fails
+  (`FavouriteListLiveTest` is skipped without a test server).
 
 ### WP-005: A finished recording is missing in the list until a reload
 
