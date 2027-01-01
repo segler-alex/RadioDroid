@@ -26,6 +26,24 @@ Work packages for RadioDroid. This file is always written in English.
 - **Proposal:** skip a part without "=" (one check in the loop). Pull request #1269
   contains such a check together with a larger feature; it was left open on purpose.
 
+### WP-014: A setting to switch the click off
+
+- **Status:** open (wanted by the maintainer, 2027-01-01; not cut into pieces and not
+  built yet)
+- **From:** issue #232 (2017), which asks for a privacy setting for the click.
+- **Today:** every time a station starts, the app asks the server for the stream address
+  with `json/url/<uuid>` (`Utils.getRealStationLink()`; used by playing, the alarm, the
+  share action and the external player). That request is what counts as a click. There is
+  no setting for it.
+- **Wanted:** a setting "Send clicks", on by default. With it switched off the app sends
+  no click.
+- **To decide before building:**
+  - Where the stream address comes from when the setting is off. The station data of a
+    list holds one (`StreamUrl`), but a favourite keeps the data from the time it was
+    added (issue #154), so its address can be outdated. Reading the station again by its
+    uuid gives the current address without a click.
+  - Whether the setting gets a section of its own in the settings, as the issue asks.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
