@@ -664,8 +664,8 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
             return;
         }
 
-        setMediaPlaybackState(PlaybackStateCompat.STATE_SKIPPING_TO_NEXT);
-        DataRadioStation station = currentStation.queue.getNextById(currentStation.StationUuid);
+        RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+        DataRadioStation station = radioDroidApp.getFavouriteManager().getNextById(currentStation.StationUuid);
 
         if (station != null) {
             if (radioPlayer.isPlaying()) {
@@ -683,7 +683,8 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
             return;
         }
 
-        DataRadioStation station = currentStation.queue.getPreviousById(currentStation.StationUuid);
+        RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+        DataRadioStation station = radioDroidApp.getFavouriteManager().getPreviousById(currentStation.StationUuid);
         if (station != null) {
             if (radioPlayer.isPlaying()) {
                 playWithoutWarnings(station);
