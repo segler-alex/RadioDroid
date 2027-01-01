@@ -5,6 +5,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.media.audiofx.AudioEffect;
 import android.os.Build;
 import android.os.Bundle;
@@ -12,6 +13,7 @@ import android.os.Bundle;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.preference.Preference;
@@ -433,6 +435,14 @@ public class FragmentSettings extends PreferenceFragmentCompat implements Shared
                 newFragment.setCallback(this);
                 newFragment.show(getActivity().getSupportFragmentManager(), "appPicker");
             }
+        }
+        // Android 12 and newer tell an app about a connected Bluetooth device only with this
+        // permission, and "Resume on Bluetooth connection" needs to be told.
+        if (key.equals("auto_resume_on_bluetooth_a2dp_connection")
+                && sharedPreferences.getBoolean(key, false)
+                && Build.VERSION.SDK_INT >= 31
+                && ContextCompat.checkSelfPermission(requireContext(), "android.permission.BLUETOOTH_CONNECT") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{"android.permission.BLUETOOTH_CONNECT"}, 0);
         }
         if (key.equals("theme_name") || key.equals("circular_icons") || key.equals("bottom_navigation")) {
             if (key.equals("circular_icons"))
