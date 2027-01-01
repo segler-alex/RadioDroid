@@ -30,10 +30,11 @@ Work packages for RadioDroid. This file is always written in English.
   three are as in 0.87 again; the bundled stations are removed. The voice search itself
   was not tried: the assistant of the test phone did not find the app. Tried: the app
   starts and plays a favourite.
-- The station name of the full player uses `android:autoSize…` instead of `app:autoSize…`:
-  the automatic text size works only from Android 8 on, the app supports Android 4.1.
-- Opening a recording shows a dialog "Loading..." with fixed English text that is closed
-  at once.
+- **In progress**, branch `wp-011-text-size-and-dialog` (from `master`): the text view at
+  the top of the full player used `android:autoSize…` instead of `app:autoSize…`, so the
+  automatic text size worked only from Android 8 on (the app supports Android 4.1); and
+  opening a recording showed a dialog "Loading..." that was closed in the same call and
+  never drawn. Both files are as in 0.87 on the branch.
 - Small and fine as they are: the search starts at two letters instead of three, a null
   check in the history screen, "Countries/Regions" as the name of the tab.
 - The field `DataRadioStation.queue` and the code that fills it (`StationSaveManager`,
