@@ -258,6 +258,20 @@ Work packages for RadioDroid. This file is always written in English.
   them on like the title of a plain stream. Not looked up: which frames real stations
   send (for example `TIT2` and `TPE1`).
 
+### WP-029: The "Add to favorites" button is missing for stations that are no favourites
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #1196 (2023), where it looked like a limit of about 100 favourites.
+  There is no such limit. Read in the code, not tried.
+- In the opened row of a station `ItemAdapterStation` hides `buttonBookmark` when the
+  station is a favourite (`setVisibility(View.GONE)`). The other branch only sets the
+  click listener, so the button is never shown again. The rows of a list are reused
+  while scrolling: a row that was opened once for a favourite has no button for every
+  station shown in it later. With many favourites that happens more often.
+- **Proposal:** `holder.buttonBookmark.setVisibility(View.VISIBLE)` in the other branch
+  (one line). To try: open the row of a favourite in a long list, scroll on and open
+  the rows of other stations.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
