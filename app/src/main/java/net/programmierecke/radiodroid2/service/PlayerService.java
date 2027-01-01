@@ -62,7 +62,6 @@ import net.programmierecke.radiodroid2.HistoryManager;
 import net.programmierecke.radiodroid2.IPlayerService;
 import net.programmierecke.radiodroid2.R;
 import net.programmierecke.radiodroid2.RadioDroidApp;
-import net.programmierecke.radiodroid2.StationSaveManager;
 import net.programmierecke.radiodroid2.Utils;
 import net.programmierecke.radiodroid2.history.TrackHistoryEntry;
 import net.programmierecke.radiodroid2.history.TrackHistoryRepository;
@@ -660,24 +659,13 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
         radioPlayer.pause();
     }
 
-    // The list "next" and "previous" walk through: the one the playing station came from.
-    // A station from a search, an alarm or a link has none, and the history is no use here
-    // (playing a station moves it to the front of the history): then the favourites.
-    private StationSaveManager getQueue() {
-        StationSaveManager queue = currentStation.queue;
-        if (queue == null || queue instanceof HistoryManager) {
-            queue = ((RadioDroidApp) getApplication()).getFavouriteManager();
-        }
-        return queue;
-    }
-
     public void next() {
         if (currentStation == null) {
             return;
         }
 
-        setMediaPlaybackState(PlaybackStateCompat.STATE_SKIPPING_TO_NEXT);
-        DataRadioStation station = getQueue().getNextById(currentStation.StationUuid);
+        RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+        DataRadioStation station = radioDroidApp.getFavouriteManager().getNextById(currentStation.StationUuid);
 
         if (station != null) {
             if (radioPlayer.isPlaying()) {
@@ -695,7 +683,8 @@ public class PlayerService extends JobIntentService implements RadioPlayer.Playe
             return;
         }
 
-        DataRadioStation station = getQueue().getPreviousById(currentStation.StationUuid);
+        RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
+        DataRadioStation station = radioDroidApp.getFavouriteManager().getPreviousById(currentStation.StationUuid);
         if (station != null) {
             if (radioPlayer.isPlaying()) {
                 playWithoutWarnings(station);
