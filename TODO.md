@@ -12,7 +12,16 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
-Nothing at the moment.
+### WP-012: The "+" of the alarm screen
+
+- **Status:** in progress
+- **Branch:** `alarm-add-hint` (from `master`)
+- **Found by:** pull request #1271: the "+" of the alarm screen asked for a time and then
+  added an alarm for the station played last; without a history it added nothing and said
+  nothing.
+- **Decided by the maintainer (2027-01-01):** the "+" adds no alarm anymore. It shows a
+  hint that an alarm is added with the alarm clock of a station. The hint is in English and
+  German; other languages show the English text until it is translated.
 
 ## Done
 
