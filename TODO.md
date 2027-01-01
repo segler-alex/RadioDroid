@@ -22,12 +22,14 @@ Work packages for RadioDroid. This file is always written in English.
   they used, and playing by media id. Tried by the maintainer on a phone: pause and next
   from the lock screen, from the notification and with the buttons of a Bluetooth headset
   work as before.
-- **In progress: the voice search as in 0.87** (decided by the maintainer, 2027-01-01).
-  Branch `wp-011-voice-search` (from `master`). The request had switched on
+- **Done: the voice search as in 0.87** (decided by the maintainer, 2027-01-01). Branch
+  `wp-011-voice-search`, merged into `master`. The request had switched on
   `MEDIA_PLAY_FROM_SEARCH` for the main activity, which does not read the query, let a
   search without a match play the closest of ten bundled stations of 2023
   (`res/raw/fallback_stations.json`) and removed the check for "no station found". All
-  three are as in 0.87 on the branch; the bundled stations are removed.
+  three are as in 0.87 again; the bundled stations are removed. The voice search itself
+  was not tried: the assistant of the test phone did not find the app. Tried: the app
+  starts and plays a favourite.
 - The station name of the full player uses `android:autoSize…` instead of `app:autoSize…`:
   the automatic text size works only from Android 8 on, the app supports Android 4.1.
 - Opening a recording shows a dialog "Loading..." with fixed English text that is closed
