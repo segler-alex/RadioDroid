@@ -306,6 +306,20 @@ Work packages for RadioDroid. This file is always written in English.
 - **To look at:** listening only to the network in use (`registerDefaultNetworkCallback`
   exists from Android 7.0 on, older versions need another way).
 
+### WP-032: A favourite is removed by one accidental swipe
+
+- **Status:** open (proposal of 2027-01-02, nothing decided)
+- **From:** issue #1238 (2024): favourites keep disappearing, most likely by a touch
+  while the phone is unlocked. Read in the code, not tried.
+- A swipe to the side on a row of the favourites calls
+  `StationActions.removeFromFavourites()` at once. A bar with "Undo" is shown for six
+  seconds, after that the favourite is gone. There is no question before and no lock.
+- With the favourite lists of the servers the removal travels to the other devices of
+  the user.
+- **To decide:** what makes it harder without getting in the way: a question before
+  the removal, a setting that switches the swipe off, a longer "Undo", or a swipe only
+  after a long press (that one is the drag to reorder today).
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
