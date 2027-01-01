@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - "Resume on Bluetooth connection" works again on Android 12 and newer. The app asks for the permission it needs ("Nearby devices") when the setting is switched on; who has it on already switches it off and on once.
 - Google Play version on Android 17 and newer: the Cast button shows again. The app asks at its start for the access to devices in the local network ("Nearby devices"), without it Android does not let the app find Cast devices. In 0.88 the button was missing.
 
+### Removed
+- The unfinished support for Android Auto. 0.88 announced the app to Android Auto, but the part that offers the stations there was switched off, so it could not work.
+
 ## [0.88] - 2026-12-31
 ### Added
 - Favourites on the servers (settings, "Favourites on the servers"). The favourites can be kept on the Radio Browser servers as a private list, so that they survive a new phone and can be shared with other devices and with the website www.radio-browser.info. The list is encrypted on the phone, the servers can not read it. Once switched on, the app syncs when it is opened and a minute after the favourites were changed. If two devices have changed the list, the app asks which favourites shall stay, nothing is mixed. A second device takes over the list with its link. The link is the secret of the list: who has it can read and change the list. It can be switched off for one phone, or the list can be ended for all devices. It is off until it is switched on.
