@@ -12,40 +12,6 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
-### WP-008: The Cast button is missing on Android 17
-
-- **Status:** in progress
-- **Branch:** `wp-008-cast-local-network` (from `master`)
-- **Goal:** The `play` flavor shows the Cast button again on Android 17 and newer.
-  Reported by the maintainer on 2027-01-01 for 0.88: Cast devices are in the same Wi-Fi, the
-  button does not show.
-- **Cause:** Since the app targets Android 17, Android blocks its access to the local network
-  until the user allows it (`ACCESS_LOCAL_NETWORK`, shown as "Nearby devices"). Cast devices
-  are found in the local network, and the button shows only when one is found. The app asks
-  for the permission only when MPD is switched on. Tried by the maintainer on a phone:
-  with the permission given in the settings of Android the button shows.
-- **Scope:** `CastHandler` of the `play` flavor asks for the permission, once per start of
-  the app, when Google Play services are there and the permission is not given yet. The
-  `free` flavor has no Cast and does not ask.
-- **Out of scope:** the output switcher of Android instead of the own Cast button (it needs
-  no permission, but a newer Cast library), a newer Cast library.
-- **Acceptance:** A fresh install of the `play` flavor on Android 17 asks for "Nearby
-  devices" at the start, and after "Allow" the Cast button shows.
-
-### WP-007: "About RadioDroid" in the settings does nothing
-
-- **Status:** in progress
-- **Branch:** `wp-007-about-screen` (from `master`)
-- **Goal:** A tap on "About RadioDroid" (Settings, Other) opens the About screen again.
-  Reported by the maintainer on 2027-01-01 for 0.88.
-- **Cause:** A pull request of October 2023 (#1174) commented out the click listener of the
-  entry, with the note that `Preference.OnPreferenceClickListener` is deprecated. Deprecated
-  is the class of `android.preference`; the settings use the one of `androidx.preference`,
-  like the entry "Statistics" right above it. The change was in `master` since then, 0.88
-  is the first release that has it.
-- **Scope:** the ten lines in `FragmentSettings.java` are code again. Nothing else.
-- **Acceptance:** the entry opens the About screen with version, git hash and build date.
-
 ### WP-002: Streams and devices in the local network on Android 17
 
 - **Status:** open
@@ -90,6 +56,43 @@ Work packages for RadioDroid. This file is always written in English.
   (WP-001) too: their cryptography and their requests did not run on an old phone.
 
 ## Done
+
+### WP-008: The Cast button is missing on Android 17
+
+- **Status:** done (2027-01-01)
+- **Branch:** `wp-008-cast-local-network`, merged into `master`
+- Reported by the maintainer for 0.88: Cast devices are in the same Wi-Fi, the `play` flavor
+  does not show the Cast button.
+- Cause: since the app targets Android 17, Android blocks its access to the local network
+  until the user allows it (`ACCESS_LOCAL_NETWORK`, shown as "Nearby devices"). Cast devices
+  are found in the local network, and the button shows only when one is found. The app
+  asked for the permission only when MPD is switched on.
+- `CastHandler` of the `play` flavor asks for the permission at the start of the app, on
+  Android 17 and newer, when Google Play services are there and the permission is missing,
+  once per start. Cast is started only when the permission is there, and the main activity
+  is built again once after "Allow". Two things were seen on the phone before that: with
+  Cast started before the permission, and with Cast started right after it, the button
+  stayed away until the phone was rotated or the app came back from the background.
+  The `free` flavor has no Cast and does not ask.
+- Not done: the output switcher of Android instead of the own Cast button, a newer Cast
+  library (21.2.0 is in use).
+- Tried by the maintainer on a phone with Android 17: the question comes, the button shows
+  by itself after "Allow", casting works.
+
+### WP-007: "About RadioDroid" in the settings does nothing
+
+- **Status:** done (2027-01-01)
+- **Branch:** `wp-007-about-screen`, merged into `master`
+- Reported by the maintainer for 0.88: a tap on "About RadioDroid" (Settings, Other) did
+  nothing.
+- Cause: a pull request of October 2023 (#1174) commented out the click listener of the
+  entry, with the note that `Preference.OnPreferenceClickListener` is deprecated. Deprecated
+  is the class of `android.preference`; the settings use the one of `androidx.preference`.
+  The change was in `master` since then, 0.88 is the first release that has it.
+- The ten lines in `FragmentSettings.java` are code again. Tried by the maintainer on a
+  phone: the About screen opens.
+- Open: the other changes of that pull request (22 files) are in 0.88 too and were not
+  looked through.
 
 ### WP-001: Favourite lists of the servers
 
