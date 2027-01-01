@@ -14,13 +14,17 @@ Work packages for RadioDroid. This file is always written in English.
 
 ### WP-011: The rest of pull request #1174
 
-- **Status:** open (read 2027-01-01, nothing decided)
-- The request switched on, in the manifest, the entries that announce Android Auto and the
-  voice search (`MEDIA_PLAY_FROM_SEARCH`), while the media browser service stays commented
-  out: the player service is named for the media browser, but it is not one. To decide:
-  finish Android Auto or take the entries out again.
-- A voice search without a match in favourites and history plays the best match of ten
-  bundled stations (`res/raw/fallback_stations.json`, a snapshot of 2023).
+- **Status:** in progress
+- **Android Auto is removed** (decided by the maintainer, 2027-01-01: it can not be tried
+  here). Branch `wp-011-remove-android-auto` (from `master`): the entries in the manifest
+  that announce Android Auto, the media browser action of the player service,
+  `RadioDroidBrowserService`, `RadioDroidBrowser`, `automotive_app_desc.xml`, the icon only
+  they used, and playing by media id. The media session (headset buttons, notification,
+  lock screen) is not touched.
+- Open, not decided: the voice search. The request switched on `MEDIA_PLAY_FROM_SEARCH`
+  for the main activity, and a voice search without a match in favourites and history
+  plays the best match of ten bundled stations (`res/raw/fallback_stations.json`, a
+  snapshot of 2023).
 - The station name of the full player uses `android:autoSize…` instead of `app:autoSize…`:
   the automatic text size works only from Android 8 on, the app supports Android 4.1.
 - Opening a recording shows a dialog "Loading..." with fixed English text that is closed
