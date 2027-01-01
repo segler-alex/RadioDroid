@@ -7,16 +7,12 @@ import android.os.RemoteException;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.view.KeyEvent;
 
-import androidx.localbroadcastmanager.content.LocalBroadcastManager;
-
 import net.programmierecke.radiodroid2.IPlayerService;
 import net.programmierecke.radiodroid2.RadioDroidApp;
 import net.programmierecke.radiodroid2.station.DataRadioStation;
 import net.programmierecke.radiodroid2.utils.GetRealLinkAndPlayTask;
 
 public class MediaSessionCallback extends MediaSessionCompat.Callback {
-    public static final String BROADCAST_PLAY_STATION_BY_ID = "PLAY_STATION_BY_ID";
-    public static final String EXTRA_STATION_ID = "STATION_ID";
     public static final String ACTION_PLAY_STATION_BY_UUID = "PLAY_STATION_BY_UUID";
     public static final String EXTRA_STATION_UUID = "STATION_UUID";
 
@@ -92,19 +88,6 @@ public class MediaSessionCallback extends MediaSessionCompat.Callback {
             playerService.Stop();
         } catch (RemoteException e) {
             e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void onPlayFromMediaId(String mediaId, Bundle extras) {
-        final String stationId = RadioDroidBrowser.stationIdFromMediaId(mediaId);
-
-        if (!stationId.isEmpty()) {
-            Intent intent = new Intent(BROADCAST_PLAY_STATION_BY_ID);
-            intent.putExtra(EXTRA_STATION_ID, stationId);
-
-            LocalBroadcastManager bm = LocalBroadcastManager.getInstance(context);
-            bm.sendBroadcast(intent);
         }
     }
 
