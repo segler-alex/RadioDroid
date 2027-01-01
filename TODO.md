@@ -66,18 +66,6 @@ Work packages for RadioDroid. This file is always written in English.
 - **Background:** Read in the code, not tried: the broadcasts about Bluetooth connections
   need the permission `BLUETOOTH_CONNECT` since Android 12, and the app does not ask for it.
 
-### WP-004: The unit tests do not run
-
-- **Status:** in progress
-- **Branch:** `wp-004-unit-tests` (from `master`)
-- **Goal:** `./gradlew test` runs all tests in `app/src/test`.
-- **Background:** The build says `useJUnit()`, which runs tests of JUnit 4 only. Two test
-  classes are written for JUnit 5 (`UtilsTest`, `IcyDataSourceTest`) and were never run;
-  the tests of the favourite lists are JUnit 4 and ran.
-- **Scope:** `useJUnitPlatform()` in `app/build.gradle`, one line. The engines for both
-  kinds are in the dependencies already. With it 46 tests run instead of 41, none fails
-  (`FavouriteListLiveTest` is skipped without a test server).
-
 ### WP-005: A finished recording is missing in the list until a reload
 
 - **Status:** open
@@ -96,6 +84,18 @@ Work packages for RadioDroid. This file is always written in English.
   (WP-001) too: their cryptography and their requests did not run on an old phone.
 
 ## Done
+
+### WP-004: The unit tests do not run
+
+- **Status:** done (2027-01-01)
+- **Branch:** `wp-004-unit-tests`, merged into `master`
+- The build said `useJUnit()`, which runs tests of JUnit 4 only. Two test classes are
+  written for JUnit 5 (`UtilsTest`, `IcyDataSourceTest`) and were never run; the tests of
+  the favourite lists are JUnit 4 and ran.
+- `useJUnitPlatform()` in `app/build.gradle`, one line. `./gradlew test` runs 46 tests
+  instead of 41, none fails (`FavouriteListLiveTest` is skipped without a test server).
+- The GitHub workflows were removed the same day on the maintainer's word: the tests are
+  started by hand.
 
 ### WP-009: Loading favourites from a file loads nothing
 
