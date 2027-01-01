@@ -44,11 +44,18 @@ Work packages for RadioDroid. This file is always written in English.
 
 ### WP-003: Start playing when a Bluetooth headset connects
 
-- **Status:** open
-- **Branch:** –
-- **Goal:** Find out whether this still works on Android 12 and newer, and repair it if not.
-- **Background:** Read in the code, not tried: the broadcasts about Bluetooth connections
-  need the permission `BLUETOOTH_CONNECT` since Android 12, and the app does not ask for it.
+- **Status:** in progress
+- **Branch:** `wp-003-bluetooth-resume` (from `master`)
+- **Goal:** With "Resume on Bluetooth connection" switched on (Settings, Player), playback
+  that paused because the Bluetooth headset went away resumes when it comes back.
+- **Background:** Tried by the maintainer on Android 17 (2027-01-01): the app pauses and
+  does not resume. Read in the code: the broadcasts about Bluetooth connections need the
+  permission `BLUETOOTH_CONNECT` since Android 12, and the app did not have it. Releases up
+  to 0.84 targeted Android 10, so this is probably broken since 0.85.
+- **Piece 1:** the manifest names `BLUETOOTH_CONNECT`, and the settings ask for it when
+  the setting is switched on. Nothing else changes.
+- **Open after piece 1:** whether the permission is enough; a user who has the setting on
+  already is not asked.
 
 ### WP-005: A finished recording is missing in the list until a reload
 
