@@ -94,6 +94,23 @@ Work packages for RadioDroid. This file is always written in English.
 - **To decide before building:** nothing known yet. The list is sorted by the shown name,
   so its order will differ between languages.
 
+### WP-018: A theme that follows the dark mode of the system
+
+- **Status:** open (wanted by the maintainer, 2027-01-01; not cut into pieces and not
+  built yet)
+- **From:** issue #852 (2020).
+- Today the theme is chosen by hand: the setting `theme_name` offers "Light" and "Dark",
+  and `Utils.getThemeResId()` returns `MyMaterialTheme` or `MyMaterialTheme_Dark`.
+- **Wanted:** a third choice that takes one of the two existing themes after the dark
+  mode of the system. No new colours.
+- Seen while reading, not tried: the stored value of `theme_name` is the translated text
+  of the entry ("Dark", in German "Dunkel"), and `getThemeResId()` compares it with the
+  text of the current language. After a change of the device language a stored dark
+  theme would not be recognised and the app would be light.
+- **To decide before building:** which choice is the default for a new install and for
+  an existing one, and what old Android versions without a dark mode show for the third
+  choice.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
