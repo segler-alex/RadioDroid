@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 - "About RadioDroid" in the settings opens the About screen again. In 0.88 a tap on it did nothing.
 - "Load favourites" takes the stations of an M3U file again. In 0.88 it loaded none.
+- "Next" and "previous" no longer crash for a station that was started from a search, an alarm or a link, and no longer jump between two stations for one from the history: in these cases they go through the favourites, as before 0.88.
 - Google Play version on Android 17 and newer: the Cast button shows again. The app asks at its start for the access to devices in the local network ("Nearby devices"), without it Android does not let the app find Cast devices. In 0.88 the button was missing.
 
 ## [0.88] - 2026-12-31
