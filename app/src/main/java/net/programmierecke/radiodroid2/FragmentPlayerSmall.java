@@ -229,6 +229,9 @@ public class FragmentPlayerSmall extends Fragment {
     }
 
     private void fullUpdate() {
+        if (!isAdded() || getContext() == null || getView() == null) {
+            return;
+        }
         if (PlayerServiceUtil.isPlaying()) {
             buttonPlay.setImageResource(R.drawable.ic_pause_circle);
             buttonPlay.setContentDescription(getResources().getString(R.string.detail_pause));
