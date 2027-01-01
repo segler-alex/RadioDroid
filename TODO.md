@@ -126,6 +126,25 @@ Work packages for RadioDroid. This file is always written in English.
   of each setting shows its value today, and that the new texts are English in the 22
   translations until somebody translates them.
 
+### WP-020: The app does not control a Chromecast after the start
+
+- **Status:** open (wanted by the maintainer, 2027-01-01; not cut into pieces and not
+  built yet)
+- **From:** issue #906 (the sleep timer does not end a cast station) and issue #647 (the
+  player of the app keeps showing the station played before). Read in the code, not
+  tried.
+- `CastHandler.play()` hands title, address and icon to the Chromecast with
+  `remoteMediaClient.load()`. There is no call that stops or pauses it.
+- The sleep timer of `PlayerService` ends with `stop()`, which stops the player in the
+  phone only.
+- With a Cast connection `Utils.showPlaySelection()` gives the station to the Chromecast
+  and not to `PlayerService`, so the small and the full player do not change.
+- A branch of 2020 with the standard Cast controls is linked in issue #906. It was not
+  merged.
+- **To decide before building:** the first small piece (for example: the sleep timer
+  also stops the Chromecast). It can be tried only with the `play` build and a
+  Chromecast.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
