@@ -12,6 +12,20 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
+### WP-007: "About RadioDroid" in the settings does nothing
+
+- **Status:** in progress
+- **Branch:** `wp-007-about-screen` (from `master`)
+- **Goal:** A tap on "About RadioDroid" (Settings, Other) opens the About screen again.
+  Reported by the maintainer on 2027-01-01 for 0.88.
+- **Cause:** A pull request of October 2023 (#1174) commented out the click listener of the
+  entry, with the note that `Preference.OnPreferenceClickListener` is deprecated. Deprecated
+  is the class of `android.preference`; the settings use the one of `androidx.preference`,
+  like the entry "Statistics" right above it. The change was in `master` since then, 0.88
+  is the first release that has it.
+- **Scope:** the ten lines in `FragmentSettings.java` are code again. Nothing else.
+- **Acceptance:** the entry opens the About screen with version, git hash and build date.
+
 ### WP-002: Streams and devices in the local network on Android 17
 
 - **Status:** open
