@@ -64,6 +64,21 @@ Work packages for RadioDroid. This file is always written in English.
 - **To decide before building:** how the dialog is shown after the question (for example
   only when the activity is resumed again), and how the fix can be tried.
 
+### WP-016: A new recording replaces a file with the same name
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #792 (2020). Read in the code, not tried.
+- `RecordingsManager.record()` builds the file name from the name format of the settings
+  and opens the file with `new FileOutputStream(filePath)`, which replaces an existing
+  file without a question. The time in the name (`timeFormatter`, `HH-mm`) has hours and
+  minutes only.
+- Two cases. Two recordings of the same station in the same minute (the issue). And the
+  name format `${station}_${artist}_${track}` has no date and no time: for a station
+  that sends no titles every recording gets the same name, so each one replaces the one
+  before (seen while reading, nobody reported it).
+- **To decide before building:** what a second file with the same name is called (for
+  example a number at the end), and whether the time in the name gets seconds.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
