@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - "About RadioDroid" in the settings opens the About screen again. In 0.88 a tap on it did nothing.
 - "Load favourites" takes the stations of an M3U file again. In 0.88 it loaded none.
 - "Next" and "previous" go through the favourites again, as before 0.88. In 0.88 they could play stations of another list, jump between two stations or crash.
+- "Resume on Bluetooth connection" works again on Android 12 and newer. The app asks for the permission it needs ("Nearby devices") when the setting is switched on; who has it on already switches it off and on once.
 - Google Play version on Android 17 and newer: the Cast button shows again. The app asks at its start for the access to devices in the local network ("Nearby devices"), without it Android does not let the app find Cast devices. In 0.88 the button was missing.
 
 ## [0.88] - 2026-12-31

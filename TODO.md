@@ -42,21 +42,6 @@ Work packages for RadioDroid. This file is always written in English.
 - **Scope:** ask for the permission when a stream in the local network is played. Cast in
   the `play` flavor is WP-008.
 
-### WP-003: Start playing when a Bluetooth headset connects
-
-- **Status:** in progress
-- **Branch:** `wp-003-bluetooth-resume` (from `master`)
-- **Goal:** With "Resume on Bluetooth connection" switched on (Settings, Player), playback
-  that paused because the Bluetooth headset went away resumes when it comes back.
-- **Background:** Tried by the maintainer on Android 17 (2027-01-01): the app pauses and
-  does not resume. Read in the code: the broadcasts about Bluetooth connections need the
-  permission `BLUETOOTH_CONNECT` since Android 12, and the app did not have it. Releases up
-  to 0.84 targeted Android 10, so this is probably broken since 0.85.
-- **Piece 1:** the manifest names `BLUETOOTH_CONNECT`, and the settings ask for it when
-  the setting is switched on. Nothing else changes.
-- **Open after piece 1:** whether the permission is enough; a user who has the setting on
-  already is not asked.
-
 ### WP-005: A finished recording is missing in the list until a reload
 
 - **Status:** open
@@ -66,6 +51,22 @@ Work packages for RadioDroid. This file is always written in English.
   the new file is not in it yet.
 
 ## Done
+
+### WP-003: Start playing when a Bluetooth headset connects
+
+- **Status:** done (2027-01-01)
+- **Branch:** `wp-003-bluetooth-resume`, merged into `master`
+- With "Resume on Bluetooth connection" switched on (Settings, Player), playback that paused
+  because the Bluetooth headset went away did not resume when it came back. Since Android 12
+  an app is told about a connected Bluetooth device only with the permission
+  `BLUETOOTH_CONNECT`, which the app did not have. Releases up to 0.84 targeted Android 10,
+  so this was probably broken since 0.85.
+- The manifest names `BLUETOOTH_CONNECT`, and the settings ask for it when the setting is
+  switched on. Nothing changed in the receiver or the player.
+- Tried by the maintainer on a phone with Android 17: playback resumes. No question came,
+  because "Nearby devices" was allowed for Cast already; the question itself was not seen.
+- Not done: a user who has the setting on already is not asked. Switching it off and on
+  once asks.
 
 ### WP-006: Try the build on an old phone
 
