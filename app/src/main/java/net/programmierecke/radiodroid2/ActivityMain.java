@@ -1,6 +1,5 @@
 package net.programmierecke.radiodroid2;
 
-import android.app.TimePickerDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -30,7 +29,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.TimePicker;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -63,7 +61,6 @@ import com.rustamg.filedialogs.OpenFileDialog;
 import com.rustamg.filedialogs.SaveFileDialog;
 
 import net.programmierecke.radiodroid2.alarm.FragmentAlarm;
-import net.programmierecke.radiodroid2.alarm.TimePickerFragment;
 import net.programmierecke.radiodroid2.cast.CastAwareActivity;
 import net.programmierecke.radiodroid2.favouritelist.FavouriteListSync;
 import net.programmierecke.radiodroid2.favouritelist.ServerFavourites;
@@ -97,7 +94,6 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         NavigationView.OnNavigationItemSelectedListener,
         BottomNavigationView.OnNavigationItemSelectedListener,
         FileDialog.OnFileSelectedListener,
-        TimePickerDialog.OnTimeSetListener,
         SearchPreferenceResultListener,
         CastAwareActivity {
 
@@ -925,9 +921,7 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
                 recreate();
                 return true;
             case R.id.action_add_alarm:
-                TimePickerFragment newFragment = new TimePickerFragment();
-                newFragment.setCallback(this);
-                newFragment.show(getSupportFragmentManager(), "timePicker");
+                Toast.makeText(this, R.string.notify_alarm_add_at_station, Toast.LENGTH_LONG).show();
                 return true;
         }
         return super.onOptionsItemSelected(menuItem);
@@ -938,17 +932,6 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
             playerBottomSheet.setState(BottomSheetBehavior.STATE_COLLAPSED);
         } else {
             playerBottomSheet.setState(BottomSheetBehavior.STATE_EXPANDED);
-        }
-    }
-
-    @Override
-    public void onTimeSet(TimePicker view, int hourOfDay, int minute) {
-        RadioDroidApp radioDroidApp = (RadioDroidApp) getApplication();
-        HistoryManager historyManager = radioDroidApp.getHistoryManager();
-        Fragment currentFragment = mFragmentManager.getFragments().get(mFragmentManager.getFragments().size() - 2);
-        if (historyManager.size() > 0 && currentFragment instanceof FragmentAlarm) {
-            DataRadioStation station = historyManager.getList().get(0);
-            ((FragmentAlarm) currentFragment).getRam().add(station, hourOfDay, minute);
         }
     }
 

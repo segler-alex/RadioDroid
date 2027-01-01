@@ -116,6 +116,7 @@
     <string name="notify_unstarred">Die Station wurde als Favorit gelöscht.</string>
     <string name="notify_deleted_favorites">Die Favoritenliste wurde gelöscht.</string>
     <string name="notify_deleted_history">Liste der bisher gespielten Sender wurde gelöscht.</string>
+    <string name="notify_alarm_add_at_station">Einen Wecker legst du über das Wecker-Symbol eines Senders an.</string>
 
     <string name="notify_station_removed_from_list">1 entfernt</string>
     <string name="action_station_removed_from_list_undo">Rückgängig</string>
