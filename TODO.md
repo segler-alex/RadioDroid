@@ -145,6 +145,18 @@ Work packages for RadioDroid. This file is always written in English.
   also stops the Chromecast). It can be tried only with the `play` build and a
   Chromecast.
 
+### WP-021: Loading favourites adds stations that are in the list already
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #953 (2021, version 0.84). Read in the code, not tried.
+- "Load favourites" ends in `StationSaveManager.addMultiple()`, which adds every station
+  of the file to the list. It does not look whether a station with the same uuid is in
+  the list already, so a station that was a favourite before is there twice.
+- Not followed: whether such a double entry also goes into the favourite list on the
+  servers.
+- **Proposal:** skip a station of the file whose uuid is in the list already (one check
+  in the loop).
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
