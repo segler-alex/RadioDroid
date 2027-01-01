@@ -211,6 +211,19 @@ Work packages for RadioDroid. This file is always written in English.
 - **Proposal:** `builder.proxyAuthenticator(proxyAuthenticator)` in that line (one
   word). It can be checked with a unit test against a test server that answers 407.
 
+### WP-026: Nothing shows whether the sleep timer is running
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #1054 (2021). Read in the code, not tried.
+- The dialog of the sleep timer (`ActivityMain.changeTimer()`) has a slider, "Apply" and
+  "Clear". With a running timer the slider shows the minutes that are left, without one
+  it shows the duration used last (`sleep_timer_default_minutes`). The two cases look
+  the same, so "Clear" seems to do nothing.
+- Nothing else shows a running timer: the handlers of `PLAYER_SERVICE_TIMER_UPDATE` in
+  both player fragments are commented out.
+- **To decide:** where a running timer is shown, for example in the title of the dialog
+  ("stops in 12 minutes" or "no timer is running") or at the hourglass icon.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
