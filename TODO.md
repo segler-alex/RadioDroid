@@ -24,8 +24,12 @@ Work packages for RadioDroid. This file is always written in English.
   object gets no list. `PlayerService.next()` and `previous()` do not check that.
 - **Problem 2:** When the list is the history, playing the next station moves it to the
   front of the history, and "next" then leads back to the station before.
-- **Scope:** without a list and for a station of the history the favourites are used, as
-  in 0.87. A station of the favourites or of a tab keeps its list.
+- **Problem 3:** Seen by the maintainer on a phone: a station started from the favourites,
+  and "next" played stations that are not favourites. The cause is not known for sure.
+- **Decided (maintainer, 2027-01-01):** "next" and "previous" always go through the
+  favourites, as in 0.87.
+- **Scope:** `next()` and `previous()` of `PlayerService` are the same as in 0.87. The field
+  `DataRadioStation.queue` stays and is not used by them anymore.
 
 ### WP-011: The rest of pull request #1174
 
