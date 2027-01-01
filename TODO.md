@@ -289,6 +289,23 @@ Work packages for RadioDroid. This file is always written in English.
 - **To decide:** where the country is chosen (the settings, or a button in the empty
   tab) and what the empty tab says when no country is known.
 
+### WP-031: The metered connection warning comes on Wi-Fi and stops playing
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #1210 (2024, Android 14). Seen once with the current version on
+  Android 17 (2027-01-01): with the setting "Off-Wi-Fi warning" switched on and Wi-Fi
+  and mobile data both active, the warning came every time and the station did not
+  play, also after "OK". After a restart it did not happen again. The setting is off
+  by default.
+- Read in the code: while a station plays, `ConnectivityChecker.startListening()`
+  registers a callback for all networks (`registerNetworkCallback` with an empty
+  request) and takes every network without `NET_CAPABILITY_NOT_METERED` as the
+  connection in use. A mobile network that is up next to the Wi-Fi then pauses the
+  player and raises the warning, and "OK" starts the same again. That this is the
+  cause is a reading, not measured.
+- **To look at:** listening only to the network in use (`registerDefaultNetworkCallback`
+  exists from Android 7.0 on, older versions need another way).
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
