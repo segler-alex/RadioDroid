@@ -224,6 +224,27 @@ Work packages for RadioDroid. This file is always written in English.
 - **To decide:** where a running timer is shown, for example in the title of the dialog
   ("stops in 12 minutes" or "no timer is running") or at the hourglass icon.
 
+### WP-027: Load a list without station ids by asking the server for each address
+
+- **Status:** open (proposal of 2027-01-01, an idea of the maintainer, nothing decided)
+- **From:** the issues #1085 and #1059 (a list written by hand or by another program
+  loads nothing).
+- Today `StationSaveManager.LoadM3UReader()` takes only the lines `#RADIOBROWSERUUID:`
+  of a file and fetches these stations with `json/stations/byuuid`. An entry without
+  such a line is skipped.
+- **Idea:** for an entry without an id, ask the server with `json/stations/byurl` for
+  its address. A station that is in the database becomes a favourite with the data of
+  the database, an address that is not in the database is skipped. Streams that are not
+  in the database stay out of the app.
+- **To think through before building:**
+  - Only an exact match is found: another scheme (`http`, `https`) or another address of
+    the same station finds nothing. Not tried how much of a foreign list is found.
+  - One request per entry (`byuuid` takes all ids in one request), so a limit for the
+    number of entries is needed.
+  - Every address of the file is sent to a public server, also a private one, for
+    example with a key in it. The user has to know that before the file is loaded.
+  - The user should see how many entries were found.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
