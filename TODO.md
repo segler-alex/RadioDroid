@@ -47,6 +47,23 @@ Work packages for RadioDroid. This file is always written in English.
   favourite whose stream address the app has saved: there is no fallback to the saved
   address. The answer to the first question above decides this case too.
 
+### WP-015: A crash after "Allow" when favourites are saved or loaded the first time
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #778 (2020, version 0.82, Android 6 and 9, with a stack trace). Read in
+  the code, not tried: there was no old phone and no emulator to try it with.
+- `ActivityMain.onRequestPermissionsResult()` calls `SaveFavourites()` or
+  `LoadFavourites()` when the storage permission was granted. Both show a dialog fragment
+  of the library `file-dialogs`. At this moment the state of the activity is saved, so
+  the fragment transaction throws `IllegalStateException: Can not perform this action
+  after onSaveInstanceState`. The stack trace of the issue names exactly this path.
+- Only the first try is hit: the second one finds the permission granted and shows the
+  dialog without the question. And only older Android versions: a current Android does
+  not grant `WRITE_EXTERNAL_STORAGE`, and the app uses the file dialog of the system
+  (`SaveFavouritesSimple()`, `LoadFavouritesSimple()`).
+- **To decide before building:** how the dialog is shown after the question (for example
+  only when the activity is resumed again), and how the fix can be tried.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
