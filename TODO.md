@@ -12,6 +12,26 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
+### WP-008: The Cast button is missing on Android 17
+
+- **Status:** in progress
+- **Branch:** `wp-008-cast-local-network` (from `master`)
+- **Goal:** The `play` flavor shows the Cast button again on Android 17 and newer.
+  Reported by the maintainer on 2027-01-01 for 0.88: Cast devices are in the same Wi-Fi, the
+  button does not show.
+- **Cause:** Since the app targets Android 17, Android blocks its access to the local network
+  until the user allows it (`ACCESS_LOCAL_NETWORK`, shown as "Nearby devices"). Cast devices
+  are found in the local network, and the button shows only when one is found. The app asks
+  for the permission only when MPD is switched on. Tried by the maintainer on a phone:
+  with the permission given in the settings of Android the button shows.
+- **Scope:** `CastHandler` of the `play` flavor asks for the permission, once per start of
+  the app, when Google Play services are there and the permission is not given yet. The
+  `free` flavor has no Cast and does not ask.
+- **Out of scope:** the output switcher of Android instead of the own Cast button (it needs
+  no permission, but a newer Cast library), a newer Cast library.
+- **Acceptance:** A fresh install of the `play` flavor on Android 17 asks for "Nearby
+  devices" at the start, and after "Allow" the Cast button shows.
+
 ### WP-007: "About RadioDroid" in the settings does nothing
 
 - **Status:** in progress
@@ -33,8 +53,8 @@ Work packages for RadioDroid. This file is always written in English.
 - **Goal:** A station whose stream is in the local network plays on Android 17 and newer.
 - **Background:** Since the app targets Android 17, a connection into the local network needs
   the permission `ACCESS_LOCAL_NETWORK`. The app asks for it only when MPD is switched on.
-- **Scope:** ask for the permission when a stream in the local network is played; look at
-  Cast in the `play` flavor for the same rule.
+- **Scope:** ask for the permission when a stream in the local network is played. Cast in
+  the `play` flavor is WP-008.
 
 ### WP-003: Start playing when a Bluetooth headset connects
 
