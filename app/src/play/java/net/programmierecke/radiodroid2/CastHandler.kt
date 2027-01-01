@@ -1,10 +1,15 @@
 package net.programmierecke.radiodroid2
 
+import android.app.Activity
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.google.android.gms.cast.MediaInfo
 import com.google.android.gms.cast.MediaMetadata
 import com.google.android.gms.cast.framework.*
@@ -124,6 +129,9 @@ public class CastHandler {
 
     companion object {
         private const val TAG = "CastHandler"
+        // not one of the request codes of ActivityMain: nothing is done with the answer
+        private const val PERM_REQ_LOCAL_NETWORK = 37
+        private const val LOCAL_NETWORK_PERMISSION = "android.permission.ACCESS_LOCAL_NETWORK"
     }
 
     private var castState: CastState = CastUnavailable
@@ -147,6 +155,16 @@ public class CastHandler {
             val result = googleAPI.isGooglePlayServicesAvailable(context)
 
             if (result == ConnectionResult.SUCCESS) {
+                // Cast is started only when it may use the local network. Started without
+                // the permission it finds no device, also not after the permission is
+                // given: only after the next start of the app (seen on Android 17).
+                if (!hasLocalNetworkPermission(context)) {
+                    waitingForLocalNetwork = true
+                    (context as? Activity)?.let { requestLocalNetworkPermission(it) }
+                    return
+                }
+                waitingForLocalNetwork = false
+
                 val castContext = CastContext.getSharedInstance(context)
                 val castState = CastAvailable(
                         castContext = castContext,
@@ -164,7 +182,38 @@ public class CastHandler {
         }
     }
 
+    // Android 17 and newer ask the user before an app may connect to devices in the local
+    // network. Cast devices are found there: without the permission none is found and the
+    // Cast button does not show. Asked once per start of the app.
+    private var askedForLocalNetwork = false
+
+    // Cast is not started yet, it waits for the permission
+    private var waitingForLocalNetwork = false
+
+    private fun hasLocalNetworkPermission(context: Context): Boolean {
+        return Build.VERSION.SDK_INT < 37
+                || ContextCompat.checkSelfPermission(context, LOCAL_NETWORK_PERMISSION) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun requestLocalNetworkPermission(activity: Activity) {
+        if (askedForLocalNetwork) {
+            return
+        }
+        askedForLocalNetwork = true
+        ActivityCompat.requestPermissions(activity, arrayOf(LOCAL_NETWORK_PERMISSION), PERM_REQ_LOCAL_NETWORK)
+    }
+
     fun setActivity(activity: CastAwareActivity?) {
+        // Called when the activity resumes, which it also does after the question of
+        // Android: if the permission is there now, Cast starts and the activity is built
+        // again. Without that the Cast button stays away until the app comes to the
+        // foreground the next time (seen on Android 17).
+        if (waitingForLocalNetwork && activity is Activity && hasLocalNetworkPermission(activity)) {
+            onCreate(activity)
+            if (castState is CastAvailable) {
+                activity.recreate()
+            }
+        }
         castState.setActivity(activity)
     }
 
@@ -181,6 +230,10 @@ public class CastHandler {
     }
 
     fun getRouteItem(context: Context, menu: Menu): MenuItem {
+        // setting up the button would start Cast
+        if (waitingForLocalNetwork) {
+            return menu.findItem(R.id.media_route_menu_item)
+        }
         return CastButtonFactory.setUpMediaRouteButton(context,
                 menu,
                 R.id.media_route_menu_item)
