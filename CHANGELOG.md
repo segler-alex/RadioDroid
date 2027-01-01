@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - "Load favourites" takes the stations of an M3U file again. In 0.88 it loaded none.
 - "Next" and "previous" go through the favourites again, as before 0.88. In 0.88 they could play stations of another list, jump between two stations or crash.
 - The full player updates again while it is open: the time played, the data volume and the size of a running recording count up, and a finished recording shows in the list at once. Before, they only did after the app came back to the foreground.
+- Android 4 to 7: a long text at the top of the full player shrinks to fit again instead of being cut off.
 - "Resume on Bluetooth connection" works again on Android 12 and newer. The app asks for the permission it needs ("Nearby devices") when the setting is switched on; who has it on already switches it off and on once.
 - Google Play version on Android 17 and newer: the Cast button shows again. The app asks at its start for the access to devices in the local network ("Nearby devices"), without it Android does not let the app find Cast devices. In 0.88 the button was missing.
 
