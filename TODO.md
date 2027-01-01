@@ -257,6 +257,9 @@ Work packages for RadioDroid. This file is always written in English.
 - **Proposal:** read artist and title from the text frames of the ID3 metadata and hand
   them on like the title of a plain stream. Not looked up: which frames real stations
   send (for example `TIT2` and `TPE1`).
+- Same place, from issue #1209 (2024): titles inside an Ogg stream (its comment fields
+  `title` and `comment`) are not read either. Not looked up: whether the player hands
+  changing Ogg comments to the app at all. The issue links how another app solved it.
 
 ### WP-029: The "Add to favorites" button is missing for stations that are no favourites
 
