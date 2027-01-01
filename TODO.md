@@ -199,6 +199,18 @@ Work packages for RadioDroid. This file is always written in English.
   references to other files or addresses inside it, a very large size, deep nesting.
   Not looked up: which library works with `minSdk` 16.
 
+### WP-025: User name and password of the proxy are not sent to the proxy
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #1030 (2021, version 0.84). Read in the code, not tried.
+- `Utils.setOkHttpProxy()` builds an `Authenticator` that adds the header
+  `Proxy-Authorization` and hands it over with `builder.authenticator(...)`. OkHttp calls
+  that one for an answer 401 of a website. For an answer 407 of a proxy it calls the one
+  set with `builder.proxyAuthenticator(...)`, which the app does not set. So a proxy that
+  asks for a login always refuses.
+- **Proposal:** `builder.proxyAuthenticator(proxyAuthenticator)` in that line (one
+  word). It can be checked with a unit test against a test server that answers 407.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
