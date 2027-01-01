@@ -12,19 +12,6 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
-### WP-009: Loading favourites from a file loads nothing
-
-- **Status:** in progress (found 2027-01-01 by reading the code, not tried on a phone)
-- **Branch:** `wp-009-load-favourites-file` (from `master`)
-- **Goal:** "Load favourites" takes the stations of an M3U file again.
-- **Cause:** Since pull request #1174 (October 2023, first released with 0.88)
-  `StationSaveManager.LoadM3UReader` no longer collects the uuids of the file. It asks the
-  server for every station alone and puts the answer into a list that is `null`; the error
-  is caught and logged. The list of uuids stays empty, so the result is "0 stations
-  loaded". 0.87 collected the uuids and asked the server once for all of them.
-- **Scope:** the loop collects the uuids again; the function is the same as in 0.87. No
-  unit test: the function needs the app and asks the server.
-
 ### WP-010: "Next" and "previous" can crash or jump between two stations
 
 - **Status:** open (found 2027-01-01 by reading the code, not tried on a phone)
@@ -100,6 +87,18 @@ Work packages for RadioDroid. This file is always written in English.
   (WP-001) too: their cryptography and their requests did not run on an old phone.
 
 ## Done
+
+### WP-009: Loading favourites from a file loads nothing
+
+- **Status:** done (2027-01-01)
+- **Branch:** `wp-009-load-favourites-file`, merged into `master`
+- Since pull request #1174 (October 2023, first released with 0.88)
+  `StationSaveManager.LoadM3UReader` did not collect the uuids of the file anymore. It asked
+  the server for every station alone and put the answer into a list that was `null`; the
+  error was caught and logged, and the result was "0 stations loaded".
+- The loop collects the uuids again; the function is the same as in 0.87. No unit test: the
+  function needs the app and asks the server.
+- Tried by the maintainer on a phone: favourites saved to a file are loaded again.
 
 ### WP-008: The Cast button is missing on Android 17
 
