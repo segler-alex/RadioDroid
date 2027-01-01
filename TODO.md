@@ -245,6 +245,19 @@ Work packages for RadioDroid. This file is always written in English.
     example with a key in it. The user has to know that before the file is loaded.
   - The user should see how many entries were found.
 
+### WP-028: No title for HLS streams
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **From:** issue #1149 (2023), which names a station with both kinds of stream. Read in
+  the code, not tried.
+- `ExoPlayerWrapper.onMetadata()` gets three kinds of entries from the player. `IcyInfo`
+  (the title of a plain stream) and `IcyHeaders` are used. An `Id3Frame`, in which an
+  HLS stream sends its title, is only written to the log.
+- The title would come from the connection that plays anyway.
+- **Proposal:** read artist and title from the text frames of the ID3 metadata and hand
+  them on like the title of a plain stream. Not looked up: which frames real stations
+  send (for example `TIT2` and `TPE1`).
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
