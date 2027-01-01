@@ -32,24 +32,25 @@ Work packages for RadioDroid. This file is always written in English.
 - Fixed already: the click listener of "About RadioDroid" (WP-007), loading favourites from
   a file (WP-009), "next" and "previous" (WP-010).
 
+## Done
+
 ### WP-005: The full player does not update while it is open
 
-- **Status:** in progress
-- **Branch:** `wp-005-player-updates` (from `master`)
-- **Goal:** While the full player is open, the time played, the data volume and the size
-  of a running recording count up, and a finished recording shows in the list at once.
-- **Seen by the maintainer on Android 17:** none of them moves; a finished recording is
-  missing in the list. After the phone wakes up or the app comes back to the foreground
-  everything runs, until the player is closed and opened again.
-- **Cause:** `FragmentPlayerFull.startUpdating()` returned early unless `isVisible()`. The
+- **Status:** done (2027-01-01)
+- **Branch:** `wp-005-player-updates`, merged into `master`
+- Seen by the maintainer on Android 17: with the full player open, the time played, the
+  data volume and the size of a running recording stood still, and a finished recording
+  was missing in the list. After the phone woke up or the app came back to the foreground
+  everything ran, until the player was closed and opened again.
+- Cause: `FragmentPlayerFull.startUpdating()` returned early unless `isVisible()`. The
   fragment library in use (`androidx.fragment` 1.3.6, read in its code) calls
   `onHiddenChanged(false)` before it makes the view visible, so the check failed whenever
   the player was opened: no timer, no receiver, no observer of the recordings. Older
   versions of the library did it the other way round; the newer one came with the
   dependencies of 0.85.
-- **Scope:** the check is "has a view and is not hidden". One place.
-
-## Done
+- The check is now "has a view and is not hidden". One place.
+- Tried by the maintainer on a phone: the values count up, a recording shows in the list
+  when it ends, also after the player was closed and opened again.
 
 ### WP-002: Streams and devices in the local network on Android 17
 
