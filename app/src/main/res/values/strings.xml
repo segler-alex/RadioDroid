@@ -209,6 +209,7 @@
     <string name="notify_unstarred">Station has been removed from favorites</string>
     <string name="notify_deleted_favorites">The favorites have been deleted</string>
     <string name="notify_deleted_history">The history has been deleted</string>
+    <string name="notify_alarm_add_at_station">To add an alarm, tap the alarm clock of a station.</string>
 
     <string name="notify_open_link_failure">No application found to open the link</string>
 
