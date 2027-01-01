@@ -12,25 +12,6 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
-### WP-010: "Next" and "previous" can crash or jump between two stations
-
-- **Status:** in progress (found 2027-01-01 by reading the code, not tried on a phone)
-- **Branch:** `wp-010-next-previous` (from `master`)
-- **Background:** Since pull request #1174 the player service takes the next station from
-  the list the playing station came from (`DataRadioStation.queue`: favourites, history,
-  or the list of a tab), not always from the favourites.
-- **Problem 1:** `queue` is `null` for a station that comes from a search, an alarm or a
-  link and that is already in the history: the history keeps its own entry and the played
-  object gets no list. `PlayerService.next()` and `previous()` do not check that.
-- **Problem 2:** When the list is the history, playing the next station moves it to the
-  front of the history, and "next" then leads back to the station before.
-- **Problem 3:** Seen by the maintainer on a phone: a station started from the favourites,
-  and "next" played stations that are not favourites. The cause is not known for sure.
-- **Decided (maintainer, 2027-01-01):** "next" and "previous" always go through the
-  favourites, as in 0.87.
-- **Scope:** `next()` and `previous()` of `PlayerService` are the same as in 0.87. The field
-  `DataRadioStation.queue` stays and is not used by them anymore.
-
 ### WP-011: The rest of pull request #1174
 
 - **Status:** open (read 2027-01-01, nothing decided)
@@ -46,7 +27,10 @@ Work packages for RadioDroid. This file is always written in English.
   at once.
 - Small and fine as they are: the search starts at two letters instead of three, a null
   check in the history screen, "Countries/Regions" as the name of the tab.
-- Fixed already: the click listener of "About RadioDroid" (WP-007).
+- The field `DataRadioStation.queue` and the code that fills it (`StationSaveManager`,
+  `FavouriteManager`, a list per tab in `FragmentStations`) are unused since WP-010.
+- Fixed already: the click listener of "About RadioDroid" (WP-007), loading favourites from
+  a file (WP-009), "next" and "previous" (WP-010).
 
 ### WP-002: Streams and devices in the local network on Android 17
 
@@ -84,6 +68,23 @@ Work packages for RadioDroid. This file is always written in English.
   (WP-001) too: their cryptography and their requests did not run on an old phone.
 
 ## Done
+
+### WP-010: "Next" and "previous" can crash or jump between two stations
+
+- **Status:** done (2027-01-01)
+- **Branch:** `wp-010-next-previous`, merged into `master`
+- Since pull request #1174 (October 2023, first released with 0.88) the player service took
+  the next station from the list a station was first seen in (`DataRadioStation.queue`).
+  Read in the code: a station from a search, an alarm or a link that is already in the
+  history has no list, which `next()` and `previous()` did not check, and for a station of
+  the history "next" led back and forth between two stations. Seen by the maintainer on a
+  phone: a station started from the favourites, and "next" played stations that are not
+  favourites; the cause of that is not known for sure.
+- Decided by the maintainer: "next" and "previous" always go through the favourites, as in
+  0.87. `next()` and `previous()` of `PlayerService` are the same as in 0.87 again. The
+  field `DataRadioStation.queue` stays and is not used by them anymore.
+- Tried by the maintainer on a phone: from a favourite, "next" plays the favourites in
+  their order.
 
 ### WP-004: The unit tests do not run
 
