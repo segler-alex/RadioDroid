@@ -12,7 +12,19 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
-Nothing at the moment.
+### WP-013: A malformed `ice-audio-info` header
+
+- **Status:** open (proposal of 2027-01-01, nothing decided)
+- **Seen:** while reading pull request #1269. Read in the code, not tried, and no user
+  reported it.
+- `ShoutcastInfo.splitAudioInfo()` splits the stream header `ice-audio-info` at ";" and
+  expects a "=" in every part. A part without one (for example `ice-audio-info: foo` or a
+  leading ";") makes `substring(0, -1)` throw. The header is set by the station.
+- The old player (`StreamProxy`) catches the exception and retries. The ExoPlayer path
+  (`IcyDataSource.connect()`) does not catch it; what the player does then was not tried,
+  most likely the station does not play.
+- **Proposal:** skip a part without "=" (one check in the loop). Pull request #1269
+  contains such a check together with a larger feature; it was left open on purpose.
 
 ## Done
 
