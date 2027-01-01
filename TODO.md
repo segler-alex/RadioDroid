@@ -58,16 +58,14 @@ Work packages for RadioDroid. This file is always written in English.
 - **Background:** Seen on Android 17. The list is read again when the recording ends, and
   the new file is not in it yet.
 
+## Done
+
 ### WP-006: Try the build on an old phone
 
-- **Status:** open
-- **Branch:** –
-- **Goal:** Know that the app still starts and plays on an old version of Android after the
-  change to Gradle 8 and to target 37.
-- **Background:** Tried so far on Android 17 only. The favourite lists of the servers
-  (WP-001) too: their cryptography and their requests did not run on an old phone.
-
-## Done
+- **Status:** dropped (2027-01-01)
+- The goal was to know that the app still starts and plays on an old version of Android
+  after the change to Gradle 8 and to target 37. Dropped by the maintainer: there is no old
+  phone to try it on. The app was tried on Android 17 only.
 
 ### WP-010: "Next" and "previous" can crash or jump between two stations
 
