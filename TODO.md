@@ -12,9 +12,13 @@ Work packages for RadioDroid. This file is always written in English.
 
 ## Open
 
+Nothing at the moment.
+
+## Done
+
 ### WP-011: The rest of pull request #1174
 
-- **Status:** open, in pieces
+- **Status:** done (2027-01-01); the rest is dropped
 - **Done: Android Auto is removed** (decided by the maintainer, 2027-01-01: it can not be
   tried here). Branch `wp-011-remove-android-auto`, merged into `master`: the entries in
   the manifest that announce Android Auto, the media browser action of the player service,
@@ -38,12 +42,12 @@ Work packages for RadioDroid. This file is always written in English.
   recording opens as before, the text looks as before. Not tried on Android 4 to 7.
 - Small and fine as they are: the search starts at two letters instead of three, a null
   check in the history screen, "Countries/Regions" as the name of the tab.
-- The field `DataRadioStation.queue` and the code that fills it (`StationSaveManager`,
-  `FavouriteManager`, a list per tab in `FragmentStations`) are unused since WP-010.
+- **Dropped** (decided by the maintainer, 2027-01-01): the field `DataRadioStation.queue`
+  and the code that fills it (`StationSaveManager`, `FavouriteManager`, a list per tab in
+  `FragmentStations`) are unused since WP-010 and stay as they are. Nothing of it shows;
+  taking it out would touch the code of the favourites.
 - Fixed already: the click listener of "About RadioDroid" (WP-007), loading favourites from
   a file (WP-009), "next" and "previous" (WP-010).
-
-## Done
 
 ### WP-005: The full player does not update while it is open
 
