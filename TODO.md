@@ -111,6 +111,21 @@ Work packages for RadioDroid. This file is always written in English.
   an existing one, and what old Android versions without a dark mode show for the third
   choice.
 
+### WP-019: Explain the connection settings in the app
+
+- **Status:** open (wanted by the maintainer, 2027-01-01; not cut into pieces and not
+  built yet)
+- **From:** issue #899 (2020). The issue has the explanation as a comment.
+- The five settings of "Connectivity" (`res/xml/preferences.xml`) show a name and a
+  value only: "Connection timeout" (`stream_connect_timeout`, 5 s), "Read timeout"
+  (`stream_read_timeout`, 10 s), "Retry timeout" (`settings_retry_timeout`, 10 s),
+  "Reconnection delay" (`settings_retry_delay`, 100 ms) and "Resume timeout"
+  (`settings_resume_within`, 60 s).
+- **Wanted:** one sentence per setting that says what it does.
+- **To decide before building:** where the sentence is shown, because the summary line
+  of each setting shows its value today, and that the new texts are English in the 22
+  translations until somebody translates them.
+
 ## Done
 
 ### WP-012: The "+" of the alarm screen
