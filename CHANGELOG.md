@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Removed
 - The unfinished support for Android Auto. 0.88 announced the app to Android Auto, but the part that offers the stations there was switched off, so it could not work.
+- The ten bundled stations of 0.88. A voice search looks in the favourites and the history only, as before 0.88; in 0.88 it played one of these ten stations when the phone had neither.
 
 ## [0.88] - 2026-12-31
 ### Added
