@@ -389,7 +389,9 @@ public class FragmentPlayerFull extends Fragment {
     }
 
     private void startUpdating() {
-        if (!isVisible()) {
+        // not isVisible(): the fragment library calls onHiddenChanged() before it makes the
+        // view visible, so a player that is just being shown would never start updating
+        if (getView() == null || isHidden()) {
             return;
         }
 
