@@ -303,19 +303,22 @@ Work packages for RadioDroid. This file is always written in English.
   the removal, a setting that switches the swipe off, a longer "Undo", or a swipe only
   after a long press (that one is the drag to reorder today).
 
+## Done
+
 ### WP-033: The start view is lost when the language of the phone changes
 
-- **Status:** open (wanted by the maintainer, 2027-01-02; not built yet)
-- Seen while building WP-018. Read in the code, not tried.
-- The setting "Start action" (`startup_action`: history, favourites, all stations, last
-  view) stores the translated text of the chosen entry, and `ActivityMain` compares it
-  with the texts of the current language. After a change of the language of the phone,
-  or of one of these translations, no text matches and the app starts with the last
-  view, whatever was chosen. The setting then shows no choice.
-- **Wanted:** fixed words as stored values and a conversion of a stored text at the
-  first start, as for the theme in WP-018.
-
-## Done
+- **Status:** done (2027-01-02)
+- **Branch:** `wp-033-start-view-language`, merged into `master`
+- Seen while building WP-018. The setting "Start action" (`startup_action`: history,
+  favourites, all stations, last view) stored the translated text of the chosen entry,
+  and `ActivityMain` compared it with the texts of the current language. After a change
+  of the language of the phone, or of one of these translations, no text matched: the
+  app started the last view, whatever was chosen, and the setting showed no choice.
+- It stores the fixed words `history`, `favorites`, `all_stations` and `last_view` now.
+  A stored text is converted at the first start (`Utils.startupActionFromStoredValue()`,
+  with a unit test); a text that matches no entry of the current language becomes
+  `last_view`, which is what the app did with it before.
+- Tried by the maintainer on a phone.
 
 ### WP-018: A theme that follows the dark mode of the system
 
