@@ -407,7 +407,22 @@ public class Utils {
 
     public static String getTheme(final Context context) {
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
-        return sharedPref.getString("theme_name", "system");
+        String stored = sharedPref.getString("theme_name", "system");
+        String theme = themeFromStoredValue(stored, context.getResources().getString(R.string.theme_dark));
+        if (!theme.equals(stored)) {
+            sharedPref.edit().putString("theme_name", theme).apply();
+        }
+        return theme;
+    }
+
+    // Up to 0.88 the setting stored the translated text of the chosen entry ("Dark",
+    // "Dunkel"), so the choice was lost when the language of the phone changed. Such a
+    // value is compared with the text of the current language one last time.
+    static String themeFromStoredValue(String stored, String darkText) {
+        if (stored.equals("system") || stored.equals("dark") || stored.equals("light")) {
+            return stored;
+        }
+        return stored.equals(darkText) ? "dark" : "light";
     }
 
     public static int getThemeResId(final Context context) {
@@ -416,7 +431,7 @@ public class Utils {
             int night = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
             return night == Configuration.UI_MODE_NIGHT_YES ? R.style.MyMaterialTheme_Dark : R.style.MyMaterialTheme;
         }
-        if (selectedTheme.equals(context.getResources().getString(R.string.theme_dark)))
+        if (selectedTheme.equals("dark"))
             return R.style.MyMaterialTheme_Dark;
         else
             return R.style.MyMaterialTheme;
