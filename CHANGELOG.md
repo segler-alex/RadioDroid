@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - The chosen start view ("Start action") is not lost anymore when the language of the phone changes, for the same reason as the theme. The app started the last view then, whatever was chosen.
 - A proxy with user name and password works: the login of the proxy settings is sent to the proxy when it asks for it. Before, the proxy never got it.
 - A possible crash of the small player at the bottom when it is updated while it is not on the screen (pull request #1272).
+- The "Add to favorites" button of an opened station row was missing for some stations that are no favourites, more often with many favourites.
 
 ### Changed
 - The "+" of the alarm screen no longer adds an alarm for the station played last; without a history it did nothing and said nothing. It now says that an alarm is added with the alarm clock of a station.
