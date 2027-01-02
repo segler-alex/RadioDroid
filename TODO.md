@@ -128,18 +128,6 @@ Work packages for RadioDroid. This file is always written in English.
   also stops the Chromecast). It can be tried only with the `play` build and a
   Chromecast.
 
-### WP-021: Loading favourites adds stations that are in the list already
-
-- **Status:** open (proposal of 2027-01-01, nothing decided)
-- **From:** issue #953 (2021, version 0.84). Read in the code, not tried.
-- "Load favourites" ends in `StationSaveManager.addMultiple()`, which adds every station
-  of the file to the list. It does not look whether a station with the same uuid is in
-  the list already, so a station that was a favourite before is there twice.
-- Not followed: whether such a double entry also goes into the favourite list on the
-  servers.
-- **Proposal:** skip a station of the file whose uuid is in the list already (one check
-  in the loop).
-
 ### WP-022: An alarm is one hour off after a change of the clock
 
 - **Status:** open (proposal of 2027-01-01, nothing decided)
@@ -219,20 +207,6 @@ Work packages for RadioDroid. This file is always written in English.
   `title` and `comment`) are not read either. Not looked up: whether the player hands
   changing Ogg comments to the app at all. The issue links how another app solved it.
 
-### WP-029: The "Add to favorites" button is missing for stations that are no favourites
-
-- **Status:** open (proposal of 2027-01-01, nothing decided)
-- **From:** issue #1196 (2023), where it looked like a limit of about 100 favourites.
-  There is no such limit. Read in the code, not tried.
-- In the opened row of a station `ItemAdapterStation` hides `buttonBookmark` when the
-  station is a favourite (`setVisibility(View.GONE)`). The other branch only sets the
-  click listener, so the button is never shown again. The rows of a list are reused
-  while scrolling: a row that was opened once for a favourite has no button for every
-  station shown in it later. With many favourites that happens more often.
-- **Proposal:** `holder.buttonBookmark.setVisibility(View.VISIBLE)` in the other branch
-  (one line). To try: open the row of a favourite in a long list, scroll on and open
-  the rows of other stations.
-
 ### WP-030: The country of the "Local" tab can not be chosen
 
 - **Status:** open (proposal of 2027-01-01, nothing decided)
@@ -279,6 +253,29 @@ Work packages for RadioDroid. This file is always written in English.
   after a long press (that one is the drag to reorder today).
 
 ## Done
+
+### WP-029: The "Add to favorites" button is missing for stations that are no favourites
+
+- **Status:** done (2027-01-02)
+- **Branch:** `wp-029-bookmark-button`, merged into `master`
+- From issue #1196 (2023), where it looked like a limit of about 100 favourites. In the
+  opened row of a station `ItemAdapterStation` hid `buttonBookmark` for a favourite and
+  never showed it again. The rows of a list are reused while scrolling, so a row that was
+  opened once for a favourite had no button for every station shown in it later.
+- The button is set to visible for a station that is no favourite (one line).
+- Read in the code and built. Not tried on a phone.
+
+### WP-021: Loading favourites adds stations that are in the list already
+
+- **Status:** done (2027-01-02)
+- **Branch:** `wp-021-load-no-duplicates`, merged into `master`
+- From issue #953 (2021, version 0.84). "Load favourites" ends in
+  `StationSaveManager.addMultiple()`, which added every station of the file, also one that
+  was a favourite already.
+- A station of the file whose uuid is in the list is skipped (one check in the loop),
+  also one that is in the file twice. The message after loading still counts the
+  stations of the file.
+- Read in the code and built. Not tried on a phone.
 
 ### WP-024: Station icons in the SVG format are not shown
 
