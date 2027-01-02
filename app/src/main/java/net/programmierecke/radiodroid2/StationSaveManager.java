@@ -73,6 +73,9 @@ public class StationSaveManager extends Observable {
 
     public void addMultiple(List<DataRadioStation> stations) {
         for (DataRadioStation station_new: stations){
+            if (has(station_new.StationUuid)) {
+                continue;
+            }
             listStations.add(station_new);
         }
         Save();
