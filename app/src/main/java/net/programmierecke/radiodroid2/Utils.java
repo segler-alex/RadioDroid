@@ -425,6 +425,39 @@ public class Utils {
         return stored.equals(darkText) ? "dark" : "light";
     }
 
+    public static String getStartupAction(final Context context) {
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
+        String stored = sharedPref.getString("startup_action", "history");
+        Resources res = context.getResources();
+        String action = startupActionFromStoredValue(stored,
+                res.getString(R.string.startup_show_history),
+                res.getString(R.string.startup_show_favorites),
+                res.getString(R.string.startup_show_all_stations));
+        if (!action.equals(stored)) {
+            sharedPref.edit().putString("startup_action", action).apply();
+        }
+        return action;
+    }
+
+    // Up to 0.88 the setting stored the translated text of the chosen entry, as the theme
+    // did. A text that matches no entry of the current language started the last view,
+    // so it becomes "last_view".
+    static String startupActionFromStoredValue(String stored, String historyText, String favoritesText, String allStationsText) {
+        if (stored.equals("history") || stored.equals("favorites") || stored.equals("all_stations") || stored.equals("last_view")) {
+            return stored;
+        }
+        if (stored.equals(historyText)) {
+            return "history";
+        }
+        if (stored.equals(favoritesText)) {
+            return "favorites";
+        }
+        if (stored.equals(allStationsText)) {
+            return "all_stations";
+        }
+        return "last_view";
+    }
+
     public static int getThemeResId(final Context context) {
         String selectedTheme = getTheme(context);
         if (selectedTheme.equals("system")) {

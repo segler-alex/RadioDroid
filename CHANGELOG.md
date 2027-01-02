@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - "Resume on Bluetooth connection" works again on Android 12 and newer. The app asks for the permission it needs ("Nearby devices") when the setting is switched on; who has it on already switches it off and on once.
 - Google Play version on Android 17 and newer: the Cast button shows again. The app asks at its start for the access to devices in the local network ("Nearby devices"), without it Android does not let the app find Cast devices. In 0.88 the button was missing.
 - The chosen theme is not lost anymore when the language of the phone changes. The setting stored the translated name of the theme ("Dark", "Dunkel"); it stores a fixed word now, and a stored name is converted at the first start.
+- The chosen start view ("Start action") is not lost anymore when the language of the phone changes, for the same reason as the theme. The app started the last view then, whatever was chosen.
 
 ### Changed
 - The "+" of the alarm screen no longer adds an alarm for the station played last; without a history it did nothing and said nothing. It now says that an alarm is added with the alarm clock of a station.

@@ -947,23 +947,23 @@ public class ActivityMain extends AppCompatActivity implements SearchView.OnQuer
         HistoryManager hm = radioDroidApp.getHistoryManager();
         FavouriteManager fm = radioDroidApp.getFavouriteManager();
 
-        final String startupAction = sharedPref.getString("startup_action", getResources().getString(R.string.startup_show_history));
+        final String startupAction = Utils.getStartupAction(this);
 
-        if (startupAction.equals(getResources().getString(R.string.startup_show_history)) && hm.isEmpty()) {
+        if (startupAction.equals("history") && hm.isEmpty()) {
             selectMenuItem(R.id.nav_item_stations);
             return;
         }
 
-        if (startupAction.equals(getResources().getString(R.string.startup_show_favorites)) && fm.isEmpty()) {
+        if (startupAction.equals("favorites") && fm.isEmpty()) {
             selectMenuItem(R.id.nav_item_stations);
             return;
         }
 
-        if (startupAction.equals(getResources().getString(R.string.startup_show_history))) {
+        if (startupAction.equals("history")) {
             selectMenuItem(R.id.nav_item_history);
-        } else if (startupAction.equals(getResources().getString(R.string.startup_show_favorites))) {
+        } else if (startupAction.equals("favorites")) {
             selectMenuItem(R.id.nav_item_starred);
-        } else if (startupAction.equals(getResources().getString(R.string.startup_show_all_stations)) || selectedMenuItem < 0) {
+        } else if (startupAction.equals("all_stations") || selectedMenuItem < 0) {
             selectMenuItem(R.id.nav_item_stations);
         } else {
             selectMenuItem(selectedMenuItem);

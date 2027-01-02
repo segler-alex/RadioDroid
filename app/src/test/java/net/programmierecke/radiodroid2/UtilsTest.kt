@@ -40,4 +40,25 @@ internal class UtilsTest {
         // the fixed words are case sensitive, "Dark" is the English text
         assertEquals("light", Utils.themeFromStoredValue("Dark", "Dunkel"))
     }
+
+    @Test
+    fun testStartupActionFromStoredValue() {
+        val h = "Verlauf anzeigen"
+        val f = "Favoriten anzeigen"
+        val a = "Alle Sender anzeigen"
+
+        // the fixed words stay
+        for (word in listOf("history", "favorites", "all_stations", "last_view")) {
+            assertEquals(word, Utils.startupActionFromStoredValue(word, h, f, a))
+        }
+
+        // a translated text of 0.88 and older, in the language of the phone
+        assertEquals("history", Utils.startupActionFromStoredValue(h, h, f, a))
+        assertEquals("favorites", Utils.startupActionFromStoredValue(f, h, f, a))
+        assertEquals("all_stations", Utils.startupActionFromStoredValue(a, h, f, a))
+        assertEquals("last_view", Utils.startupActionFromStoredValue("Letzte Ansicht", h, f, a))
+
+        // the language changed since the choice: the app started the last view already
+        assertEquals("last_view", Utils.startupActionFromStoredValue("Show favorites", h, f, a))
+    }
 }
