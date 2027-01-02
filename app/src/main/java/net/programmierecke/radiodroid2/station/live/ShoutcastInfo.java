@@ -94,6 +94,9 @@ public class ShoutcastInfo implements Parcelable {
         String[] pairs = audioInfo.split(";");
         for (String pair : pairs) {
             int idx = pair.indexOf("=");
+            if (idx < 0) {
+                continue;
+            }
             params.put(pair.substring(0, idx), pair.substring(idx + 1));
         }
         return params;
