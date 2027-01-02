@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- The theme "System default": the app is dark when the phone is in its dark mode and light otherwise. It is the choice of a new install; an installed app keeps the theme it has. Android before 10 has no dark mode, there it is light.
+
 ### Fixed
 - "About RadioDroid" in the settings opens the About screen again. In 0.88 a tap on it did nothing.
 - "Load favourites" takes the stations of an M3U file again. In 0.88 it loaded none.

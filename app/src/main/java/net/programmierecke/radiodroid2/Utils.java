@@ -6,6 +6,7 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.net.ConnectivityManager;
@@ -406,11 +407,15 @@ public class Utils {
 
     public static String getTheme(final Context context) {
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
-        return sharedPref.getString("theme_name", context.getResources().getString(R.string.theme_light));
+        return sharedPref.getString("theme_name", "system");
     }
 
     public static int getThemeResId(final Context context) {
         String selectedTheme = getTheme(context);
+        if (selectedTheme.equals("system")) {
+            int night = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            return night == Configuration.UI_MODE_NIGHT_YES ? R.style.MyMaterialTheme_Dark : R.style.MyMaterialTheme;
+        }
         if (selectedTheme.equals(context.getResources().getString(R.string.theme_dark)))
             return R.style.MyMaterialTheme_Dark;
         else
