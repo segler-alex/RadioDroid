@@ -169,19 +169,6 @@ Work packages for RadioDroid. This file is always written in English.
 - **To decide:** what happens with the button, for example to remove it with its dialog
   and its texts.
 
-### WP-024: Station icons in the SVG format are not shown
-
-- **Status:** open (proposal of 2027-01-01, nothing decided)
-- **From:** issue #1023 (2021), also seen in issue #951. Read in the code, not tried.
-- The app loads icons with Picasso 2.8 (`Picasso.get().load(station.IconUrl)`), which
-  reads PNG, JPEG, GIF and WebP. For an icon in the SVG format the row of the station
-  shows the placeholder. The website shows these icons.
-- Not counted: how many stations of the database have an SVG icon.
-- **To decide before building:** whether it is worth one more library. An SVG file is
-  XML from a foreign server, so the reader must be safe with a file made to harm:
-  references to other files or addresses inside it, a very large size, deep nesting.
-  Not looked up: which library works with `minSdk` 16.
-
 ### WP-026: Nothing shows whether the sleep timer is running
 
 - **Status:** open (proposal of 2027-01-01, nothing decided)
@@ -292,6 +279,17 @@ Work packages for RadioDroid. This file is always written in English.
   after a long press (that one is the drag to reorder today).
 
 ## Done
+
+### WP-024: Station icons in the SVG format are not shown
+
+- **Status:** dropped (2027-01-02)
+- From issue #1023 (2021), also seen in issue #951. The app loads icons with Picasso 2.8,
+  which reads PNG, JPEG, GIF and WebP. A station with an SVG icon shows the placeholder.
+- Dropped by the maintainer: an SVG file is a document, not a picture of pixels, and the
+  address of an icon is set by whoever adds a station. The app would need one more
+  library that reads such documents from foreign servers, for about one station in a
+  hundred (589 of 53,445 in a copy of the database of December 2026 have an icon address
+  that ends with `.svg`). A station that wants its icon shown uses a PNG.
 
 ### WP-025: User name and password of the proxy are not sent to the proxy
 
