@@ -182,18 +182,6 @@ Work packages for RadioDroid. This file is always written in English.
   references to other files or addresses inside it, a very large size, deep nesting.
   Not looked up: which library works with `minSdk` 16.
 
-### WP-025: User name and password of the proxy are not sent to the proxy
-
-- **Status:** open (proposal of 2027-01-01, nothing decided)
-- **From:** issue #1030 (2021, version 0.84). Read in the code, not tried.
-- `Utils.setOkHttpProxy()` builds an `Authenticator` that adds the header
-  `Proxy-Authorization` and hands it over with `builder.authenticator(...)`. OkHttp calls
-  that one for an answer 401 of a website. For an answer 407 of a proxy it calls the one
-  set with `builder.proxyAuthenticator(...)`, which the app does not set. So a proxy that
-  asks for a login always refuses.
-- **Proposal:** `builder.proxyAuthenticator(proxyAuthenticator)` in that line (one
-  word). It can be checked with a unit test against a test server that answers 407.
-
 ### WP-026: Nothing shows whether the sleep timer is running
 
 - **Status:** open (proposal of 2027-01-01, nothing decided)
@@ -304,6 +292,19 @@ Work packages for RadioDroid. This file is always written in English.
   after a long press (that one is the drag to reorder today).
 
 ## Done
+
+### WP-025: User name and password of the proxy are not sent to the proxy
+
+- **Status:** done (2027-01-02)
+- **Branch:** `wp-025-proxy-login`, merged into `master`
+- From issue #1030 (2021, version 0.84). `Utils.setOkHttpProxy()` handed its
+  `Authenticator` over with `builder.authenticator(...)`, which OkHttp calls for an answer
+  401 of a website. For an answer 407 of a proxy it calls the one set with
+  `builder.proxyAuthenticator(...)`. So a proxy that asks for a login always refused.
+- The login is handed over with `builder.proxyAuthenticator(...)` now (one word).
+- Checked with a unit test against a local test server (`ProxyLoginTest`, with
+  `mockwebserver` as a test dependency): it failed with the old line and passes with the
+  new one. Not tried on a phone with a real proxy.
 
 ### WP-033: The start view is lost when the language of the phone changes
 
