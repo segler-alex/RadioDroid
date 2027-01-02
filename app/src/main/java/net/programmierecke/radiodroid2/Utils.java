@@ -627,7 +627,7 @@ public class Utils {
                 }
             };
 
-            builder.authenticator(proxyAuthenticator);
+            builder.proxyAuthenticator(proxyAuthenticator);
         }
 
         return true;
