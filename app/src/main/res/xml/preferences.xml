@@ -43,7 +43,7 @@
         android:key="pref_category_startup">
 
         <ListPreference
-            android:defaultValue="@string/startup_show_history"
+            android:defaultValue="history"
             android:entries="@array/startup_action_entries"
             android:entryValues="@array/startup_action_entryvalues"
             android:key="startup_action"
